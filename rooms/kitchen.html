@@ -187,7 +187,7 @@ const ROOMS={};
  A(R,'N','tile',0,3510,850,600,10,{lab:'dado / backsplash 600'});
  A(R,'N','hob',830,690,850,8,500,{t0:40,lab:'3-burner hob'}); // black glass top, 3 brass burners in a row (bigger centre), cast-iron pan supports, front knobs (Aravindh 29 Nov)
  A(R,'N','sink',2200,750,610,220,450,{t0:70});
- A(R,'N','rack',3000,450,850,260,340,{t0:80,lab:'drying basket'}); // dish-drying basket on the counter right of the sink (Aravindh 29 Nov)
+ A(R,'N','rack',3000,450,850,300,340,{t0:90,lab:'drying basket'}); // dish-drying basket on the counter right of the sink (Aravindh 29 Nov)
  A(R,'N','hood',800,750,1600,550,500,{lab:'T chimney 75'});
  /* first row: clear glass only on the two shutters beside the chimney, plain white for the rest (Aravindh 21 Nov) */
  A(R,'N','unit',0,350,1450,700,350,{mat:'ivory',cols:1});
@@ -196,7 +196,7 @@ const ROOMS={};
  A(R,'N','unit',2180,1330,1450,700,350,{mat:'ivory',cols:2});
  A(R,'N','unit',0,3510,2150,750,600,{mat:'ivory',cols:6,lab:'top shutters'});
  A(R,'N','board',350,160,1150,90,10,{});
- A(R,'N','board',3250,160,1150,90,10,{});
+ A(R,'N','board',3250,160,1280,90,10,{}); // raised to clear the drying basket
  A(R,'N','panel',3510,300,0,CEIL,620,{mat:'tile',lab:'pillar',dim:true});
  /* E wall (window, recessed behind the pillar): one double-door unit next to the pillar (shaft), under the window */
  A(R,'E','unit',620,1100,100,730,560,{mat:'taupe',cols:2,lab:'corner unit',dim:true});
@@ -217,7 +217,7 @@ const ROOMS={};
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
   ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. One double-door unit, about 1100 long, in the recess right after the pillar, continuing from the sink side under the window. Granite on top. No overlap with the sink run.'],
-  ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a dish-drying basket, then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
+  ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
@@ -358,8 +358,14 @@ function drawElev(R,wall,letter,title){
         const dash={stroke:c('fg'),'stroke-dasharray':'16 10'}, pu=u0+uw*.7, tu=u0+uw/2;
         rect(u0,y0,uw,h,'none',3,{...dash,rx:30}); line(pu,y0,pu,300,6,dash); line(pu,300,pu+120,300,6,dash);
         rect(tu-15,850,30,330,'#1c1c1c',2,{rx:10}); rect(tu-15,1150,30,30,'#1c1c1c',2,{rx:10}); break}
-      case 'rack':{ rect(u0,y0,uw,20,c('silver'),2,{rx:6}); rect(u0+10,y0+20,uw-20,h-20,'none',2,{rx:12});
-        for(let x=u0+40;x<u0+uw-20;x+=35)line(x,y0+20,x,y0+h-60,1.5,{stroke:c('fg')}); break}
+      case 'rack':{ const k='#1c1c1c';  // black dish rack (Aravindh's reference 29 Nov): drip tray with spout to the sink, wire basket, cutlery holder at the back
+        rect(u0+20,y0,24,30,k,1); rect(u0+uw-44,y0,24,30,k,1);                    // feet
+        rect(u0,y0+30,uw,26,k,2,{rx:8}); rect(u0-55,y0+40,60,14,k,1,{rx:4});         // tray + spout
+        rect(u0+20,y0+56,150,190,k,2,{rx:10});                                       // cutlery holder (behind)
+        for(let x=u0+90;x<u0+uw-10;x+=115)line(x,y0+56,x,y0+h-14,5,{stroke:k});      // posts
+        line(u0+10,y0+56,u0+10,y0+h-14,6,{stroke:k}); line(u0+uw-10,y0+56,u0+uw-10,y0+h-14,6,{stroke:k});
+        [y0+95,y0+150].forEach(y=>line(u0+10,y,u0+uw-10,y,4,{stroke:k})); rect(u0+4,y0+h-24,uw-8,20,k,1,{rx:10}); // rails + top rim
+        break}
       case 'cbasin':{ const uc=u0+uw/2;
         rect(uc-15,y0,30,330,'#1c1c1c',2,{rx:10});                       // black tap behind the bowl
         rect(u0,y0,uw,h,c('white'),3,{stroke:c('fg'),rx:60});             // round countertop basin
@@ -601,12 +607,19 @@ let build3D=()=>{};
           const pp=new THREE.Mesh(new THREE.CylinderGeometry(mm(20),mm(20),mm(y0-300),16),MAT.black); pp.position.set(mm(dc.x),mm((y0+300)/2),mm(dc.z)); G.add(pp);
           wbox(R,it,pu-20,40,280,40,0,pt,MAT.black,false);
           const tu=u0+uw/2; wbox(R,it,tu-20,40,850,330,22,40,MAT.black,false); wbox(R,it,tu-18,36,1150,30,22,240,MAT.black,false); wbox(R,it,tu-15,30,1070,80,232,30,MAT.black,false); break}
-        case 'rack':{ const T=it.t0; // stainless dish-drying basket: drip tray, wire frame, plate rows
-          wbox(R,it,u0,uw,y0,20,T,td,MAT.metal,false);
-          [[u0,T],[u0+uw-8,T],[u0,T+td-8],[u0+uw-8,T+td-8]].forEach(([a,t])=>wbox(R,it,a,8,y0+20,h-20,t,8,MAT.metal,false));
-          wbox(R,it,u0,uw,y0+h-8,8,T,8,MAT.metal,false); wbox(R,it,u0,uw,y0+h-8,8,T+td-8,8,MAT.metal,false);
-          wbox(R,it,u0,8,y0+h-8,8,T,td,MAT.metal,false); wbox(R,it,u0+uw-8,8,y0+h-8,8,T,td,MAT.metal,false);
-          for(let x=u0+40;x<u0+uw-20;x+=35)wbox(R,it,x,4,y0+20,h*.55,T+20,td*.55,MAT.metal,false); // plate dividers
+        case 'rack':{ const T=it.t0,K=MAT.black,ns=(it.wall==='N'||it.wall==='S'); // black dish rack as in Aravindh's reference
+          [[u0+20,T+20],[u0+uw-50,T+20],[u0+20,T+td-50],[u0+uw-50,T+td-50]].forEach(([a,t])=>wbox(R,it,a,30,y0,30,t,30,K,false)); // feet
+          wbox(R,it,u0,uw,y0+30,26,T,td,K,false); wbox(R,it,u0-55,60,y0+40,14,T+td/2-25,50,K,false);   // drip tray + spout over the sink
+          for(let t=T+30;t<T+td-20;t+=40)wbox(R,it,u0+10,uw-20,y0+58,6,t,6,K,false);                  // bottom wires
+          const posts=[]; for(let x=u0+10;x<=u0+uw-16;x+=(uw-26)/4)posts.push(x);
+          posts.forEach(x=>{wbox(R,it,x,8,y0+56,h-70,T+4,8,K,false);wbox(R,it,x,8,y0+56,h-70,T+td-12,8,K,false)});
+          [[u0+4,T],[u0+uw-12,T]].forEach(([a])=>wbox(R,it,a,8,y0+56,h-70,T+4,td-8,K,false));      // end frames
+          [y0+95,y0+150].forEach(y=>{wbox(R,it,u0+4,uw-8,y,6,T+4,6,K,false);wbox(R,it,u0+4,uw-8,y,6,T+td-10,6,K,false)}); // rails
+          wbox(R,it,u0,uw,y0+h-24,14,T,14,K,false); wbox(R,it,u0,uw,y0+h-24,14,T+td-14,14,K,false);  // top rim
+          wbox(R,it,u0,14,y0+h-24,14,T,td,K,false); wbox(R,it,u0+uw-14,14,y0+h-24,14,T,td,K,false);
+          wbox(R,it,u0+20,150,y0+56,190,T-10,110,K,false);                                              // cutlery holder at the back
+          for(let n=0;n<6;n++){const q=W2R(R,it.wall,u0+230+n*32,1,T+td/2,1),pl=new THREE.Mesh(new THREE.CylinderGeometry(mm(115),mm(115),mm(10),36),MAT.white); // white plates standing
+            pl.position.set(mm(q.x),mm(y0+64+115),mm(q.z)); if(ns)pl.rotation.z=Math.PI/2; else pl.rotation.x=Math.PI/2; pl.castShadow=true; G.add(pl)}
           break}
         case 'cbasin':{ const uc=u0+uw/2, ns=(it.wall==='N'||it.wall==='S'), c0=W2R(R,it.wall,uc,1,it.t0+td/2,1);
           const bs=new THREE.Mesh(new THREE.CylinderGeometry(mm(uw/2),mm(uw/2-50),mm(h),40),MAT.quartz); bs.position.set(mm(c0.x),mm(y0+h/2),mm(c0.z)); bs.castShadow=true;
