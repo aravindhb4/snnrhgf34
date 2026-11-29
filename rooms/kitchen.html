@@ -185,7 +185,7 @@ const ROOMS={};
  A(R,'N','plinth',0,3510,0,100,560,{});
  A(R,'N','counter',0,3510,830,20,620,{});
  A(R,'N','tile',0,3510,850,600,10,{lab:'dado / backsplash 600'});
- A(R,'N','hob',830,690,850,25,500,{lab:'hob'});
+ A(R,'N','hob',830,690,850,8,500,{t0:40,lab:'3-burner hob'}); // black glass top, 3 brass burners in a row (bigger centre), cast-iron pan supports, front knobs (Aravindh 29 Nov)
  A(R,'N','sink',2410,880,610,220,450,{t0:70});
  A(R,'N','hood',800,750,1600,550,500,{lab:'T chimney 75'});
  /* first row: clear glass only on the two shutters beside the chimney, plain white for the rest (Aravindh 21 Nov) */
@@ -217,7 +217,7 @@ const ROOMS={};
   ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. One double-door unit, about 1100 long, in the recess right after the pillar, continuing from the sink side under the window. Granite on top. No overlap with the sink run.'],
   ['Sink','White quartz undermount single bowl, about 880 × 450 and 220 deep, in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom down and back into the wall inside the sink cabinet. A 160 towel/cleaner pull-out fills the gap to the pillar.'],
-  ['Hob base','750 wide drawer unit under the hob (reduced from 1000), moved left: corner unit, 200 oil pull-out, 750 hob base, then an 800 drawer unit before the sink. This gives more counter between the hob and the sink. A 750 base takes a 3-burner hob up to about 75 cm; a 4-burner 90 cm hob no longer fits.'],
+  ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then an 800 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, to the ceiling, on the left wall right after the washbasin.'],
@@ -350,7 +350,9 @@ function drawElev(R,wall,letter,title){
         rect(u0,y0,uw,450,c('granite'),3,{rx:16}); rect(u0+30,y0+30,uw-60,390,'none',2,{stroke:c('muted'),rx:10}); break;
       case 'hood': el('path',{d:`M${u0+60} ${Y(y0)} L${u0+uw-60} ${Y(y0)} L${u0+uw/2+170} ${Y(y0+200)} L${u0+uw/2-170} ${Y(y0+200)} Z`,fill:c('panel'),stroke:c('fg'),'stroke-width':4});
         rect(u0+uw/2-150,y0+200,300,h-200,c('panel'),4);break;
-      case 'hob': rect(u0,y0,uw,h,c('granite'),3);break;
+      case 'hob':{ rect(u0,y0,uw,h,'#1c1c1c',2,{rx:4});
+        [[.18,95],[.5,120],[.82,95]].forEach(([f,r])=>{const x=u0+uw*f; rect(x-r*.55,y0+h,r*1.1,22,'#b08a4a',2,{rx:6}); rect(x-r,y0+h+22,r*2,14,'#1c1c1c',2,{rx:4})}); // burners + pan supports
+        break}
       case 'sink':{ // undermount white quartz bowl (hidden behind the shutters, dashed), black waste pipe, black gooseneck tap
         const dash={stroke:c('fg'),'stroke-dasharray':'16 10'}, pu=u0+uw*.7, tu=u0+uw/2;
         rect(u0,y0,uw,h,'none',3,{...dash,rx:30}); line(pu,y0,pu,300,6,dash); line(pu,300,pu+120,300,6,dash);
@@ -422,7 +424,10 @@ function drawPlan(R){
     if(it.kind==='cbasin'){el('ellipse',{cx:b.x+b.w/2,cy:b.z+b.d/2,rx:b.w/2,ry:b.d/2,fill:c('white'),stroke:c('fg'),'stroke-width':6});continue}
     if(['board','hob','sink','tile','plinth','hood','hoodslant','cushion','glassp','grommet'].includes(it.kind)){
       if(it.kind==='grommet'){el('circle',{cx:b.x+b.w/2,cy:b.z+b.d/2,r:30,fill:c('granite'),stroke:c('fg'),'stroke-width':10})}
-      if(it.kind==='hob'||it.kind==='sink')el('rect',{x:b.x+40,y:b.z+40,width:b.w-80,height:b.d-80,fill:'none',stroke:c('fg'),'stroke-width':5,rx:30});
+      if(it.kind==='hob'){const hb=b; el('rect',{x:hb.x,y:hb.z,width:hb.w,height:hb.d,fill:c('granite'),stroke:c('fg'),'stroke-width':5,rx:20});
+        const ns=it.wall==='N'||it.wall==='S'; [[.18,95],[.5,120],[.82,95]].forEach(([f,r])=>{const q=W2R(R,it.wall,it.u0+it.uw*f,1,it.t0+it.td*.42,1);
+          el('circle',{cx:q.x,cy:q.z,r:r,fill:'none',stroke:c('bg'),'stroke-width':8}); el('circle',{cx:q.x,cy:q.z,r:r*.45,fill:'#b08a4a',stroke:'none'})});}
+      if(it.kind==='sink')el('rect',{x:b.x+40,y:b.z+40,width:b.w-80,height:b.d-80,fill:'none',stroke:c('fg'),'stroke-width':5,rx:30});
       continue;}
     if(!it.loose&&it.y0>=1400)continue; // uppers and lofts not in plan
     if(it.kind==='tv'){el('rect',{x:b.x,y:b.z,width:b.w,height:b.d,fill:c('granite')});continue}
@@ -465,7 +470,7 @@ let build3D=()=>{};
   const sun=new THREE.DirectionalLight(0xffffff,0.6); sun.position.set(3,8,6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
   Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); scene.add(sun); scene.add(sun.target);
   const M=(col,o={})=>new THREE.MeshStandardMaterial({color:col,roughness:.75,...o});
-  const MAT={wood:M(0xd2b994),wood2:M(0xae9179),cream:M(0xefe5cc),white:M(0xf7f7f4),sage:M(0x9db39a,{roughness:.45}),taupe:M(0x948a80,{roughness:.95}),emerald:M(0x4f8370,{roughness:.95}),ivory:M(0xece4d3,{roughness:.95}),walnut:M(0x6b4d3a,{roughness:.8}),black:M(0x1c1c1c,{roughness:.6}),quartz:M(0xf5f4f0,{roughness:.35}),silver:M(0xc4c7ca,{metalness:.3,roughness:.4}),panel:M(0xe8e3da),fabric:M(0xbdb8ad,{roughness:.95}),
+  const MAT={wood:M(0xd2b994),wood2:M(0xae9179),cream:M(0xefe5cc),white:M(0xf7f7f4),sage:M(0x9db39a,{roughness:.45}),taupe:M(0x948a80,{roughness:.95}),emerald:M(0x4f8370,{roughness:.95}),ivory:M(0xece4d3,{roughness:.95}),walnut:M(0x6b4d3a,{roughness:.8}),black:M(0x1c1c1c,{roughness:.6}),quartz:M(0xf5f4f0,{roughness:.35}),hobglass:M(0x0e0e0f,{roughness:.08,metalness:.2}),brass:M(0xb08a4a,{metalness:.6,roughness:.35}),silver:M(0xc4c7ca,{metalness:.3,roughness:.4}),panel:M(0xe8e3da),fabric:M(0xbdb8ad,{roughness:.95}),
     granite:M(0x2e2d2b,{roughness:.35}),door:M(0x8d6e52),tile:M(0xe9e6df),metal:M(0xb8b8b4,{metalness:.5,roughness:.35}),
     glass:new THREE.MeshStandardMaterial({color:0xcfe0e4,transparent:true,opacity:.22,roughness:.05,depthWrite:false}),
     mirror:M(0xd9e4e7,{metalness:.8,roughness:.08}),accent:M(0xc77a43),wicker:M(0xc58a4f,{roughness:.95}),alu:M(0xd9dcdf,{metalness:.15,roughness:.4,emissive:0x2a2b2c}),
@@ -573,7 +578,17 @@ let build3D=()=>{};
           const b=W2R(R,it.wall,u0,uw,0,td); o.rotation.y=-Math.PI/2; o.position.set(mm(b.x+b.w),mm(y0),mm(b.z)); o.castShadow=true; G.add(o);
           wbox(R,it,u0+uw/2-150,300,y0+420,h-420,0,250,MAT.metal); break}
         case 'hood': wbox(R,it,u0+60,uw-120,y0,200,0,td,MAT.metal); wbox(R,it,u0+uw/2-150,300,y0+200,h-200,0,300,MAT.metal); break;
-        case 'hob': wbox(R,it,u0,uw,y0,h,40,td,MAT.granite,false); break;
+        case 'hob':{ // 3-burner glass hob: black glass top, brass burners (bigger centre one), black cast-iron pan supports, knobs at the front
+          const T=it.t0, top=y0+h, cyl=(f,t,r,ht,y,mat)=>{const q=W2R(R,it.wall,u0+uw*f,1,t,1),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(ht),32),mat);o.position.set(mm(q.x),mm(y+ht/2),mm(q.z));o.castShadow=true;G.add(o);return o};
+          wbox(R,it,u0,uw,y0,h,T,td,MAT.hobglass,false);
+          wbox(R,it,u0,uw,y0+h-1,1,T,6,MAT.metal,false); wbox(R,it,u0,uw,y0+h-1,1,T+td-6,6,MAT.metal,false); // thin steel trim front/back
+          [[.18,95],[.5,120],[.82,95]].forEach(([f,r])=>{const tc=T+td*.42;
+            cyl(f,tc,r*.62,12,top,MAT.brass); cyl(f,tc,r*.45,10,top+12,MAT.black); cyl(f,tc,r*.22,8,top+22,MAT.brass); // burner ring, cap, inner crown
+            cyl(f,tc,r+8,4,top,MAT.black);                                                                          // drip ring
+            const uc=u0+uw*f; wbox(R,it,uc-r-25,2*r+50,top+30,12,tc-6,12,MAT.black,false); wbox(R,it,uc-6,12,top+30,12,tc-r-25,2*r+50,MAT.black,false); // pan support cross
+            [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>wbox(R,it,uc+a*(r+20)-6,12,top,42,tc+b*(r+20)-6,12,MAT.black,false));               // support legs
+            const k=cyl(f,T+td-35,18,18,top,MAT.metal); });                                                         // knob
+          break}
         case 'sink':{ // white quartz undermount bowl, 220 deep, black waste pipe to the wall, black gooseneck tap
           const q=MAT.quartz,T=it.t0,th=20,pu=u0+uw*.7,pt=T+td*.55;
           wbox(R,it,u0,uw,y0,th,T,td,q,false); wbox(R,it,u0,th,y0,h,T,td,q,false); wbox(R,it,u0+uw-th,th,y0,h,T,td,q,false);

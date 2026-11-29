@@ -612,7 +612,7 @@ const ROOMS={};
  A(R,'N','plinth',0,3510,0,100,560,{});
  A(R,'N','counter',0,3510,830,20,620,{});
  A(R,'N','tile',0,3510,850,600,10,{lab:'dado / backsplash 600'});
- A(R,'N','hob',830,690,850,25,500,{lab:'hob'});
+ A(R,'N','hob',830,690,850,8,500,{t0:40,lab:'3-burner hob'}); // black glass top, 3 brass burners in a row (bigger centre), cast-iron pan supports, front knobs (Aravindh 29 Nov)
  A(R,'N','sink',2410,880,610,220,450,{t0:70});
  A(R,'N','hood',800,750,1600,550,500,{lab:'T chimney 75'});
  /* first row: clear glass only on the two shutters beside the chimney, plain white for the rest (Aravindh 21 Nov) */
@@ -644,7 +644,7 @@ const ROOMS={};
   ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. One double-door unit, about 1100 long, in the recess right after the pillar, continuing from the sink side under the window. Granite on top. No overlap with the sink run.'],
   ['Sink','White quartz undermount single bowl, about 880 × 450 and 220 deep, in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom down and back into the wall inside the sink cabinet. A 160 towel/cleaner pull-out fills the gap to the pillar.'],
-  ['Hob base','750 wide drawer unit under the hob (reduced from 1000), moved left: corner unit, 200 oil pull-out, 750 hob base, then an 800 drawer unit before the sink. This gives more counter between the hob and the sink. A 750 base takes a 3-burner hob up to about 75 cm; a 4-burner 90 cm hob no longer fits.'],
+  ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then an 800 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, to the ceiling, on the left wall right after the washbasin.'],
@@ -1248,7 +1248,17 @@ let focusRoom=()=>{}, setWalls=()=>{};
           break}
         case 'flap': wbox(R,it,u0,uw,y0,h,t0,td,MAT.wood); break;
         case 'hoodslant': case 'hood': wbox(R,it,u0+uw/2-450,900,y0,300,t0,td,MAT.metal); wbox(R,it,u0+uw/2-150,300,y0+300,Math.max(100,h-300),t0,300,MAT.metal); break;
-        case 'hob': wbox(R,it,u0,uw,y0,h,40,td,MAT.granite,false); break;
+        case 'hob':{ MAT.hobglass=MAT.hobglass||M(0x0e0e0f,{roughness:.08}); MAT.brass=MAT.brass||M(0xb08a4a,{metalness:.5,roughness:.35}); // 3-burner glass hob: black glass top, brass burners (bigger centre one), black cast-iron pan supports, knobs at the front
+          const T=it.t0!=null?it.t0:40, top=y0+h, cyl=(f,t,r,ht,y,mat)=>{const q=W2R(R,it.wall,u0+uw*f,1,t,1),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(ht),32),mat);o.position.set(mm(q.x),mm(y+ht/2),mm(q.z));o.castShadow=true;G.add(o);return o};
+          wbox(R,it,u0,uw,y0,h,T,td,MAT.hobglass,false);
+          wbox(R,it,u0,uw,y0+h-1,1,T,6,MAT.metal,false); wbox(R,it,u0,uw,y0+h-1,1,T+td-6,6,MAT.metal,false); // thin steel trim front/back
+          [[.18,95],[.5,120],[.82,95]].forEach(([f,r])=>{const tc=T+td*.42;
+            cyl(f,tc,r*.62,12,top,MAT.brass); cyl(f,tc,r*.45,10,top+12,MAT.black); cyl(f,tc,r*.22,8,top+22,MAT.brass); // burner ring, cap, inner crown
+            cyl(f,tc,r+8,4,top,MAT.black);                                                                          // drip ring
+            const uc=u0+uw*f; wbox(R,it,uc-r-25,2*r+50,top+30,12,tc-6,12,MAT.black,false); wbox(R,it,uc-6,12,top+30,12,tc-r-25,2*r+50,MAT.black,false); // pan support cross
+            [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>wbox(R,it,uc+a*(r+20)-6,12,top,42,tc+b*(r+20)-6,12,MAT.black,false));               // support legs
+            const k=cyl(f,T+td-35,18,18,top,MAT.metal); });                                                         // knob
+          break}
         case 'sink':{ if(it.t0==null){wbox(R,it,u0,uw,y0,h,60,td,MAT.metal,false);break}
           const q=MAT.quartz||(MAT.quartz=M(0xf5f4f0,{roughness:.35})),T=it.t0,th=20,pu=u0+uw*.7,pt=T+td*.55; // white quartz undermount bowl, black waste + gooseneck tap (kitchen 29 Nov)
           wbox(R,it,u0,uw,y0,th,T,td,q,false); wbox(R,it,u0,th,y0,h,T,td,q,false); wbox(R,it,u0+uw-th,th,y0,h,T,td,q,false);
