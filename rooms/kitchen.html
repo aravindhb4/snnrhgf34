@@ -163,7 +163,7 @@ const ROOMS={};
  /* washbasin as in the bathrooms (Aravindh 29 Nov): wall-hung vanity, black granite top, round countertop basin, black tap,
     black bottle trap and waste pipe visible under the vanity, rounded mirror with a black edge */
  /* 29 Nov (designer): wall-hung ceramic basin with a semi-pedestal that hides the trap and pipes; no cabinet, floor clear */
- A(R,'W','whbasin',250,450,680,150,400,{lab:'wall-hung basin',dim:true});
+ A(R,'W','whbasin',250,450,450,380,400,{lab:'basin',dim:true}); // one-piece wall-hung ceramic, flared top tapering into a pedestal (Hindware ref, 29 Nov)
  A(R,'W','glassp',290,370,1150,700,10,{frame:true,lab:'mirror'});
  A(R,'W','unit',730,600,100,2050,600,{mat:'ivory',cols:1,rows:3,open:'door',lab:'tall unit',dim:true});
  A(R,'W','unit',730,600,2150,750,600,{mat:'ivory',cols:1});
@@ -211,7 +211,7 @@ const ROOMS={};
   ['Room','12′6″ × 10′6″ (3810 × 3200). Cooking wall is the 12′6″ side; the entrance is in the wall opposite it. Confirmed by Aravindh.'],
   ['Entrance','About 4′ (1220) wide at the end of the wall opposite the cooking wall, next to the common-toilet wall. That leaves about 8′6″ (2590) of wall for the appliances.'],
   ['Entrance wall','From the window corner: 100 gap, washing machine (600) on the tiled corner with the drain, 100 gap, dishwasher (600), 150 gap, fridge (555), about 75 to the fridge plug, then open floor to the entrance. Granite top 0–1400 over the WM and DW, underside at 950 (100 clear of the 848 WM, room for anti-vibration feet), top at 970. Two cable holes with grommets at the back of the granite so the plugs reach the socket above the tiles. The water inlet (about 900) sits just below the granite, reached by sliding the WM or DW out. Site tiles kept: white marble 600 × 300, floor to 1200.'],
-  ['Washbasin','Designer suggestion (29 Nov): wall-hung white ceramic basin, about 450 × 400, rim at about 830, with a semi-pedestal below that hides the trap and pipes. No cabinet, so the floor stays clear. Black pillar tap; rounded mirror with a black edge above. The semi-pedestal is screwed to the wall and comes off, so the trap can still be reached for repairs. About 250 in from the entrance; water and drain from the common toilet behind this wall, to be checked with the builder.'],
+  ['Washbasin','Integrated pedestal basin (Hindware style, 29 Nov): one-piece wall-hung white ceramic, about 450 × 400 at the rim (rim at 830), flaring down into a 260 pedestal that hides the trap and pipes and stops at about 450 above the floor, so the floor stays clear. Black pillar tap; rounded mirror with a black edge above. For repairs the trap is reached from below the pedestal; the basin itself is bolted to the wall and can be taken down if needed. About 250 in from the entrance; water and drain from the common toilet behind this wall, to be checked with the builder.'],
   ['Appliances','Your models: Samsung RT28C3053S8 fridge, silver, 555 W × 637 D × 1545 H (100 left, ~300 right, 50 behind for heat). Bosch WAJ24266IN 7 kg front-load, silver, 598 W × 550 D × 848 H. Bosch 13-place freestanding dishwasher, white, 600 W × 600 D × 845 H. Sizes from standard specs, check against the listings.'],
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
   ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
@@ -366,10 +366,9 @@ function drawElev(R,wall,letter,title){
         line(u0+10,y0+56,u0+10,y0+h-14,6,{stroke:k}); line(u0+uw-10,y0+56,u0+uw-10,y0+h-14,6,{stroke:k});
         [y0+95,y0+150].forEach(y=>line(u0+10,y,u0+uw-10,y,4,{stroke:k})); rect(u0+4,y0+h-24,uw-8,20,k,1,{rx:10}); // rails + top rim
         break}
-      case 'whbasin':{ const uc=u0+uw/2;
-        rect(uc-15,y0+h,30,200,'#1c1c1c',2,{rx:10}); rect(uc-12,y0+h+175,24,25,'#1c1c1c',1,{rx:6});   // black pillar tap on the basin
-        rect(u0,y0,uw,h,c('white'),3,{stroke:c('fg'),rx:50});                                        // wall-hung basin
-        rect(uc-90,y0-300,180,300,c('white'),3,{stroke:c('fg'),rx:40});                              // semi-pedestal (hides trap and pipes)
+      case 'whbasin':{ const uc=u0+uw/2, top=y0+h, sk=130, fl=top-190; // integrated pedestal basin: flared rim tapering into a pedestal skirt
+        rect(uc-15,top,30,210,'#1c1c1c',2,{rx:10}); rect(uc-12,top+185,24,25,'#1c1c1c',1,{rx:6});    // black pillar tap
+        el('path',{d:`M${u0} ${Y(top)} L${u0+uw} ${Y(top)} L${u0+uw-8} ${Y(top-25)} Q${uc+sk} ${Y(top-60)} ${uc+sk} ${Y(fl)} L${uc+sk-6} ${Y(y0+20)} Q${uc+sk-6} ${Y(y0)} ${uc+sk-30} ${Y(y0)} L${uc-sk+30} ${Y(y0)} Q${uc-sk+6} ${Y(y0)} ${uc-sk+6} ${Y(y0+20)} L${uc-sk} ${Y(fl)} Q${uc-sk} ${Y(top-60)} ${u0+8} ${Y(top-25)} Z`,fill:c('white'),stroke:c('fg'),'stroke-width':3});
         break}
       case 'cbasin':{ const uc=u0+uw/2;
         rect(uc-15,y0,30,330,'#1c1c1c',2,{rx:10});                       // black tap behind the bowl
@@ -638,14 +637,13 @@ let build3D=()=>{};
           for(let n=0;n<6;n++){const q=W2R(R,it.wall,u0+230+n*32,1,T+td/2,1),pl=new THREE.Mesh(new THREE.CylinderGeometry(mm(115),mm(115),mm(10),36),MAT.white); // white plates standing
             pl.position.set(mm(q.x),mm(y0+64+115),mm(q.z)); if(ns)pl.rotation.z=Math.PI/2; else pl.rotation.x=Math.PI/2; pl.castShadow=true; G.add(pl)}
           break}
-        case 'whbasin':{ const uc=u0+uw/2, ns=(it.wall==='N'||it.wall==='S'), cer=MAT.quartz;
-          const oval=(r,ht,y,t,dep,mat)=>{const q=W2R(R,it.wall,uc,1,t,1),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(ht),40),mat);o.position.set(mm(q.x),mm(y+ht/2),mm(q.z));if(ns)o.scale.z=dep/(2*r);else o.scale.x=dep/(2*r);o.castShadow=true;G.add(o);return o};
-          wbox(R,it,u0+20,uw-40,y0,h,0,120,cer,false);                       // back of the basin against the wall
-          oval(uw/2,h,y0,td/2+20,td-40,cer);                                 // rounded front
-          oval(uw/2-35,4,y0+h-2,td/2+30,td-110,M(0xdcdcd8,{roughness:.25})); // bowl
-          wbox(R,it,uc-90,180,y0-300,300,0,130,cer,false);                   // semi-pedestal: hides trap and pipes, floor stays clear
-          oval(90,300,y0-300,130,160,cer);
-          wbox(R,it,uc-15,30,y0+h,200,30,35,MAT.black,false); wbox(R,it,uc-12,24,y0+h+175,24,30,140,MAT.black,false); // black pillar tap
+        case 'whbasin':{ const uc=u0+uw/2, top=y0+h, cer=MAT.quartz, N=10; // one-piece integrated pedestal basin, built as tapering slices
+          wbox(R,it,u0,uw,top-25,25,0,td,cer,false);                                            // rim
+          for(let k=0;k<N;k++){const f=Math.pow((k+1)/N,1.8), w=uw-16-(uw-16-260)*f, d=td-10-(td-10-260)*f, sh=16, yy=top-25-(k+1)*sh;
+            wbox(R,it,uc-w/2,w,yy,sh,0,d,cer,false)}                                            // flare
+          const fb=top-25-N*16; wbox(R,it,uc-130,260,y0,fb-y0,0,260,cer,false);                // pedestal skirt, ends well above the floor
+          wbox(R,it,uc-(uw-70)/2,uw-70,top-2,4,40,td-90,M(0xdcdcd8,{roughness:.25}),false);    // bowl
+          wbox(R,it,uc-15,30,top,210,30,35,MAT.black,false); wbox(R,it,uc-12,24,top+185,24,30,140,MAT.black,false); // black pillar tap
           break}
         case 'cbasin':{ const uc=u0+uw/2, ns=(it.wall==='N'||it.wall==='S'), c0=W2R(R,it.wall,uc,1,it.t0+td/2,1);
           const bs=new THREE.Mesh(new THREE.CylinderGeometry(mm(uw/2),mm(uw/2-50),mm(h),40),MAT.quartz); bs.position.set(mm(c0.x),mm(y0+h/2),mm(c0.z)); bs.castShadow=true;
