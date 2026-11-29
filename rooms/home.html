@@ -651,7 +651,7 @@ const ROOMS={};
   ['Tall unit','600 wide, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
   ['Oil pull-out','200 wide pull-out for oil bottles and spices, left of the hob, next to the corner unit.'],
-  ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top, two medium wicker baskets below, open frame), a 600 drawer unit, then the corner unit (magic corner or carousel).'],
+  ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), a 600 drawer unit, then the corner unit (magic corner or carousel).'],
   ['Handles','Base cabinets under the counter (drawers, pull-outs, corner and sink units, wicker top drawer, window-wall unit): handleless, with a slim black J-profile grip along the top edge (28 Nov). Everything else keeps slim black bar handles placed by how each front opens: upright on the opening side of doors (tall unit boxes on the side), a short upright bar at the bottom corner of the top-row shutters, pairs meeting in the middle. None on the dishwasher and washing machine.'],
   ['Open points','Measure the wall lengths, entrance and window positions, and existing water points.']];
  ROOMS.kitchen=R}
@@ -1240,12 +1240,26 @@ let focusRoom=()=>{}, setWalls=()=>{};
           if(!it.noL)wbox(R,it,u0,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood)); if(!it.noR)wbox(R,it,u0+uw-18,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood));
           for(let i=0;i<=(it.shelves||3);i++)wbox(R,it,u0,uw,y0+i*(h-18)/(it.shelves||3),18,t0,td,(MAT[it.mat]||MAT.wood));
           (it.books||[]).forEach(([bu,bw,by,bh,bd,ci])=>wbox(R,it,bu,bw,by,bh,t0+20,bd,BOOKM[ci],false));break;
-        case 'wicker':{const wm=MAT[it.mat]||m, wk=MAT.wicker||(MAT.wicker=new THREE.MeshStandardMaterial({color:0xc58a4f,roughness:.95})); // open taupe frame, closed top drawer, two wicker baskets (kitchen page, 28 Nov)
-          wbox(R,it,u0,uw,y0,h,t0,12,MAT.panel,false); wbox(R,it,u0,18,y0,h,t0,td,wm,false); wbox(R,it,u0+uw-18,18,y0,h,t0,td,wm,false);
-          wbox(R,it,u0,uw,y0,18,t0,td,wm,false); wbox(R,it,u0,uw,y0+h-18,18,t0,td,wm,false);
-          const bk=it.topDrawer?[[y0+30,200],[y0+290,200]]:[[y0+40,260],[y0+380,260]];
-          if(it.topDrawer){wbox(R,it,u0,uw,y0+h-200,200,t0,td,wm,true); wbox(R,it,u0+12,uw-24,y0+h-28,18,t0+td-6,12,MAT.handle,false)}
-          bk.forEach(([by,bh])=>{wbox(R,it,u0+30,uw-60,by,22,t0+20,td-30,wm,false); wbox(R,it,u0+50,uw-100,by+22,bh,t0+40,td-80,wk,true); wbox(R,it,u0+uw/2-6,12,by+22,bh+10,t0+40,td-80,wk,false)});
+        case 'wicker':{ // open unit as in Aravindh's photo (29 Nov): light wood inner frame, wooden pull-out trays, wicker baskets split front-to-back, pulled out a little, vegetables inside
+          Object.assign(MAT,{trayWood:MAT.trayWood||M(0xd9b98c,{roughness:.7}),vTomato:MAT.vTomato||M(0xc8322a,{roughness:.4}),vOnion:MAT.vOnion||M(0x8e3a5a,{roughness:.5}),vPotato:MAT.vPotato||M(0xb08b5a,{roughness:.9}),vLime:MAT.vLime||M(0x6a9a2e,{roughness:.5}),wicker:MAT.wicker||M(0xc58a4f,{roughness:.95})});
+          const W=MAT.trayWood;
+          wbox(R,it,u0,uw,y0,h,0,12,W,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false);
+          wbox(R,it,u0+18,10,y0,h,12,td-12,W,false); wbox(R,it,u0+uw-28,10,y0,h,12,td-12,W,false);             // light wood lining
+          wbox(R,it,u0,uw,y0,18,0,td,m,false); wbox(R,it,u0,uw,y0+h-18,18,0,td,m,false);
+          const bk=it.topDrawer?[[y0+30,200,170],[y0+290,200,90]]:[[y0+40,260,170],[y0+380,260,90]];
+          if(it.topDrawer){wbox(R,it,u0,uw,y0+h-200,200,0,td,m,true); wbox(R,it,u0+12,uw-24,y0+h-28,18,td-6,12,MAT.black,false);}
+          const V=[MAT.vTomato,MAT.vOnion,MAT.vPotato,MAT.vLime], ns=(it.wall==='N'||it.wall==='S');
+          bk.forEach(([by,bh,pull],bi)=>{const T=20+pull, D=td-40, bw=uw-60, b0=u0+30, wb=MAT.wicker, th=12, top=by+18+bh*.7;
+            wbox(R,it,b0,bw,by,18,T,D,W,false); wbox(R,it,b0,bw,by+18,30,T+D-8,8,W,false);                 // tray + front lip
+            wbox(R,it,b0+10,bw-20,by+18,th,T+10,D-20,wb,false);                                              // basket bottom
+            wbox(R,it,b0+10,th,by+18,bh*.7,T+10,D-20,wb,false); wbox(R,it,b0+bw-10-th,th,by+18,bh*.7,T+10,D-20,wb,false);
+            wbox(R,it,b0+10,bw-20,by+18,bh*.7,T+10,th,wb,false); wbox(R,it,b0+10,bw-20,by+18,bh*.7,T+D-10-th,th,wb,false);
+            wbox(R,it,b0+bw/2-6,12,by+18,bh*.7+12,T+10,D-20,wb,false);                                       // centre split
+            wbox(R,it,b0+6,bw-12,top-4,14,T+6,18,wb,false); wbox(R,it,b0+6,bw-12,top-4,14,T+D-24,18,wb,false); // woven rim
+            for(let k=0;k<14;k++){const side=k%2, fu=b0+30+((k*53)%((bw/2)-70))+side*(bw/2), ft=T+40+((k*97)%(D-90)), v=V[(k+bi)%4], r=v===MAT.vLime?28:v===MAT.vPotato?38:42;
+              const q=W2R(R,it.wall,fu,1,ft,1), o=new THREE.Mesh(new THREE.SphereGeometry(mm(r),18,14),v);
+              o.position.set(mm(q.x),mm(by+18+th+r+(k>7?r*1.2:0)),mm(q.z)); if(v===MAT.vPotato){if(ns)o.scale.z=.75;else o.scale.x=.75} o.castShadow=true; G.add(o)}
+          });
           break}
         case 'flap': wbox(R,it,u0,uw,y0,h,t0,td,MAT.wood); break;
         case 'hoodslant': case 'hood': wbox(R,it,u0+uw/2-450,900,y0,300,t0,td,MAT.metal); wbox(R,it,u0+uw/2-150,300,y0+300,Math.max(100,h-300),t0,300,MAT.metal); break;
