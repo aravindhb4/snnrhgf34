@@ -11,15 +11,15 @@
 /* Layout: single column drawing sheet; elevation, then 3D, then spec list */
 :root{
   --bg:#f7f7f5; --fg:#1d1d1b; --muted:#76746f; --line:#d9d7d2;
-  --wood:#d8c3a3; --walnut:#6b4d3a; --ivory:#ece4d3; --grey:#a3a29f; --rose:#c48a7c; --granite:#3a3936; --glass:#dfe8ea; --panel:#eeebe5; --fabric:#c9c6bd;
+  --wood:#d8c3a3; --walnut:#6b4d3a; --ivory:#ece4d3; --rose:#c48a7c; --granite:#3a3936; --glass:#dfe8ea; --panel:#eeebe5; --fabric:#c9c6bd;
   --font:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#171716; --fg:#ecebe7; --muted:#9a9891; --line:#3a3936;
-  --wood:#8a7458; --walnut:#4a3527; --ivory:#cfc7b6; --grey:#6f6e6a; --rose:#b07a6d; --granite:#0c0c0b; --glass:#2c3638; --panel:#232321; --fabric:#4a4843; color-scheme:dark}}
+  --wood:#8a7458; --walnut:#4a3527; --ivory:#cfc7b6; --rose:#b07a6d; --granite:#0c0c0b; --glass:#2c3638; --panel:#232321; --fabric:#4a4843; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#171716; --fg:#ecebe7; --muted:#9a9891; --line:#3a3936;
-  --wood:#8a7458; --walnut:#4a3527; --ivory:#cfc7b6; --grey:#6f6e6a; --rose:#b07a6d; --granite:#0c0c0b; --glass:#2c3638; --panel:#232321; --fabric:#4a4843; color-scheme:dark}
+  --wood:#8a7458; --walnut:#4a3527; --ivory:#cfc7b6; --rose:#b07a6d; --granite:#0c0c0b; --glass:#2c3638; --panel:#232321; --fabric:#4a4843; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.5}
 main{max-width:1040px;margin:0 auto;padding-block:32px 48px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -75,7 +75,7 @@ dt{color:var(--muted)} dd{margin:0;min-width:0}
       <dt>Crockery</dt><dd>About 1′9″ (537) wide, single door, upper 1300–2500 in ivory white with vertical transparent fluted glass and a rose gold rim; stops at 2500, nothing above it (beam left exposed). Charging socket in the open gap.</dd>
       <dt>Pooja</dt><dd>About 2′3″ (680), right of the beam, attached to the crockery. Open gap 690–1300 (2′) with the existing switch board. Upper 1300–2500 (1200), top level with the crockery, ivory white with two doors of vertical transparent fluted glass and rose gold rims. Temple top in gopuram style: 2 tapering tiers with small arch niches, a small rounded top step and a large metal kalasam; sits above the pooja in the 400 below the ceiling, tip at about 2880.</dd>
       <dt>Version 2</dt><dd>Tall crockery: one full-height unit, pull-outs at the bottom and the glass door running straight from 670 to 2500, no gap and no granite on the crockery, 450 deep throughout. Only the pooja keeps the granite and the gap for the switch board. The charging socket moves to the pooja gap or the bench side.</dd>
-      <dt>Finishes</dt><dd>Decided 22 Nov: crockery and pooja changed to ivory white (23 Nov); base unit in Grey Panther SM (trial, 6 Dec; was ivory) with black granite on top; all handles black. The bench frame, table and chairs are shown in dark walnut matte as standalone furniture.</dd>
+      <dt>Finishes</dt><dd>Decided 22 Nov: crockery and pooja changed to ivory white (23 Nov); base unit in ivory super matte with black granite on top; all handles black. The bench frame, table and chairs are shown in dark walnut matte as standalone furniture.</dd>
       <dt>Base</dt><dd>One granite top at 690 (lowered so the gap below the uppers is 2′) across crockery and pooja (1217 long), 450 deep, rounded front corners, pull-outs below. Only the outer corners of each run of units are rounded; where units touch they merge as one block with square joints. Handles are slim brushed aluminium bar handles (drawers, glass and pooja doors, top storage).</dd>
       <dt>Open points</dt><dd>Measure wall length, beam position, beam soffit height and switch board height; the temple tip is set from the beam soffit.</dd>
     </dl>
@@ -143,7 +143,7 @@ function drawElev(L){
   // base
   rect(C0+30,0,P1-C0-60,PL,c('panel'),3);
   const drawers=(x,w,cols,rows)=>{const h=BASE-PL,cw=w/cols;for(let j=0;j<cols;j++)for(let i=0;i<rows;i++){const dx=x+j*cw;
-    rect(dx+8,PL+i*h/rows+8,cw-16,h/rows-16,c('grey'),3,{r:[0,0,(i===0&&dx+cw>=P1-1)?40:0,(i===0&&dx<=C0+1)?40:0]});line(dx+cw/2-40,PL+(i+1)*h/rows-50,dx+cw/2+40,PL+(i+1)*h/rows-50,7,{stroke:'#1d1d1b'})}};
+    rect(dx+8,PL+i*h/rows+8,cw-16,h/rows-16,c('ivory'),3,{r:[0,0,(i===0&&dx+cw>=P1-1)?40:0,(i===0&&dx<=C0+1)?40:0]});line(dx+cw/2-40,PL+(i+1)*h/rows-50,dx+cw/2+40,PL+(i+1)*h/rows-50,7,{stroke:'#1d1d1b'})}};
   drawers(C0,C1-C0,1,2); if(L.niche)drawers(B0,B1-B0,1,1); drawers(P0,P1-P0,L.pCols,2);
   const G0=L.tall?P0:C0-15; rect(G0,BASE,P1-G0,GR+10,c('granite'),3,{rx:12});
   const CU=L.tall?PL:UP;
@@ -223,7 +223,7 @@ let build3D=()=>{};
   const wood=M(0xd2b994), woodD=M(0xb99c74), wall=M(0xf1efea), floor=M(0xe4e0d8), gran=M(0x2e2d2b,{roughness:.35}),
         glass=new THREE.MeshStandardMaterial({color:0xcfe0e4,transparent:true,opacity:.3,roughness:.05}),
         panel=M(0xe8e3da), metal=M(0x9c8150,{metalness:.6,roughness:.4}), alu=M(0x1d1d1b,{roughness:.6}), white=M(0xfafaf8), fabric=M(0xbdb8ad,{roughness:.95}),
-        tableM=M(0x6b4d3a,{roughness:.8}), walnut=M(0x6b4d3a,{roughness:.8}), walnutD=M(0x5a3f2f,{roughness:.8}), ivory=M(0xece4d3,{roughness:.9}), ivoryD=M(0xdfd6c4,{roughness:.9}), grey=M(0xa3a29f,{roughness:.95}), rose=M(0xc8907f,{metalness:.35,roughness:.35,emissive:0x2a1410}), fluteM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}), lineM=new THREE.LineBasicMaterial({color:0x6f6b63});
+        tableM=M(0x6b4d3a,{roughness:.8}), walnut=M(0x6b4d3a,{roughness:.8}), walnutD=M(0x5a3f2f,{roughness:.8}), ivory=M(0xece4d3,{roughness:.9}), ivoryD=M(0xdfd6c4,{roughness:.9}), rose=M(0xc8907f,{metalness:.35,roughness:.35,emissive:0x2a1410}), fluteM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}), lineM=new THREE.LineBasicMaterial({color:0x6f6b63});
   const mm=v=>v/1000;
   let G=scene;
   function slab(x,y,z,w,h,d,rad,m,parent){ // rounded-corner slab in plan
@@ -289,7 +289,7 @@ let build3D=()=>{};
     const {P0,P1}=L, BD=450;
     box(C0+30,0,10,P1-C0-60,PL,BD-50,woodD,false);
     const drawers=(x,w,cols,rows)=>{const h=BASE-PL,cw=w/cols;for(let j=0;j<cols;j++)for(let i=0;i<rows;i++){const dx=x+j*cw;
-      box(dx+4,PL+i*h/rows+4,0,cw-8,h/rows-8,BD,grey,true,[0,0,(i===0&&dx+cw>=P1-1)?50:0,(i===0&&dx<=C0+1)?50:0]);box(dx+cw/2-50,PL+(i+1)*h/rows-55,BD,100,14,16,alu,false)}};
+      box(dx+4,PL+i*h/rows+4,0,cw-8,h/rows-8,BD,ivory,true,[0,0,(i===0&&dx+cw>=P1-1)?50:0,(i===0&&dx<=C0+1)?50:0]);box(dx+cw/2-50,PL+(i+1)*h/rows-55,BD,100,14,16,alu,false)}};
     drawers(C0,C1-C0,1,2); if(L.niche)drawers(B0,B1-B0,1,1); drawers(P0,P1-P0,L.pCols,2);
     const G0=L.tall?P0:C0-15; slab(G0,BASE,0,P1-G0,GR,BD+25,30,gran);
     if(!L.tall)box(C0,CT,0,C1-C0,UP-CT,10,panel,false); box(P0,CT,0,P1-P0,UP-CT,10,panel,false);
