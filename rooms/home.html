@@ -1522,6 +1522,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
   for(const sp of SPACES){const cx=mm((sp.x0+sp.x1)/2),cz=mm((sp.z0+sp.z1)/2),s=Math.max(mm(sp.x1-sp.x0),mm(sp.z1-sp.z0));
     VIEWS[sp.id]={t:[cx,0.9,cz],p:[cx+s*0.5,s*1.1+2.4,cz+s*1.1+1.6]}}
   VIEWS.photo2={t:[mm(PHOTO2.xc),1.5,mm(PHOTO2.z)],p:[mm(PHOTO2.xc),1.6,mm(PHOTO2.z)-2.4]}; // eye-level view of the second photo wall from the living room
+  VIEWS.lobby={t:[11.3,0.9,2.5],p:[13.6,4.2,-1.0]}; // entrance lobby: main door, footwear bench, mirror and name board
   VIEWS.photo={t:[mm(PHOTO.x),1.5,mm(PHOTO.zc)],p:[mm(PHOTO.x)+2.6,1.6,mm(PHOTO.zc)]}; // eye-level view of the passage photo wall from the living room
   window.__view=(t,p)=>{ctl.target.set(...t);cam.position.set(...p);ctl.update()};
   focusRoom=id=>{const v=VIEWS[id]||VIEWS.all; ctl.target.set(...v.t); cam.position.set(...v.p); ctl.update();
@@ -1533,7 +1534,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
 })();
 
 /* ---------- controls ---------- */
-const FOCUS=[['all','Whole home'],['living','Living'],['dining','Dining'],['kitchen','Kitchen'],['bedroom-1','Master'],['bedroom-2','Guest large'],['bedroom-3','Guest small'],['photo','Photo wall (passage)'],['photo2','Photo wall (Guest small)']];
+const FOCUS=[['all','Whole home'],['living','Living'],['dining','Dining'],['kitchen','Kitchen'],['bedroom-1','Master'],['bedroom-2','Guest large'],['bedroom-3','Guest small'],['lobby','Entrance'],['photo','Photo wall (passage)'],['photo2','Photo wall (Guest small)']];
 {const f=document.getElementById('focus');FOCUS.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.id=id;b.onclick=()=>focusRoom(id);f.appendChild(b)})}
 document.getElementById('wFull').onclick=()=>{setWalls(false);wFull.setAttribute('aria-pressed',true);wLow.setAttribute('aria-pressed',false)};
 document.getElementById('wLow').onclick=()=>{setWalls(true);wFull.setAttribute('aria-pressed',false);wLow.setAttribute('aria-pressed',true)};
