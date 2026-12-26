@@ -14,17 +14,17 @@
 <style>
 :root{
   --bg:#f7f7f5; --fg:#1d1d1b; --muted:#76746f; --line:#d9d7d2;
-  --wood:#d8c3a3; --wood2:#b9a08a; --cream:#efe6cf; --white:#fbfbf9; --wgrey:#d6d1ca; --granite:#3a3936; --glass:#dfe8ea; --silver:#c9ccce; --sage:#9db39a; --ivory:#ece4d3; --glow:#d9a94a; --grey:#a3a29f; --oak:#bf9b6e; --taupe:#948a80; --mauve:#8c746f; --emerald:#4a7d6b; --walnut:#6b4d3a; --handle:#1c1c1c;
+  --wood:#d8c3a3; --wood2:#b9a08a; --cream:#efe6cf; --white:#fbfbf9; --wgrey:#d6d1ca; --granite:#3a3936; --glass:#dfe8ea; --silver:#c9ccce; --sage:#9db39a; --ivory:#ece4d3; --glow:#d9a94a; --grey:#a3a29f; --oak:#bf9b6e; --taupe:#948a80; --mauve:#bd8d84; --emerald:#4a7d6b; --walnut:#6b4d3a; --handle:#1c1c1c;
   --panel:#eeebe5; --fabric:#c9c6bd; --door:#9c7d5f; --tile:#e6e3dc; --paper:#8fa58a; --rug:#e3d6bf; --alu:#a3a7aa; --accent:#b4612b; --sofa:#8a4a2c;
   --font:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#171716; --fg:#ecebe7; --muted:#9a9891; --line:#3a3936;
-  --wood:#8a7458; --wood2:#6e5a4b; --cream:#5d5747; --white:#2e2e2b; --wgrey:#4a4845; --granite:#0c0c0b; --glass:#2c3638; --silver:#55585a; --sage:#56664f; --ivory:#57524a; --glow:#c99a45; --grey:#6f6e6a; --oak:#7a5c40; --taupe:#5e5650; --mauve:#5e4e4a; --emerald:#3a6656; --walnut:#4a3527; --handle:#0e0e0e;
+  --wood:#8a7458; --wood2:#6e5a4b; --cream:#5d5747; --white:#2e2e2b; --wgrey:#4a4845; --granite:#0c0c0b; --glass:#2c3638; --silver:#55585a; --sage:#56664f; --ivory:#57524a; --glow:#c99a45; --grey:#6f6e6a; --oak:#7a5c40; --taupe:#5e5650; --mauve:#6e504b; --emerald:#3a6656; --walnut:#4a3527; --handle:#0e0e0e;
   --panel:#232321; --fabric:#4a4843; --door:#5c4a39; --tile:#2a2a27; --paper:#4d5c4a; --rug:#3a352d; --alu:#b9bdc0; --accent:#e08a4f; --sofa:#6b3820; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#171716; --fg:#ecebe7; --muted:#9a9891; --line:#3a3936;
-  --wood:#8a7458; --wood2:#6e5a4b; --cream:#5d5747; --white:#2e2e2b; --wgrey:#4a4845; --granite:#0c0c0b; --glass:#2c3638; --silver:#55585a; --sage:#56664f; --ivory:#57524a; --glow:#c99a45; --grey:#6f6e6a; --oak:#7a5c40; --taupe:#5e5650; --mauve:#5e4e4a; --emerald:#3a6656; --walnut:#4a3527; --handle:#0e0e0e;
+  --wood:#8a7458; --wood2:#6e5a4b; --cream:#5d5747; --white:#2e2e2b; --wgrey:#4a4845; --granite:#0c0c0b; --glass:#2c3638; --silver:#55585a; --sage:#56664f; --ivory:#57524a; --glow:#c99a45; --grey:#6f6e6a; --oak:#7a5c40; --taupe:#5e5650; --mauve:#6e504b; --emerald:#3a6656; --walnut:#4a3527; --handle:#0e0e0e;
   --panel:#232321; --fabric:#4a4843; --door:#5c4a39; --tile:#2a2a27; --paper:#4d5c4a; --rug:#3a352d; --alu:#b9bdc0; --accent:#e08a4f; --sofa:#6b3820; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.5;margin:0}
 main{max-width:1100px;margin:0 auto;padding-block:32px 48px;
@@ -595,22 +595,22 @@ const ROOMS={};
  /* 29 Nov (designer): wall-hung ceramic basin with a semi-pedestal that hides the trap and pipes; no cabinet, floor clear */
  A(R,'W','whbasin',250,450,450,380,400,{lab:'basin',dim:true}); // one-piece wall-hung ceramic, flared top tapering into a pedestal (Hindware ref, 29 Nov)
  A(R,'W','glassp',290,370,1150,700,10,{frame:true,lab:'mirror'});
- A(R,'W','unit',730,600,100,2050,600,{mat:'ivory',cols:1,lab:'tall unit',dim:true});
+ A(R,'W','unit',730,600,100,2050,600,{mat:'mauve',cols:1,lab:'tall unit',dim:true});
  A(R,'W','unit',730,600,2150,750,600,{mat:'ivory',cols:1});
- A(R,'W','wicker',1330,670,100,730,580,{mat:'taupe',topDrawer:true,lab:'wicker baskets',dim:true});
- A(R,'W','unit',2000,600,100,730,580,{mat:'taupe',rows:3,dim:true});
+ A(R,'W','wicker',1330,670,100,730,580,{mat:'mauve',topDrawer:true,lab:'wicker baskets',dim:true});
+ A(R,'W','unit',2000,600,100,730,580,{mat:'mauve',rows:3,dim:true});
  A(R,'W','plinth',1330,1870,0,100,560,{});
  A(R,'W','counter',1330,1270,830,20,620,{});
  A(R,'W','tile',1330,1870,850,600,10,{lab:'dado 600'});
  A(R,'W','unit',1330,1520,1450,700,350,{mat:'ivory',cols:2,lab:'L corner'});
  A(R,'W','unit',1330,1270,2150,750,600,{mat:'ivory',cols:2});
  /* N wall, u from west. Run ends at the pillar in front of the recessed window wall. */
- A(R,'N','unit',0,600,100,730,580,{mat:'taupe',cols:1,lab:'corner unit',dim:true});
- A(R,'N','unit',600,200,100,730,580,{mat:'taupe',cols:1,open:'pullout',lab:'oil',dim:true});
- A(R,'N','unit',800,750,100,730,580,{mat:'taupe',rows:3,lab:'hob drawers',dim:true});
- A(R,'N','unit',1550,600,100,730,580,{mat:'taupe',rows:3,dim:true});
- A(R,'N','unit',2150,1000,100,730,580,{mat:'taupe',cols:2,lab:'sink',hollow:true,dim:true});
- A(R,'N','unit',3150,360,100,730,580,{mat:'taupe',cols:1,open:'pullout',lab:'pull-out',dim:true});
+ A(R,'N','unit',0,600,100,730,580,{mat:'mauve',cols:1,lab:'corner unit',dim:true});
+ A(R,'N','unit',600,200,100,730,580,{mat:'mauve',cols:1,open:'pullout',lab:'oil',dim:true});
+ A(R,'N','unit',800,750,100,730,580,{mat:'mauve',rows:3,lab:'hob drawers',dim:true});
+ A(R,'N','unit',1550,600,100,730,580,{mat:'mauve',rows:3,dim:true});
+ A(R,'N','unit',2150,1000,100,730,580,{mat:'mauve',cols:2,lab:'sink',hollow:true,dim:true});
+ A(R,'N','unit',3150,360,100,730,580,{mat:'mauve',cols:1,open:'pullout',lab:'pull-out',dim:true});
  A(R,'N','plinth',0,3510,0,100,560,{});
  A(R,'N','counter',0,3510,830,20,620,{});
  A(R,'N','tile',0,3510,850,600,10,{lab:'dado / backsplash 600'});
@@ -629,8 +629,8 @@ const ROOMS={};
  A(R,'N','panel',3510,300,0,CEIL,620,{mat:'tile',lab:'pillar',dim:true});
  /* E wall (window, recessed behind the pillar). Site visit (Aravindh 26 Dec): base unit only 1 ft (300) deep, flush with the corner shaft;
     closed single-door half next to the shaft, open wet-dustbin bay on the right (Aravindh 26 Dec) */
- A(R,'E','bin',1170,550,100,730,300,{mat:'taupe',lab:'wet bin',dim:true});
- A(R,'E','unit',620,550,100,730,300,{mat:'taupe',cols:1,lab:'300 deep',dim:true});
+ A(R,'E','bin',1170,550,100,730,300,{mat:'mauve',lab:'wet bin',dim:true});
+ A(R,'E','unit',620,550,100,730,300,{mat:'mauve',cols:1,lab:'300 deep',dim:true});
  A(R,'E','plinth',620,1100,0,100,280,{});
  A(R,'E','counter',620,1100,830,20,300,{});
  A(R,'E','tile',2100,1100,0,1200,10,{marble:true});
@@ -646,7 +646,7 @@ const ROOMS={};
   ['Washbasin','Integrated pedestal basin (Hindware style, 29 Nov): one-piece wall-hung white ceramic, about 450 × 400 at the rim (rim at 830), flaring down into a 260 pedestal that hides the trap and pipes and stops at about 450 above the floor, so the floor stays clear. Black pillar tap; rounded mirror with a black edge above. For repairs the trap is reached from below the pedestal; the basin itself is bolted to the wall and can be taken down if needed. About 250 in from the entrance; water and drain from the common toilet behind this wall, to be checked with the builder.'],
   ['Appliances','Your models: Samsung RT28C3053S8 fridge, silver, 555 W × 637 D × 1545 H (100 left, ~300 right, 50 behind for heat). Bosch WAJ24266IN 7 kg front-load, silver, 598 W × 550 D × 848 H. Bosch 13-place freestanding dishwasher, white, 600 W × 600 D × 845 H. Sizes from standard specs, check against the listings.'],
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
-  ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
+  ['Base units','Kitchen colour updated to mauve (DesignCafe presentation, 26 Dec): a soft dusty-rose matte laminate on all base units under the counter (including the wicker frame and window-wall unit) and the tall unit up to 2150; the presentation does not name the laminate code. Ivory SM stays on the wall units, the glass-shutter frames, the top row and the tall-unit loft. Black handles.'],
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 closed single-door unit; then, on the right facing the window, a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits). Granite 300 deep on top, plinth set back. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
@@ -1095,7 +1095,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
   Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,far:60}); sun.target.position.set(7.4,0,6.4); scene.add(sun,sun.target);
   const M=(col,o={})=>new THREE.MeshStandardMaterial({color:col,roughness:.75,...o});
   const BOOKM=[0x8a6f5a,0x5f6b6d,0xa89a82,0x6f7d68,0xb7a58a,0x4f4b47,0x9a6b5b,0xc9bfae].map(col=>M(col,{roughness:.8}));
-  const MAT={emerald:M(0x4f8370,{roughness:1}),taupe:M(0x948a80,{roughness:1}),oak:M(0xb8925f,{roughness:.9}),grey:M(0xa3a29f,{roughness:.95}),mauve:M(0x8c746f,{roughness:.9}),walnut:M(0x6b4d3a,{roughness:.8}),handle:M(0x1c1c1c,{roughness:.6}),wgrey:M(0xd3cec7,{roughness:.8}),wood:M(0xd2b994),wood2:M(0xae9179),cream:M(0xefe5cc),white:M(0xf7f7f4),sage:M(0x9db39a,{roughness:.45}),sofaF:M(0x5c301c,{roughness:.95}),
+  const MAT={emerald:M(0x4f8370,{roughness:1}),taupe:M(0x948a80,{roughness:1}),oak:M(0xb8925f,{roughness:.9}),grey:M(0xa3a29f,{roughness:.95}),mauve:M(0xbd8d84,{roughness:.95}),walnut:M(0x6b4d3a,{roughness:.8}),handle:M(0x1c1c1c,{roughness:.6}),wgrey:M(0xd3cec7,{roughness:.8}),wood:M(0xd2b994),wood2:M(0xae9179),cream:M(0xefe5cc),white:M(0xf7f7f4),sage:M(0x9db39a,{roughness:.45}),sofaF:M(0x5c301c,{roughness:.95}),
     quilt:(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='#6b3820';x.fillRect(0,0,128,128);
       x.strokeStyle='#b8876a';x.lineWidth=2;x.setLineDash([5,4]);x.beginPath();x.moveTo(0,0);x.lineTo(128,128);x.moveTo(128,0);x.lineTo(0,128);x.moveTo(64,0);x.lineTo(128,64);x.lineTo(64,128);x.lineTo(0,64);x.closePath();x.stroke();
       const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);return new THREE.MeshStandardMaterial({map:tx,roughness:.95})})(),
