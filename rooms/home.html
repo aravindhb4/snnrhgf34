@@ -291,10 +291,10 @@ const ROOMS={};
 {const R=room({id:'bedroom-2',name:'Summary',W:4570,D:3200,
   note:'Layout confirmed with Aravindh on 19 Nov: study table between window and room door, mirror on the first wardrobe door, open shelves beside the bed.',
   elevs:[['E','A','Bathroom door wall (photo IMG_3053)'],['N','B','Open shelves and wardrobe'],['S','C','Window, study table and room door'],['W','D','Bed wall']]});
- A(R,'N','open',2320,350,1200,1200,400,{mat:'grey',shelves:3,lab:'open',dim:true,prc:{fl:60}});
- A(R,'N','unit',2670,1900,0,2400,600,{mat:'ivory',cols:4,mirrorCol:0,lab:'wardrobe 4 doors',dim:true,rc:{bl:60},prc:{fl:60}});
- A(R,'N','unit',2320,825,2400,500,600,{mat:'grey',cols:1,noR:true});
- A(R,'N','unit',3145,1425,2400,500,600,{mat:'grey',cols:3,noL:true,flip:true});
+ A(R,'N','open',2131,305,1200,1200,400,{mat:'grey',shelves:3,lab:'open',dim:true,prc:{fl:60}});
+ A(R,'N','unit',2436,2134,0,2400,600,{mat:'ivory',cols:4,mirrorCol:0,lab:'wardrobe 4 doors',dim:true,rc:{bl:60},prc:{fl:60}});
+ A(R,'N','unit',2131,838,2400,500,600,{mat:'grey',cols:1,noR:true});
+ A(R,'N','unit',2969,1601,2400,500,600,{mat:'grey',cols:3,noL:true,flip:true});
  A(R,'E','door',550,800,0,DH,40,{lab:'bathroom',swing:null,dim:true});
  A(R,'E','board',1450,120,1000,90,10,{lab:'existing switch'});
  A(R,'E','leaf',2310,860,0,2090,40,{}); // open room-door leaf resting on the bathroom wall, elevation only (23 Nov)
@@ -304,7 +304,7 @@ const ROOMS={};
  A(R,'S','door',20,900,0,DH,40,{lab:'room door',swing:'L',dim:true});
  /* Book ledges (Aravindh, 22 Nov, designer meeting): bookshelf no longer L-shaped; long north wall only, no closed units or back panels.
     Three floating dark walnut ledges (stay wood, Aravindh 2 Dec), corner to the open shelf, 250 deep, 36 thick, tops at 1236 / 1636 / 2036. Books stand on top (representation only). */
- [1200,1600,2000].forEach((y,k)=>A(R,'N','ledge',0,2320,y,36,250,{mat:'walnut',lab:k===1?'book ledges':null,dim:k===0}));
+ [1200,1600,2000].forEach((y,k)=>A(R,'N','ledge',0,2131,y,36,250,{mat:'walnut',lab:k===1?'book ledges':null,dim:k===0}));
  R.items.filter(it=>it.kind==='ledge').forEach((it,k)=>{let sd=7+k*131;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const B=[],y=it.y0+it.h,ch=360;let u=it.u0+40;const end=it.u0+it.uw-40;
   while(u<end){if(rnd()<0.07){u+=60+rnd()*120;continue}
@@ -324,18 +324,18 @@ const ROOMS={};
  R.spec=[
   ['Room','15′0″ × 10′6″ (4570 × 3200), attached bathroom. Bed on one 10′6″ wall, bathroom door on the opposite one.'],
   ['Bed','King 1830 × 2030, head on the west wall, centred, two 400 × 450 side tables, headboard panel 2200 × 1200.'],
-  ['Open shelves','350 wide × 400 deep, 3 open compartments from 1200 to 2400, floor below clear. Right after the bed foot, for quick-access items.'],
-  ['Wardrobe','4 doors of about 475, total 1900, running to the bathroom wall, 600 deep. Same overall run as before (shelves + wardrobe = 2250). Mirror covers almost the full first door (about 395 × 1800), next to the open shelves.'],
+  ['Open shelves','305 (1 ft) wide × 400 deep (site validation, 26 Dec), 3 open compartments from 1200 to 2400, floor below clear. Right after the bed foot, for quick-access items.'],
+  ['Wardrobe','4 doors of 533 (1.75 ft) each, total 2134 (7 ft), running to the bathroom wall, 600 deep (site validation, 26 Dec). Mirror covers almost the full first door (about 450 × 1800), next to the open shelf.'],
   ['Edges','Shelves, wardrobe and lofts read as one block: rounded only on the free outer corners (the bed-side edges), flush and square where units meet each other, the ceiling or the bathroom wall.'],
   ['Finishes','Final laminates (27 Nov, DesignCafe), all matt: wardrobe fully Ivory SM (no frame or band styling); lofts (top storage) Grey Panther SM. Open shelf Grey Panther SM, matching the loft above (Aravindh, 2 Dec). Book ledges Dark Walnut. Handles black.'],
   ['Handles','Slim vertical bar handles, matt black, rounded ends: on every wardrobe and loft shutter, paired at the meeting edges. Loft shutters get a short bar at the bottom corner on the opening side. Open shelves need none.'],
-  ['Loft','No top panel: the ceiling closes it. No internal partitions: one single hollow space behind all 4 shutters. To the ceiling. One wide unit (825) spans the open shelves and the first wardrobe door; three single units over the other doors.'],
+  ['Loft','No top panel: the ceiling closes it. No internal partitions: one single hollow space behind all 4 shutters. To the ceiling. One wide unit (838) spans the open shelf and the first wardrobe door; three single units (1601) over the other doors.'],
   ['Study chair','The Sleep Company SmartGRID ergonomic chair (high back, headrest, arms, 5-star base on castors), about 650 × 650, at the study table.'],
   ['Study','Your own table (4Homez): 1000 W × 500 D × 745 H, with a white open-shelf side unit at the door end. Pushed towards the room door, stopping about 50 short of the door frame so the door still opens fully. Leaves about 500 clear between the window and the table. New plug point above it.'],
   ['Room door','South-east corner, opens flat against the bathroom wall. Keep that stretch of wall clear. All doors are drawn open (23 Nov); the bathroom door opens into the bathroom.'],
   ['Pelmet','Pelmet painted the same colour as the wall it sits on (agreed with the designer, 24 Nov), 2000 wide, 180 deep, from the window head (2100) to the ceiling, hiding the curtain track. Wall split AC (about 1000 × 300) mounted on it at 2450–2750, centred on the pelmet; the existing AC point is above the window’s right end (site photo), so the pipe runs inside the pelmet.'],
   ['Photos','Three large framed photos above the headboard, 500 × 700 each, 80 apart, 1400–2100, thin black frames with white mats.'],
-  ['Book ledges','Three floating dark walnut ledges on the long north wall only (no L, no closed units, no back panel), from the corner to the open shelf, 2320 long, 250 deep, 36 thick, at 1200 / 1600 / 2000. Concealed brackets. About 7 m of shelf, roughly 170 to 200 books.'],
+  ['Book ledges','Three floating dark walnut ledges on the long north wall only (no L, no closed units, no back panel), from the corner to the open shelf, 2131 long, 250 deep, 36 thick, at 1200 / 1600 / 2000. Concealed brackets. About 6.4 m of shelf, roughly 160 to 185 books.'],
   ['TV','None.'],
   ['Check on site','Bathroom door frame looks about 550 from the north corner; the wardrobe end may need to be 550 deep there. Window, door and switch positions to be measured.']];
  ROOMS['bedroom-2']=R}
@@ -474,7 +474,7 @@ const ROOMS={};
  A(R,'N','door',100,1050,0,DH,40,{lab:'main door',t0:-600,alc:true,dim:true,mainOpen:true});
  A(R,'N','panel',1408,2154,198,1804,3,{mat:'paper',lab:'wallpaper in moulded frame',dim:true});
  A(R,'N','mould',1310,2350,100,2000,20,{});
- A(R,'N','unit',1435,2100,250,300,420,{mat:'ivory',cols:3,flap:true,lab:'floating console',dim:true,round:75});
+ A(R,'N','unit',1435,2100,250,300,420,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
  A(R,'N','tv',1765,1440,950,830,80,{lab:'65″ TV'});
  A(R,'N','board',2160,500,350,90,10,{lab:'existing sockets'});
  A(R,'N','door',3770,900,0,DH,40,{lab:'bedroom 3',swing:null,dim:true});
@@ -507,7 +507,7 @@ const ROOMS={};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
   ['Wallpaper','Inside a putty (POP) moulded frame around the TV, up to door height (about 2100). Frame about 2350 wide: two thin moulding lines (about 20 wide) with a 70 gap between them, slightly rounded corners, painted wall colour. Washable vinyl inside the inner line only; plain painted wall above and to the sides. Light sage with a fine gold leaf pattern. No fluted panel.'],
-  ['Console','Floating, 2100 × 300 (1 ft) high × 420 deep at 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). 3 flap-down shutters, ivory super matt.'],
+  ['Console','Floating, 2100 × 300 (1 ft) high × 420 deep at 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the set-top box / soundbar etc. Ivory super matt (26 Dec, after site visit).'],
   ['Handles','Slim 160 mm bar handle with rounded ends near the top of each shutter, matt black. Same handle on every storage unit in the flat (designer meeting 22 Nov).'],
   ['TV','65″ (about 1440 × 830), bottom at 950, centred on the TV wall.'],
   ['Main door','In the recess left of the TV wall, opens into the room against the west wall. Shown open.'],
@@ -624,10 +624,12 @@ const ROOMS={};
  A(R,'N','board',350,160,1150,90,10,{});
  A(R,'N','board',3250,160,1280,90,10,{}); // raised to clear the drying basket
  A(R,'N','panel',3510,300,0,CEIL,620,{mat:'tile',lab:'pillar',dim:true});
- /* E wall (window, recessed behind the pillar): one double-door unit next to the pillar (shaft), under the window */
- A(R,'E','unit',620,1100,100,730,560,{mat:'taupe',cols:2,lab:'corner unit',dim:true});
- A(R,'E','plinth',620,1100,0,100,540,{});
- A(R,'E','counter',620,1100,830,20,600,{});
+ /* E wall (window, recessed behind the pillar). Site visit (Aravindh 26 Dec): base unit only 1 ft (300) deep, flush with the corner shaft;
+    half next to the shaft is an open bay for the wet dustbin, the other half a closed single-door unit */
+ A(R,'E','bin',620,550,100,730,300,{mat:'taupe',lab:'wet bin',dim:true});
+ A(R,'E','unit',1170,550,100,730,300,{mat:'taupe',cols:1,hand:'L',lab:'300 deep',dim:true});
+ A(R,'E','plinth',620,1100,0,100,280,{});
+ A(R,'E','counter',620,1100,830,20,300,{});
  A(R,'E','tile',2100,1100,0,1200,10,{marble:true});
  A(R,'E','window',900,1200,1050,1050,40,{dim:true});
  R.vd={S:[[0,850,'850'],[850,950,'100'],[950,970,''],[970,1200,'230'],[1200,DH,'900']],
@@ -642,7 +644,7 @@ const ROOMS={};
   ['Appliances','Your models: Samsung RT28C3053S8 fridge, silver, 555 W × 637 D × 1545 H (100 left, ~300 right, 50 behind for heat). Bosch WAJ24266IN 7 kg front-load, silver, 598 W × 550 D × 848 H. Bosch 13-place freestanding dishwasher, white, 600 W × 600 D × 845 H. Sizes from standard specs, check against the listings.'],
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
   ['Base units','Final laminates (27 Nov, DesignCafe), all matte: base units in 5765 SMT warm grey-taupe (including the washbasin vanity, wicker frame and window-wall unit); all other storage in Ivory SM (tall unit, glass and plain uppers, top row). Black handles.'],
-  ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. One double-door unit, about 1100 long, in the recess right after the pillar, continuing from the sink side under the window. Granite on top. No overlap with the sink run.'],
+  ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits); then a 550 closed single-door unit. Granite 300 deep on top, plinth set back. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
@@ -899,7 +901,7 @@ const ELART='data:image/webp;base64,UklGRhIaAQBXRUJQVlA4WAoAAAAQAAAAGwIAywEAQUxQ
 /* Three bathrooms in home coordinates (same frame as the whole-home plan: x east, z south, mm).
    Each bath: NW inner corner X,Z; W along x, D along z; CB = false-ceiling height (grid ceiling in the photos).
    Walls use the room-page convention: u runs left→right as seen from inside, t = distance out from the wall.
-   N: u=x  E: u=z  S: u=W-x  W: u=D-z.  Items: door, win, wc (concealed-cistern frame + wall-hung pan), van (basin + base cabinet + mirror),
+   N: u=x  E: u=z  S: u=W-x  W: u=D-z.  Items: door, win, wc (concealed-cistern frame + wall-hung pan), van (basin on granite ledge + mirror wall cabinet above; no base unit since 26 Dec),
    shower (mixer + rain head), hf (health faucet), sw (switch), drain (x,z). */
 var BATHS=window.BATHS||(window.BATHS={
  common:{id:'common',name:'Common bathroom',X:9470,Z:6880,W:2440,D:1520,CB:2400,wall:'marble',floor:'floorG',accent:'walnut',
@@ -1031,20 +1033,18 @@ function BATH3D(G,b,opt={}){
   }
   else if(it.k==='hf'){bx(g,it.u-25,it.y-40,12,50,80,40,MT.black);bx(g,it.u-18,it.y-150,40,36,170,30,MT.black)}
   else if(it.k==='van'){const {u0,uw,d}=it, y0=380, h=380, acc=MT[b.accent]||MT.ivory;
-   plan(g,u0,uw,12,d,y0,h,40,acc,[1,1,0,0]);                       // ivory carcass, rounded front corners (outer edges)
-   plan(g,u0-10,uw+20,12,d+15,y0+h,25,45,MT.gran,[1,1,0,0]); // black granite top (Aravindh 24 Nov)           // ivory top
-   const sw=(uw-12)/2;
-   for(let i=0;i<2;i++){bx(g,u0+4+i*(sw+4),y0+15,12+d,sw,h-30,18,acc);   // shutters in the room's accent
-    bx(g,i===0?u0+4+sw-40:u0+4+sw+4+28,y0+h-210,12+d+18,12,160,20,MT.black)} // black bar handles where the pair meets
+   // 26 Dec (site visit): no base unit. Wall-hung black granite ledge carries the basin; storage cabinet above with mirror shutters.
+   plan(g,u0-10,uw+20,12,d+15,y0+h,25,45,MT.gran,[1,1,0,0]);       // black granite ledge, top at 785, on hidden wall brackets
    const bc=u0+uw/2, bt=12+d/2+20; // countertop basin
    const bs=add(g,new THREE.CylinderGeometry(mm(235),mm(185),mm(130),40),MT.china,mm(bc),mm(y0+h+25+65),mm(bt));bs.scale.z=.78;
    const bi=add(g,new THREE.CylinderGeometry(mm(205),mm(205),mm(4),40),M(0xe9eae8,{roughness:.2}),mm(bc),mm(y0+h+25+128),mm(bt),false);bi.scale.z=.74;
    bx(g,bc-20,y0+h+25,40,40,320,40,MT.black);bx(g,bc-15,y0+h+25+300,40,30,25,150,MT.black); // black faucet
-   // mirror: rounded, black edge
-   const ms=rrect(mm(u0),mm(1150),mm(u0+uw),mm(1950),mm(90));
-   add(g,new THREE.ExtrudeGeometry(ms,{depth:mm(12),bevelEnabled:false}),MT.black,0,0,mm(14),false);
-   const ms2=rrect(mm(u0+12),mm(1162),mm(u0+uw-12),mm(1938),mm(80));
-   add(g,new THREE.ExtrudeGeometry(ms2,{depth:mm(6),bevelEnabled:false}),MT.mirror,0,0,mm(22),false);
+   // wall cabinet above the basin: body in the room finish, two mirror shutters, black handles at the bottom where they meet
+   const CY0=1150,CH=750,CD=150;
+   plan(g,u0,uw,12,CD,CY0,CH,40,acc,[1,1,0,0]);
+   const sw=(uw-12)/2;
+   for(let i=0;i<2;i++){bx(g,u0+4+i*(sw+4),CY0+4,12+CD,sw,CH-8,18,acc);bx(g,u0+16+i*(sw+4),CY0+16,12+CD+18,sw-24,CH-32,4,MT.mirror,false);
+    bx(g,i===0?u0+4+sw-150:u0+4+sw+4+10,CY0+30,12+CD+22,140,12,18,MT.black)}
   }
   else if(it.k==='shower'){const u=it.u;
    const p=add(g,new THREE.CylinderGeometry(mm(75),mm(75),mm(12),32),MT.black,mm(u),mm(1100),mm(18));p.rotation.x=Math.PI/2;
@@ -1212,11 +1212,21 @@ let focusRoom=()=>{}, setWalls=()=>{};
           if(typeof it.round==='number'&&it.wall==='N'){const r0=it.round,s=new THREE.Shape(),w=uw,hh=h;
             s.moveTo(r0,0);s.lineTo(w-r0,0);s.quadraticCurveTo(w,0,w,r0);s.lineTo(w,hh-r0);s.quadraticCurveTo(w,hh,w-r0,hh);
             s.lineTo(r0,hh);s.quadraticCurveTo(0,hh,0,hh-r0);s.lineTo(0,r0);s.quadraticCurveTo(0,0,r0,0);
-            const g=new THREE.ExtrudeGeometry(s,{depth:td,bevelEnabled:false,curveSegments:10}); g.scale(.001,.001,.001);
-            const o=new THREE.Mesh(g,m); o.position.set(mm(u0),mm(y0),0); o.castShadow=o.receiveShadow=true; G.add(o);
-            const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineM); e.position.copy(o.position); G.add(e);
-            const cols=it.cols||1; for(let j=1;j<cols;j++)wbox(R,it,u0+j*uw/cols-3,6,y0+10,h-20,td,2,MAT.granite,false);
-            for(let j=0;j<cols;j++)wbox(R,it,u0+(j+.5)*uw/cols-80,160,y0+h-62,14,td,18,MAT.handle,false);
+            const cols=it.cols||1,cw=uw/cols,om=it.openMid&&cols===3;
+            const add=(sh,d,z0,x0)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false,curveSegments:10}); g.scale(.001,.001,.001);
+              const o=new THREE.Mesh(g,m); o.position.set(mm(u0+x0),mm(y0),mm(z0)); o.castShadow=o.receiveShadow=true; G.add(o);
+              const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineM); e.position.copy(o.position); G.add(e)};
+            if(!om) add(s,td,0,0);
+            else{ // middle section open (26 Dec): left + right closed blocks keep the outer rounded ends; open box between them with top, bottom and back
+              const half=(left)=>{const q=new THREE.Shape(),w2=cw;
+                if(left){q.moveTo(r0,0);q.lineTo(w2,0);q.lineTo(w2,hh);q.lineTo(r0,hh);q.quadraticCurveTo(0,hh,0,hh-r0);q.lineTo(0,r0);q.quadraticCurveTo(0,0,r0,0);}
+                else{q.moveTo(0,0);q.lineTo(w2-r0,0);q.quadraticCurveTo(w2,0,w2,r0);q.lineTo(w2,hh-r0);q.quadraticCurveTo(w2,hh,w2-r0,hh);q.lineTo(0,hh);q.lineTo(0,0);}
+                return q};
+              add(half(true),td,0,0); add(half(false),td,0,uw-cw);
+              wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
+            }
+            for(let j=1;j<cols;j++)wbox(R,it,u0+j*cw-3,6,y0+10,h-20,td,2,MAT.granite,false);
+            for(let j=0;j<cols;j++){if(om&&j===1)continue; wbox(R,it,u0+(j+.5)*cw-80,160,y0+h-62,14,td,18,MAT.handle,false)}
             break}
           {const cm=MAT[it.carcass]||m, D=td-18;
            if(y0+h>=CEIL-60||it.hollow){wbox(R,it,u0,uw,y0,h,t0,18,cm);
@@ -1239,6 +1249,11 @@ let focusRoom=()=>{}, setWalls=()=>{};
           if(!it.noL)wbox(R,it,u0,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood)); if(!it.noR)wbox(R,it,u0+uw-18,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood));
           for(let i=0;i<=(it.shelves||3);i++)wbox(R,it,u0,uw,y0+i*(h-18)/(it.shelves||3),18,t0,td,(MAT[it.mat]||MAT.wood));
           (it.books||[]).forEach(([bu,bw,by,bh,bd,ci])=>wbox(R,it,bu,bw,by,bh,t0+20,bd,BOOKM[ci],false));break;
+        case 'bin':{ // open carcass, slim wet dustbin with lid inside (26 Dec)
+          wbox(R,it,u0,uw,y0,h,0,12,m,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false);
+          wbox(R,it,u0,uw,y0,18,0,td,m,false); wbox(R,it,u0,uw,y0+h-18,18,0,td,m,false);
+          const bm=MAT.binGrey||(MAT.binGrey=M(0x5e5e5c,{roughness:.5})), bw=Math.min(400,uw-100), bu=u0+uw/2-bw/2;
+          wbox(R,it,bu,bw,y0+18,450,25,240,bm,false); wbox(R,it,bu-8,bw+16,y0+468,30,20,250,MAT.black,false); break}
         case 'wicker':{ // open unit as in Aravindh's photo (29 Nov): light wood inner frame, wooden pull-out trays, wicker baskets split front-to-back, pulled out a little, vegetables inside
           Object.assign(MAT,{trayWood:MAT.trayWood||M(0xd9b98c,{roughness:.7}),vTomato:MAT.vTomato||M(0xc8322a,{roughness:.4}),vOnion:MAT.vOnion||M(0x8e3a5a,{roughness:.5}),vPotato:MAT.vPotato||M(0xb08b5a,{roughness:.9}),vLime:MAT.vLime||M(0x6a9a2e,{roughness:.5}),wicker:MAT.wicker||M(0xc58a4f,{roughness:.95})});
           const W=MAT.trayWood;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>F34 Living Room</title>
+<title>F34 Living Room</title><meta name="claude:search" content="Interior plan for a living room: a 3D view on top, then a floor plan, wall elevations and a short spec. Shows a TV wall with moulded wallpaper frame and a floating console with an open middle section, an L-shaped sofa with carpet, a gallery photo wall and a shoe cabinet by the door. Minimal line drawing style, like an architect's room elevation sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -118,7 +118,7 @@ const ROOMS={};
  A(R,'N','door',100,1050,0,DH,40,{lab:'main door',t0:-600,alc:true,dim:true,mainOpen:true});
  A(R,'N','panel',1408,2154,198,1804,3,{mat:'paper',lab:'wallpaper in moulded frame',dim:true});
  A(R,'N','mould',1310,2350,100,2000,20,{});
- A(R,'N','unit',1435,2100,250,300,420,{mat:'ivory',cols:3,flap:true,lab:'floating console',dim:true,round:75});
+ A(R,'N','unit',1435,2100,250,300,420,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
  A(R,'N','tv',1765,1440,950,830,80,{lab:'65″ TV'});
  A(R,'N','board',2160,500,350,90,10,{lab:'existing sockets'});
  A(R,'N','door',3770,900,0,DH,40,{lab:'bedroom 3',swing:null,dim:true});
@@ -151,7 +151,7 @@ const ROOMS={};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
   ['Wallpaper','Inside a putty (POP) moulded frame around the TV, up to door height (about 2100). Frame about 2350 wide: two thin moulding lines (about 20 wide) with a 70 gap between them, slightly rounded corners, painted wall colour. Washable vinyl inside the inner line only; plain painted wall above and to the sides. Light sage with a fine gold leaf pattern. No fluted panel.'],
-  ['Console','Floating, 2100 × 300 (1 ft) high × 420 deep at 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). 3 flap-down shutters, ivory super matt.'],
+  ['Console','Floating, 2100 × 300 (1 ft) high × 420 deep at 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the set-top box / soundbar etc. Ivory super matt (26 Dec, after site visit).'],
   ['Handles','Slim 160 mm bar handle with rounded ends near the top of each shutter, matt black. Same handle on every storage unit in the flat (designer meeting 22 Nov).'],
   ['TV','65″ (about 1440 × 830), bottom at 950, centred on the TV wall.'],
   ['Main door','In the recess left of the TV wall, opens into the room against the west wall. Shown open.'],
@@ -264,6 +264,7 @@ function drawElev(R,wall,letter,title){
           const ir=rx?Math.max(0,rx-8):0, l=j===0&&ir, r=j===cols-1&&ir;
           if(ir&&(l||r)){const x0=x+8,x1=x+cw-8,yt=Y(y+rh-8),yb=Y(y+8);
             el('path',{d:`M${x0+(l?ir:0)} ${yt} H${x1-(r?ir:0)} ${r?`A${ir} ${ir} 0 0 1 ${x1} ${yt+ir} V${yb-ir} A${ir} ${ir} 0 0 1 ${x1-ir} ${yb}`:`V${yb}`} H${x0+(l?ir:0)} ${l?`A${ir} ${ir} 0 0 1 ${x0} ${yb-ir} V${yt+ir} A${ir} ${ir} 0 0 1 ${x0+ir} ${yt}`:`V${yt}`} Z`,fill,stroke:S.stroke,'stroke-width':3})}
+          else if(it.openMid&&j===1&&cols===3){rect(x+18,y+18,cw-36,rh-36,c('panel'),3,{stroke:c('muted')});text(x+cw/2,y+rh/2-14,'open','middle',40,c('muted'));continue}
           else rect(x+8,y+8,cw-16,rh-16,it.glass?c('glass'):(it.front?c(it.front):fill),3,S);
           if(rows>1||it.flap) line(x+cw/2-80,y+rh-55,x+cw/2+80,y+rh-55,12,{'stroke-linecap':'round',stroke:c('alu')});
           else {const hx=(cols===1)?x+cw-45:(j%2===0?x+cw-45:x+45); const hy=Math.min(y+rh/2,1100); line(hx,hy-120,hx,hy+120,7)}
@@ -566,11 +567,21 @@ let build3D=()=>{};
           if(it.round&&it.wall==='N'){const r0=it.round,s=new THREE.Shape(),w=uw,hh=h;
             s.moveTo(r0,0);s.lineTo(w-r0,0);s.quadraticCurveTo(w,0,w,r0);s.lineTo(w,hh-r0);s.quadraticCurveTo(w,hh,w-r0,hh);
             s.lineTo(r0,hh);s.quadraticCurveTo(0,hh,0,hh-r0);s.lineTo(0,r0);s.quadraticCurveTo(0,0,r0,0);
-            const g=new THREE.ExtrudeGeometry(s,{depth:td,bevelEnabled:false,curveSegments:10}); g.scale(.001,.001,.001);
-            const o=new THREE.Mesh(g,m); o.position.set(mm(u0),mm(y0),0); o.castShadow=o.receiveShadow=true; G.add(o);
-            const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineM); e.position.copy(o.position); G.add(e);
-            const cols=it.cols||1; for(let j=1;j<cols;j++)wbox(R,it,u0+j*uw/cols-3,6,y0+10,h-20,td,2,MAT.granite,false);
-            for(let j=0;j<cols;j++)wbox(R,it,u0+(j+.5)*uw/cols-80,160,y0+h-62,14,td,18,MAT.handle,false);
+            const cols=it.cols||1,cw=uw/cols,om=it.openMid&&cols===3;
+            const add=(sh,d,z0,x0)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false,curveSegments:10}); g.scale(.001,.001,.001);
+              const o=new THREE.Mesh(g,m); o.position.set(mm(u0+x0),mm(y0),mm(z0)); o.castShadow=o.receiveShadow=true; G.add(o);
+              const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lineM); e.position.copy(o.position); G.add(e)};
+            if(!om) add(s,td,0,0);
+            else{ // middle section open (26 Dec): left + right closed blocks keep the outer rounded ends; open box between them with top, bottom and back
+              const half=(left)=>{const q=new THREE.Shape(),w2=cw;
+                if(left){q.moveTo(r0,0);q.lineTo(w2,0);q.lineTo(w2,hh);q.lineTo(r0,hh);q.quadraticCurveTo(0,hh,0,hh-r0);q.lineTo(0,r0);q.quadraticCurveTo(0,0,r0,0);}
+                else{q.moveTo(0,0);q.lineTo(w2-r0,0);q.quadraticCurveTo(w2,0,w2,r0);q.lineTo(w2,hh-r0);q.quadraticCurveTo(w2,hh,w2-r0,hh);q.lineTo(0,hh);q.lineTo(0,0);}
+                return q};
+              add(half(true),td,0,0); add(half(false),td,0,uw-cw);
+              wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
+            }
+            for(let j=1;j<cols;j++)wbox(R,it,u0+j*cw-3,6,y0+10,h-20,td,2,MAT.granite,false);
+            for(let j=0;j<cols;j++){if(om&&j===1)continue; wbox(R,it,u0+(j+.5)*cw-80,160,y0+h-62,14,td,18,MAT.handle,false)}
             break}
           wbox(R,it,u0,uw,y0,h,0,td-18,m,false);
           const cols=it.cols||1,rows=it.rows||1,cw=uw/cols,rh=h/rows;
