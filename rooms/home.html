@@ -510,7 +510,7 @@ const ROOMS={};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
   ['Wallpaper','Inside a putty (POP) moulded frame around the TV, up to door height (about 2100). Frame about 2350 wide: two thin moulding lines (about 20 wide) with a 70 gap between them, slightly rounded corners, painted wall colour. Washable vinyl inside the inner line only; plain painted wall above and to the sides. Light sage with a fine gold leaf pattern. No fluted panel.'],
-  ['Console','Floating, 2100 wide × 203 (8 in) high × 457 (1.5 ft) deep, 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the set-top box / soundbar etc. Ivory super matt (26 Dec, after site visit).'],
+  ['Console','Floating, 2100 wide × 203 (8 in) high × 457 (1.5 ft) deep, 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the Apple TV and HomePods, with two 60 wire holes (black grommets) in its top near the back, one towards each side. Clear height inside the open section is about 167: a HomePod mini fits, a full-size HomePod (about 168 tall) does not. Ivory super matt (26 Dec, after site visit).'],
   ['Handles','Slim 160 mm bar handle with rounded ends near the top of each shutter, matt black. Same handle on every storage unit in the flat (designer meeting 22 Nov).'],
   ['TV','65″ (about 1440 × 830), bottom at 950, centred on the TV wall.'],
   ['Main door','In the recess left of the TV wall, opens into the room against the west wall. Shown open.'],
@@ -1227,6 +1227,11 @@ let focusRoom=()=>{}, setWalls=()=>{};
                 return q};
               add(half(true),td,0,0); add(half(false),td,0,uw-cw);
               wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
+              // 2 x 60 wire holes with black grommets in the top, near the back, one towards each side (27 Dec)
+              [cw+150,2*cw-150].forEach(du=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.022,24),MAT.handle);g.position.set(mm(u0+du),mm(y0+hh)-.01,mm(80));G.add(g)});
+              // Apple TV box and a HomePod mini on the open shelf (stand-ins)
+              wbox(R,it,u0+cw+200,98,y0+18,31,140,98,MAT.handle,false);
+              {const hp=new THREE.Mesh(new THREE.SphereGeometry(.049,24,16),new THREE.MeshStandardMaterial({color:0x9a9a98,roughness:.9}));hp.scale.y=.86;hp.position.set(mm(u0+2*cw-200),mm(y0+18+42),mm(200));G.add(hp)}
             }
             for(let j=1;j<cols;j++)wbox(R,it,u0+j*cw-3,6,y0+10,h-20,td,2,MAT.granite,false);
             for(let j=0;j<cols;j++){if(om&&j===1)continue; wbox(R,it,u0+(j+.5)*cw-80,160,y0+h-62,14,td,18,MAT.handle,false)}
