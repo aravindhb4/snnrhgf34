@@ -477,7 +477,7 @@ const ROOMS={};
  A(R,'N','door',100,1050,0,DH,40,{lab:'main door',t0:-600,alc:true,dim:true,mainOpen:true});
  A(R,'N','panel',1408,2154,198,1804,3,{mat:'paper',lab:'wallpaper in moulded frame',dim:true});
  A(R,'N','mould',1310,2350,100,2000,20,{});
- A(R,'N','unit',1435,2100,250,203,457,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
+ A(R,'N','unit',1435,2100,200,254,457,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
  A(R,'N','tv',1765,1440,950,830,80,{lab:'65″ TV'});
  A(R,'N','board',2160,500,350,90,10,{lab:'existing sockets'});
  A(R,'N','door',3770,900,0,DH,40,{lab:'bedroom 3',swing:null,dim:true});
@@ -506,11 +506,11 @@ const ROOMS={};
  L(R,'loose',820,3750,1618,820,0,420,{mat:'sofa',lab:'2 seats (8 ft side)',skip3d:true});
  L(R,'loose',1250,2450,800,800,0,420,{mat:'sofa',lab:'coffee table',round:true,skip3d:true});
  R.sofa={x:0,z:1522,d:820,len:3048,slen:2438,A:150,R:150,tbl:{x:1650,z:2850,r:400,h:420}};
- R.vd={W:[[0,420,'420'],[0,1215,'1215']],N:[[0,250,'250'],[250,453,'203'],[453,950,'497'],[950,1780,'830'],[1780,CEIL,'1120']]};
+ R.vd={W:[[0,420,'420'],[0,1215,'1215']],N:[[0,200,'200'],[200,454,'254'],[454,950,'496'],[950,1780,'830'],[1780,CEIL,'1120']]};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
   ['Wallpaper','Inside a putty (POP) moulded frame around the TV, up to door height (about 2100). Frame about 2350 wide: two thin moulding lines (about 20 wide) with a 70 gap between them, slightly rounded corners, painted wall colour. Washable vinyl inside the inner line only; plain painted wall above and to the sides. Light sage with a fine gold leaf pattern. No fluted panel.'],
-  ['Console','Floating, 2100 wide × 203 (8 in) high × 457 (1.5 ft) deep, 250 off the floor, centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the Apple TV and HomePods, with two 60 wire holes (black grommets) in its top near the back, one towards each side. Clear height inside the open section is about 167: a HomePod mini fits, a full-size HomePod (about 168 tall) does not. Ivory super matt (26 Dec, after site visit).'],
+  ['Console','Floating, 2100 wide × 254 (10 in) high × 457 (1.5 ft) deep, 200 off the floor (top at about 454, 18 in), centred on the TV wall. Rounded ends (about 75 radius). Three equal sections of 700: flap-down shutters left and right, the middle section open (no shutter) for the Apple TV and HomePods, with two 60 wire holes (black grommets) in its top near the back, one towards each side. Clear height inside the open section is about 218, enough for a full-size HomePod (about 168 tall) and taller items later. Ivory super matt (26 Dec, after site visit).'],
   ['Handles','Slim 160 mm bar handle with rounded ends near the top of each shutter, matt black. Same handle on every storage unit in the flat (designer meeting 22 Nov).'],
   ['TV','65″ (about 1440 × 830), bottom at 950, centred on the TV wall.'],
   ['Main door','In the recess left of the TV wall, opens into the room against the west wall. Shown open.'],
@@ -599,19 +599,19 @@ const ROOMS={};
  A(R,'W','unit',730,600,2150,750,600,{mat:'ivory',cols:1});
  A(R,'W','wicker',1330,670,100,730,580,{mat:'mauve',topDrawer:true,lab:'wicker baskets',dim:true});
  A(R,'W','unit',2000,600,100,730,580,{mat:'mauve',rows:3,dim:true});
- A(R,'W','plinth',1330,1870,0,100,560,{});
+ A(R,'W','plinth',1330,1270,0,100,560,{}); // stops before the corner: the gas-cylinder unit there runs to the floor
  A(R,'W','counter',1330,1270,830,20,620,{});
  A(R,'W','tile',1330,1870,850,600,10,{lab:'dado 600'});
  A(R,'W','unit',1330,1520,1450,700,350,{mat:'ivory',cols:2,lab:'L corner'});
  A(R,'W','unit',1330,1270,2150,750,600,{mat:'ivory',cols:2});
  /* N wall, u from west. Run ends at the pillar in front of the recessed window wall. */
- A(R,'N','unit',0,600,100,730,580,{mat:'mauve',cols:1,lab:'corner unit',dim:true});
+ A(R,'N','cyl',0,600,0,830,580,{mat:'mauve',lab:'gas cylinders',dim:true}); // corner left of the hob (Aravindh 27 Dec): single door floor to counter, no shelves, two 14.2 kg cylinders, drawn open
  A(R,'N','unit',600,200,100,730,580,{mat:'mauve',cols:1,open:'pullout',lab:'oil',dim:true});
  A(R,'N','unit',800,750,100,730,580,{mat:'mauve',rows:3,lab:'hob drawers',dim:true});
  A(R,'N','unit',1550,600,100,730,580,{mat:'mauve',rows:3,dim:true});
  A(R,'N','unit',2150,1000,100,730,580,{mat:'mauve',cols:2,lab:'sink',hollow:true,dim:true});
  A(R,'N','unit',3150,360,100,730,580,{mat:'mauve',cols:1,open:'pullout',lab:'pull-out',dim:true});
- A(R,'N','plinth',0,3510,0,100,560,{});
+ A(R,'N','plinth',600,2910,0,100,560,{});
  A(R,'N','counter',0,3510,830,20,620,{});
  A(R,'N','tile',0,3510,850,600,10,{lab:'dado / backsplash 600'});
  A(R,'N','hob',830,690,850,8,500,{t0:40,lab:'3-burner hob'}); // black glass top, 3 brass burners in a row (bigger centre), cast-iron pan supports, front knobs (Aravindh 29 Nov)
@@ -649,12 +649,13 @@ const ROOMS={};
   ['Base units','Kitchen colour updated to mauve (DesignCafe presentation, 26 Dec): a soft dusty-rose matte laminate on all base units under the counter (including the wicker frame and window-wall unit) and the tall unit up to 2150; the presentation does not name the laminate code. Ivory SM stays on the wall units, the glass-shutter frames, the top row and the tall-unit loft. Black handles.'],
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 closed single-door unit; then, on the right facing the window, a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits). Granite 300 deep on top, plinth set back. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
-  ['Hob base','750 wide drawer unit under the hob, moved left: corner unit, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
+  ['Hob base','750 wide drawer unit under the hob, moved left: gas-cylinder corner, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
-  ['Oil pull-out','200 wide pull-out for oil bottles and spices, left of the hob, next to the corner unit.'],
+  ['Gas cylinders','Corner unit left of the hob (27 Dec): one 600 door from the floor to under the counter (no plinth), no shelves inside, for two 14.2 kg cylinders (about 320 across, 630 tall with the valve). Ventilation (27 Dec): louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door for air flow. Inside about 564 wide × 560 deep × 800 high. Two cylinders do not fit side by side (640) or one behind the other; they fit only set diagonally (one back-left in the corner, one front-right), with little room for the hose and regulator. Widening the unit to 800 by dropping the oil pull-out would let them stand side by side.'],
+  ['Oil pull-out','200 wide pull-out for oil bottles and spices, left of the hob, next to the gas-cylinder unit.'],
   ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), a 600 drawer unit, then the corner unit (magic corner or carousel).'],
   ['Handles','Base cabinets under the counter (drawers, pull-outs, corner and sink units, wicker top drawer, window-wall unit): handleless, with a slim black J-profile grip along the top edge (28 Nov). Everything else keeps slim black bar handles placed by how each front opens: upright on the opening side of doors (tall unit boxes on the side), a short upright bar at the bottom corner of the top-row shutters, pairs meeting in the middle. None on the dishwasher and washing machine.'],
   ['Open points','Measure the wall lengths, entrance and window positions, and existing water points.']];
@@ -1257,6 +1258,16 @@ let focusRoom=()=>{}, setWalls=()=>{};
           if(!it.noL)wbox(R,it,u0,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood)); if(!it.noR)wbox(R,it,u0+uw-18,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood));
           for(let i=0;i<=(it.shelves||3);i++)wbox(R,it,u0,uw,y0+i*(h-18)/(it.shelves||3),18,t0,td,(MAT[it.mat]||MAT.wood));
           (it.books||[]).forEach(([bu,bw,by,bh,bd,ci])=>wbox(R,it,bu,bw,by,bh,t0+20,bd,BOOKM[ci],false));break;
+        case 'cyl':{ // gas-cylinder corner (27 Dec): open carcass, no shelves, two 14.2 kg cylinders (about 320 across, 630 tall) set diagonally, door open on the right
+          wbox(R,it,u0,uw,y0,h,0,12,m,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false); wbox(R,it,u0,uw,y0,18,0,td,m,false);
+          const cm=MAT.cylRed||(MAT.cylRed=M(0xb8322a,{roughness:.45,metalness:.2}));
+          [[u0+18+165,12+165],[u0+uw-18-165,td-170]].forEach(([cu,ct])=>{const q=W2R(R,it.wall,cu,1,ct,1);
+            const body=new THREE.Mesh(new THREE.CylinderGeometry(mm(160),mm(160),mm(560),28),cm); body.position.set(mm(q.x),mm(y0+18+280),mm(q.z)); body.castShadow=true; G.add(body);
+            const neck=new THREE.Mesh(new THREE.CylinderGeometry(mm(80),mm(110),mm(50),24),cm); neck.position.set(mm(q.x),mm(y0+18+585),mm(q.z)); G.add(neck);
+            const valve=new THREE.Mesh(new THREE.CylinderGeometry(mm(25),mm(25),mm(45),12),MAT.black); valve.position.set(mm(q.x),mm(y0+18+632),mm(q.z)); G.add(valve)});
+          wbox(R,it,u0+uw-18,18,y0+4,h-8,td,uw-20,m,true);            // door leaf swung open
+          for(const ys of [y0+40,y0+h-130])for(let y=ys;y<ys+100;y+=25){wbox(R,it,u0+uw-22,4,y,10,td+60,uw-140,MAT.black,false);wbox(R,it,u0+uw,4,y,10,td+60,uw-140,MAT.black,false)} // vent louvres low (main) and high on the door
+          for(let y=y0+30;y<y0+150;y+=28)wbox(R,it,u0+40,uw-80,y,10,12,3,MAT.black,false); break} // low vent in the back panel            // door leaf swung open
         case 'bin':{ // open carcass, slim wet dustbin with lid inside (26 Dec)
           wbox(R,it,u0,uw,y0,h,0,12,m,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false);
           wbox(R,it,u0,uw,y0,18,0,td,m,false); wbox(R,it,u0,uw,y0+h-18,18,0,td,m,false);
