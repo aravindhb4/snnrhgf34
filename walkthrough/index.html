@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>F34 walkthrough</title>
+<meta name="claude:search" content="A realistic 3D walkthrough of a 3-bedroom flat with baked afternoon sunlight. Walk through the living room, dining, kitchen, bedrooms, bathrooms, balcony and entrance with keys, a touch stick or by tapping the floor. Has a list of places and a floor plan with your position. Also known as a virtual home tour.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#1c1c1c;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0 16px;min-height:44px;cursor:pointer;border-radius:22px}
+button:focus-visible{outline:2px solid #1c1c1c;outline-offset:-2px}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.92);border-radius:22px;white-space:nowrap}
+#bar button[aria-expanded=true]{background:#1c1c1c;color:#fff}
+#here{position:fixed;left:16px;top:16px;background:rgba(255,255,255,.92);border-radius:16px;padding:5px 14px;pointer-events:none}
+.panel{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(255,255,255,.96);border-radius:18px;max-height:calc(100% - 100px);overflow:auto}
+.panel[hidden]{display:none!important}
+#places{padding:8px;width:min(420px,calc(100% - 32px));display:grid;grid-template-columns:1fr 1fr}
+#places button{text-align:left;padding:0 14px}
+#places button[aria-current=true]{background:#e9e9e7}
+#plan{padding:14px}
+#plan svg{display:block;width:min(calc(100vw - 60px),520px,calc((100vh - 200px)*1.05));height:auto;cursor:pointer;touch-action:none}
+#stick{position:fixed;left:24px;bottom:84px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);touch-action:none;display:none}
+#stick i{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92)}
+.touch #stick{display:block}
+#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:rgba(28,28,28,.82);color:#fff;border-radius:16px;padding:7px 16px;text-align:center;transition:opacity .5s;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.touch #hint{top:62px}
+#load{position:fixed;inset:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .7s;text-align:center;padding:24px}
+#load svg{width:min(70vw,300px);height:auto}
+#load p{margin:0;font-variant-numeric:tabular-nums}
+#fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s}
+.wall{fill:#1c1c1c;stroke:#1c1c1c;stroke-width:.05}.win{fill:#fff}.furn{fill:none;stroke:#b9b8b4;stroke-width:.025}.lab{font-size:.36px;text-anchor:middle;fill:#1c1c1c;paint-order:stroke;stroke:#fff;stroke-width:.12px}
+@media(prefers-reduced-motion:reduce){#hint,#load,#fade{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of the flat"></canvas>
+<div id="here" hidden></div>
+<div id="hint" style="opacity:0"></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="places" class="panel" hidden></div>
+<div id="plan" class="panel" hidden></div>
+<div id="bar" hidden><button id="bPlaces" aria-expanded="false">Places</button><button id="bPlan" aria-expanded="false">Plan</button><button id="bFull">Full screen</button></div>
+<div id="fade"></div>
+<div id="load"><svg id="lsvg" aria-hidden="true"></svg><p id="lt">Opening F34, 0%</p></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
