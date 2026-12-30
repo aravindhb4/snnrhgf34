@@ -35,7 +35,7 @@ iframe{flex:1;min-width:0;width:100%;height:100%;border:0;display:block;backgrou
 <script>
 var ROOMS=["home", "walkthrough", "entrance", "living", "dining", "kitchen", "master-bedroom", "guest-bedroom-large", "guest-bedroom-small", "bathrooms"],URLS={"walkthrough": "walkthrough/index.html"},view=document.getElementById('view'),nav=document.querySelector('.side');
 function go(k,push){if(ROOMS.indexOf(k)<0)k='home';
-  if(view.dataset.room!==k){var u=(URLS[k]||'rooms/'+k+'.html')+'?v=20261230143639';if(view.dataset.room){try{view.contentWindow.location.replace(u)}catch(e){view.src=u}}else view.src=u;view.dataset.room=k}
+  if(view.dataset.room!==k){var u=(URLS[k]||'rooms/'+k+'.html')+'?v=20261230162410';if(view.dataset.room){try{view.contentWindow.location.replace(u)}catch(e){view.src=u}}else view.src=u;view.dataset.room=k}
   nav.querySelectorAll('a').forEach(function(a){if(a.dataset.room===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   var a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=a.offsetLeft-16;
   var t=a?a.textContent:'';document.title=(k==='home'?'':t+' · ')+'F34 Interiors';

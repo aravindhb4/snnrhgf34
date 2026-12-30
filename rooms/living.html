@@ -149,7 +149,7 @@ const ROOMS={};
  L(R,'loose',0,1522,360,3048,420,590,{mat:'sofa',skip3d:true});
  L(R,'loose',820,3750,1618,820,0,420,{mat:'sofa',lab:'2 seats (8 ft side)',skip3d:true});
  L(R,'loose',1250,2450,800,800,0,420,{mat:'sofa',lab:'coffee table',round:true,skip3d:true});
- R.sofa={x:0,z:1522,d:820,len:3048,slen:2438,A:150,R:150,tbl:{x:1650,z:2850,r:400,h:420}};
+ R.sofa={x:0,z:1522,d:820,len:3048,slen:2438,A:150,R:250,tbl:{x:1650,z:2850,r:400,h:420}};
  R.vd={W:[[0,420,'420'],[0,1215,'1215']],N:[[0,200,'200'],[200,454,'254'],[454,950,'496'],[950,1780,'830'],[1780,CEIL,'1120']]};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
@@ -487,7 +487,7 @@ let build3D=()=>{};
     const lz1=cz-R, sw=(lz1-(z+A))/3, sx0=x+d+R, sw2=(ex-A-sx0)/2;
     S.seatL=Math.round(sw); S.seatS=Math.round(sw2);
     // frames
-    box(x,0,z,d,180,lz1-z,F,false); cornerPiece(x,cz,x+d,R,end,sx0,0,180,F,0); box(sx0,0,cz,ex-sx0,180,d,F,false);
+    box(x,0,z,d,240,lz1-z,F,false); cornerPiece(x,cz,x+d,R,end,sx0,0,240,F,0); box(sx0,0,cz,ex-sx0,240,d,F,false); // frame raised to 240 so the seat cushions can be thinner (30 Dec)
     box(x,180,z,BK,520,len,F,false); box(x+BK,180,end-BK,ex-x-BK,520,BK,F,false);
     // curved corner back (23 Nov, Aravindh): the inside corner of the back is filled with a concave quarter curve (r 500), giving a flat top at 700 to keep phones etc.
     {const f=500,cx=x+BK+f,cz2=end-BK-f,sh=new THREE.Shape();sh.moveTo(x,cz2);sh.lineTo(x+BK,cz2);sh.absarc(cx,cz2,f,Math.PI,Math.PI/2,true);sh.lineTo(cx,end);sh.lineTo(x,end);sh.lineTo(x,cz2);
@@ -497,15 +497,15 @@ let build3D=()=>{};
     [[x+60,z+40],[x+d-100,z+40],[x+d-100,lz1-60],[ex-100,cz+40],[ex-100,end-80],[sx0,cz+40],[x+60,end-80]].forEach(([fx,fz])=>box(fx,0,fz,40,30,40,MAT.chrome,false));
     // long side seats
     for(let i=0;i<3;i++){const sz=z+A+i*sw;
-      rbox(x+BK,180,sz+5,d-BK,240,sw-10,C,70);
-      rbox(x+BK,420,sz+8,200,420,sw-16,C,80);
+      rbox(x+BK,240,sz+5,d-BK,160,sw-10,C,55);
+      rbox(x+BK,400,sz+8,200,440,sw-16,C,80);
       rbox(x+BK-20,840,sz+40,180,170,sw-80,MAT.quilt,70);}
     // corner seat
-    cornerPiece(x+BK,cz,x+d,R,end-BK,sx0,180,240,C,30);
+    cornerPiece(x+BK,cz,x+d,R,end-BK,sx0,240,160,C,30);
     // short side seats
     for(let i=0;i<2;i++){const sx=sx0+i*sw2;
-      rbox(sx+5,180,cz,sw2-10,240,d-BK,C,70);
-      rbox(sx+8,420,end-BK-200,sw2-16,420,200,C,80);
+      rbox(sx+5,240,cz,sw2-10,160,d-BK,C,55);
+      rbox(sx+8,400,end-BK-200,sw2-16,440,200,C,80);
       rbox(sx+40,840,end-BK-160,sw2-80,170,180,MAT.quilt,70);}
     // round coffee table: straight upholstered drum, tufted cushion top with crystal buttons, smoked glass on top
     const T=S.tbl;
@@ -584,7 +584,9 @@ let build3D=()=>{};
               add(half(true),td,0,0); add(half(false),td,0,uw-cw);
               wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
               // glass flap-down front on the open middle (30 Dec): clear glass, hinged at the bottom, thin black pull lip on top
-              wbox(R,it,u0+cw+4,cw-8,y0+6,hh-12,td,6,MAT.glass,false); wbox(R,it,u0+cw+cw/2-90,180,y0+hh-20,10,td+6,10,MAT.handle,false);
+              {const TG=MAT.tvGlass||(MAT.tvGlass=new THREE.MeshStandardMaterial({color:0x8e9a9c,transparent:true,opacity:.55,roughness:.05,metalness:.2})),x=u0+cw+4,w=cw-8,y=y0+6,hh2=hh-12;
+               wbox(R,it,x,w,y,hh2,td,6,TG,false); [[x,w,y,14],[x,w,y+hh2-14,14],[x,14,y,hh2],[x+w-14,14,y,hh2]].forEach(([a,b,c,d])=>wbox(R,it,a,b,c,d,td+6,4,MAT.handle,false)); // smoked glass, slim black frame so it reads (30 Dec)
+               wbox(R,it,x+w/2-90,180,y+hh2-24,10,td+10,12,MAT.handle,false)}
               // 2 x 60 wire holes with black grommets in the top, near the back, one towards each side (27 Dec)
               [cw+150,2*cw-150].forEach(du=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.022,24),MAT.handle);g.position.set(mm(u0+du),mm(y0+hh)-.01,mm(80));G.add(g)});
               // Apple TV box and a HomePod mini on the open shelf (stand-ins)

@@ -506,7 +506,7 @@ const ROOMS={};
  L(R,'loose',0,1522,360,3048,420,590,{mat:'sofa',skip3d:true});
  L(R,'loose',820,3750,1618,820,0,420,{mat:'sofa',lab:'2 seats (8 ft side)',skip3d:true});
  L(R,'loose',1250,2450,800,800,0,420,{mat:'sofa',lab:'coffee table',round:true,skip3d:true});
- R.sofa={x:0,z:1522,d:820,len:3048,slen:2438,A:150,R:150,tbl:{x:1650,z:2850,r:400,h:420}};
+ R.sofa={x:0,z:1522,d:820,len:3048,slen:2438,A:150,R:250,tbl:{x:1650,z:2850,r:400,h:420}};
  R.vd={W:[[0,420,'420'],[0,1215,'1215']],N:[[0,200,'200'],[200,454,'254'],[454,950,'496'],[950,1780,'830'],[1780,CEIL,'1120']]};
  R.spec=[
   ['Room','15′6″ × 15′0″ (4720 × 4570) per sale-agreement plan, plus the main-door recess (about 1250 wide × 600 deep) at the north-west corner. Ceiling taken as 2900.'],
@@ -654,7 +654,7 @@ const ROOMS={};
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: gas-cylinder corner, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','Slanted black glass chimney (30 Dec), 75 cm, centred on the 750 hob base, bottom about 700 above the counter, 450 slanted face; black duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
-  ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Right of the chimney (30 Dec): glass door on the upper 500 (about 3/4) with a 200 (8 in) open shelf below it. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
+  ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (rose gold profile, 30 Dec; light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Right of the chimney (30 Dec): glass door on the upper 500 (about 3/4) with a 200 (8 in) open shelf below it. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
   ['Gas cylinders','Corner unit left of the hob (27 Dec): one 600 door from the floor to under the counter (no plinth), no shelves inside, for two 14.2 kg cylinders (about 320 across, 630 tall with the valve). Ventilation (27 Dec): louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door for air flow. Inside about 564 wide × 560 deep × 800 high. Two cylinders do not fit side by side (640) or one behind the other; they fit only set diagonally (one back-left in the corner, one front-right), with little room for the hose and regulator. Widening the unit to 800 by dropping the oil pull-out would let them stand side by side.'],
@@ -905,7 +905,7 @@ function drawItems(R,g,el){
 }
 
 /* dining wall unit + table, drawn in the dining-wall frame */
-const DW={C0:2653,P0:3190,BD:450,BEN0:571,BEN1:2171,TZ0:400,TZ1:1200};
+const DW={C0:2653,P0:3190,BD:450,BEN0:571,BEN1:2171,TZ0:560,TZ1:1360};
 /* Photo wall on the passage's blank west wall (between the Master and Guest Large doors, site photo 20 Nov).
    Loose salon cluster of 11 small frames in mixed sizes, scattered (not a grid), about 1500 × 1150 overall, gaps 60+. Thin black frames, white mats.
    Each frame: [offset along the wall from its centre (+ = south), centre height, width, height]. */
@@ -1086,7 +1086,7 @@ function drawDining(el){
   r(0,130,180,2800,{fill:'none',stroke:c('fg'),'stroke-width':8,'stroke-dasharray':'40 30'}); // balcony pelmet (overhead)
   r(DW.BEN0,80,DW.BEN1-DW.BEN0,420,{fill:c('fabric'),stroke:c('fg'),'stroke-width':12,rx:40});
   r(DW.BEN0,DW.TZ0,DW.BEN1-DW.BEN0,DW.TZ1-DW.TZ0,{fill:'none',stroke:c('fg'),'stroke-width':12,'stroke-dasharray':'60 40',rx:120});
-  [1071,1671].forEach(cx=>r(cx-220,DW.TZ1+150,440,440,{fill:'none',stroke:c('fg'),'stroke-width':10,'stroke-dasharray':'60 40',rx:40}));
+  [1071,1671].forEach(cx=>r(cx-220,DW.TZ1-40,440,440,{fill:'none',stroke:c('fg'),'stroke-width':10,'stroke-dasharray':'60 40',rx:40}));
   r(3050,0,230,3060,{fill:'none',stroke:c('muted'),'stroke-width':8,'stroke-dasharray':'30 30'});
 }
 
@@ -1240,7 +1240,9 @@ let focusRoom=()=>{}, setWalls=()=>{};
               add(half(true),td,0,0); add(half(false),td,0,uw-cw);
               wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
               // glass flap-down front on the open middle (30 Dec): clear glass, hinged at the bottom, thin black pull lip on top
-              wbox(R,it,u0+cw+4,cw-8,y0+6,hh-12,td,6,MAT.glass,false); wbox(R,it,u0+cw+cw/2-90,180,y0+hh-20,10,td+6,10,MAT.handle,false);
+              {const TG=MAT.tvGlass||(MAT.tvGlass=new THREE.MeshStandardMaterial({color:0x8e9a9c,transparent:true,opacity:.55,roughness:.05,metalness:.2})),x=u0+cw+4,w=cw-8,y=y0+6,hh2=hh-12;
+               wbox(R,it,x,w,y,hh2,td,6,TG,false); [[x,w,y,14],[x,w,y+hh2-14,14],[x,14,y,hh2],[x+w-14,14,y,hh2]].forEach(([a,b,c,d])=>wbox(R,it,a,b,c,d,td+6,4,MAT.handle,false)); // smoked glass, slim black frame so it reads (30 Dec)
+               wbox(R,it,x+w/2-90,180,y+hh2-24,10,td+10,12,MAT.handle,false)}
               // 2 x 60 wire holes with black grommets in the top, near the back, one towards each side (27 Dec)
               [cw+150,2*cw-150].forEach(du=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.022,24),MAT.handle);g.position.set(mm(u0+du),mm(y0+hh)-.01,mm(80));G.add(g)});
               // Apple TV box and a HomePod mini on the open shelf (stand-ins)
@@ -1263,6 +1265,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
           for(let j=0;j<cols;j++)for(let i=0;i<rows;i++){
             const fm=it.glass?MAT.glass:(it.colMat&&it.colMat[j]?MAT[it.colMat[j]]:(MAT[it.front]||m));
             wbox(R,it,u0+j*cw+3,cw-6,y0+i*rh+3,rh-6,t0+td-18,18,fm);
+            if(it.glass){const x=u0+j*cw+3,w=cw-6,y=y0+i*rh+3,hh=rh-6,z=t0+td; [[x,w,y,24],[x,w,y+hh-24,24],[x,24,y,hh],[x+w-24,24,y,hh]].forEach(([a,b,c,d])=>wbox(R,it,a,b,c,d,z,6,MAT.roseK||(MAT.roseK=M(0xe6b29c,{metalness:.3,roughness:.35,emissive:0x2a1410})),false))} // rose gold frame on glass doors (30 Dec)
             const hd=handle(it,u0+j*cw,y0+i*rh,cw,rh,j,cols,rows); if(hd){const [hu,hw,hy0,hh]=hd; wbox(R,it,hu,hw,hy0,hh,t0+td,16,MAT.handle,false)}}
           if(it.mirrorCol!=null){const mj=it.mirrorCol; wbox(R,it,u0+mj*cw+40,cw-80,y0+(it.band?it.band+50:250),Math.min(1800,h-300),t0+td,6,MAT.mirror,false)} // mirror panel on the door, inset 40 at the sides (as on the room pages)
           if(it.strip)it.strip.cols.forEach(k=>wbox(R,it,u0+k*cw+3,cw-6,it.strip.y,it.strip.h,t0+td,2,MAT[it.strip.mat],false)); // 2 mm overlay strip across these doors
@@ -1443,7 +1446,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
     const lz1=cz-R, sw=(lz1-(z+A))/3, sx0=x+d+R, sw2=(ex-A-sx0)/2;
     S.seatL=Math.round(sw); S.seatS=Math.round(sw2);
     // frames
-    box(x,0,z,d,180,lz1-z,F,false); cornerPiece(x,cz,x+d,R,end,sx0,0,180,F,0); box(sx0,0,cz,ex-sx0,180,d,F,false);
+    box(x,0,z,d,240,lz1-z,F,false); cornerPiece(x,cz,x+d,R,end,sx0,0,240,F,0); box(sx0,0,cz,ex-sx0,240,d,F,false); // frame raised to 240 so the seat cushions can be thinner (30 Dec)
     box(x,180,z,BK,520,len,F,false); box(x+BK,180,end-BK,ex-x-BK,520,BK,F,false);
     // curved corner back (23 Nov, Aravindh): the inside corner of the back is filled with a concave quarter curve (r 500), giving a flat top at 700 to keep phones etc.
     {const f=500,cx=x+BK+f,cz2=end-BK-f,sh=new THREE.Shape();sh.moveTo(x,cz2);sh.lineTo(x+BK,cz2);sh.absarc(cx,cz2,f,Math.PI,Math.PI/2,true);sh.lineTo(cx,end);sh.lineTo(x,end);sh.lineTo(x,cz2);
@@ -1453,15 +1456,15 @@ let focusRoom=()=>{}, setWalls=()=>{};
     [[x+60,z+40],[x+d-100,z+40],[x+d-100,lz1-60],[ex-100,cz+40],[ex-100,end-80],[sx0,cz+40],[x+60,end-80]].forEach(([fx,fz])=>box(fx,0,fz,40,30,40,MAT.chrome,false));
     // long side seats
     for(let i=0;i<3;i++){const sz=z+A+i*sw;
-      rbox(x+BK,180,sz+5,d-BK,240,sw-10,C,70);
-      rbox(x+BK,420,sz+8,200,420,sw-16,C,80);
+      rbox(x+BK,240,sz+5,d-BK,160,sw-10,C,55);
+      rbox(x+BK,400,sz+8,200,440,sw-16,C,80);
       rbox(x+BK-20,840,sz+40,180,170,sw-80,MAT.quilt,70);}
     // corner seat
-    cornerPiece(x+BK,cz,x+d,R,end-BK,sx0,180,240,C,30);
+    cornerPiece(x+BK,cz,x+d,R,end-BK,sx0,240,160,C,30);
     // short side seats
     for(let i=0;i<2;i++){const sx=sx0+i*sw2;
-      rbox(sx+5,180,cz,sw2-10,240,d-BK,C,70);
-      rbox(sx+8,420,end-BK-200,sw2-16,420,200,C,80);
+      rbox(sx+5,240,cz,sw2-10,160,d-BK,C,55);
+      rbox(sx+8,400,end-BK-200,sw2-16,440,200,C,80);
       rbox(sx+40,840,end-BK-160,sw2-80,170,180,MAT.quilt,70);}
     // round coffee table: straight upholstered drum, tufted cushion top with crystal buttons, smoked glass on top
     const T=S.tbl;
@@ -1492,15 +1495,15 @@ let focusRoom=()=>{}, setWalls=()=>{};
      cyl(cx,2660,200,120,70,E); cyl(cx,2730,200,30,60,MAT.metal); cyl(cx,2790,200,14,90,MAT.metal);}
     box(2920,2500,0,270,400,9470-DIN.X,MAT.wall,false);
     box(0,DH,130,180,CEIL-DH,2800,MAT.wall); // balcony pelmet, wall colour (24 Nov) over the sliding door (x 6570-9070), door head to ceiling, 180 deep, 150 past each side // ceiling beam on the wall line: north face level with the Guest Small window wall (z 6610), south face with the common bath wall (z 6880); it carries on over the passage to the Guest Small wall
-    // bench, table and chairs as on the dining page (bench 80 off the wall, seat 450, table 400-1200 off the wall, 750 high)
-    {const BZ0=80,SH=450,SD=420,T={x0:BEN0,x1:BEN1,z0:400,z1:1200,h:750};
+    // bench, table and chairs as on the dining page (bench 80 off the wall, seat 450, table 560-1360 off the wall (30 Dec: clear of the bench), 750 high)
+    {const BZ0=80,SH=450,SD=420,T={x0:BEN0,x1:BEN1,z0:560,z1:1360,h:750};
      box(BEN0,SH-100,BZ0,BEN1-BEN0,40,SD,MAT.walnut,false);
      [[BEN0+40,BZ0+30],[BEN1-85,BZ0+30],[BEN0+40,BZ0+SD-75],[BEN1-85,BZ0+SD-75]].forEach(([x,z])=>box(x,0,z,45,SH-100,45,MAT.walnut,false));
      rbox(BEN0-10,SH-60,BZ0,BEN1-BEN0+20,60,SD+10,MAT.fabric,30); rbox(BEN0-10,SH,BZ0,BEN1-BEN0+20,580,110,MAT.fabric,40);
      rbox(T.x0,T.h-40,T.z0,T.x1-T.x0,40,T.z1-T.z0,MAT.walnut,15);
      [[T.x0+80,T.z0+60],[T.x1-130,T.z0+60],[T.x0+80,T.z1-110],[T.x1-130,T.z1-110]].forEach(([x,z])=>box(x,0,z,50,T.h-40,50,MAT.walnut,false));
-     [1071,1671].forEach(cx=>{rbox(cx-220,420,T.z1+150,440,40,440,MAT.walnut,15);rbox(cx-220,460,T.z1+550,440,420,40,MAT.walnut,15);
-       [[cx-210,T.z1+160],[cx+170,T.z1+160],[cx-210,T.z1+540],[cx+170,T.z1+540]].forEach(([x,z])=>box(x,0,z,40,420,40,MAT.walnut,false))});}
+     [1071,1671].forEach(cx=>{rbox(cx-220,420,T.z1-40,440,40,440,MAT.walnut,15);rbox(cx-220,460,T.z1+360,440,420,40,MAT.walnut,15);
+       [[cx-210,T.z1-30],[cx+170,T.z1-30],[cx-210,T.z1+350],[cx+170,T.z1+350]].forEach(([x,z])=>box(x,0,z,40,420,40,MAT.walnut,false))});}
     {const ART={w:1100,h:937,y:1450}; // layered elephant wall art above the bench, about 20 off the wall (dining page)
      if(ELART){const ax=(BEN0+BEN1)/2, tx=new THREE.TextureLoader().load(ELART);
       const mat=new THREE.MeshStandardMaterial({map:tx,transparent:true,alphaTest:.3,roughness:.8,side:THREE.DoubleSide});
@@ -1569,7 +1572,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
    box(12505,1000,1975,1960,20,130,MAT.granite,false);                                                                              // rough top on the shaft's north wall
    box(12505,1000,2000,135,20,1410,MAT.granite,false);                                                                    // block top
    const B=LOBBY.bench,Mi=LOBBY.mirror,bx=B.x1-B.d,BL=B.z1-B.z0,ez=3290;
-   box(bx,0,B.z0,B.d,B.h,18,MAT.walnut,false); box(B.x1-18,0,B.z0,18,B.h,BL,MAT.walnut,false);                                    // bench along the block: end panel, back panel
+   box(bx,0,B.z0,B.d,B.h,18,MAT.walnut,false); box(bx,0,B.z1-18,B.d,B.h,18,MAT.walnut,false); box(B.x1-18,0,B.z0,18,B.h,BL,MAT.walnut,false);                                    // bench along the block: end panel, back panel
    for(const y of [0,(B.h-25)/3,2*(B.h-25)/3])box(bx,y,B.z0,B.d,18,BL,MAT.walnut,false);                                         // three open rows of about 200 for daily footwear
    rbox(bx,B.h-25,B.z0,B.d,25,BL,MAT.walnut,12);                                                                                    // top, 600 high, no cushions
    XENT.mirror(G,mm,11760,1600,ez,300,-1); XENT.board(G,mm,11760,2075,ez,700,150,-1,'Priya & Aravindh')}   // round mirror centred on the end wall, name board below
