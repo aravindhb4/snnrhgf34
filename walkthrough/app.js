@@ -36,7 +36,7 @@ const chunk = THREE.ShaderChunk, agx = chunk.tonemapping_pars_fragment;   // AgX
   chunk.tonemapping_pars_fragment = agx.replace(/vec3 CustomToneMapping\( vec3 color \) \{ return color; \}/, `vec3 CustomToneMapping( vec3 color ) {${body.slice(0, k)}${look}${body.slice(k)} return color; }`); }
 const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 R.toneMapping = THREE.CustomToneMapping;
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .05, 600); cam.rotation.order = 'YXZ';
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .03, 600); cam.rotation.order = 'YXZ';
 const aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
 
 function floatEquirect(img, scale) {   // 4th-root coded image -> half-float panorama
@@ -77,13 +77,20 @@ const scale = a => Float32Array.from(a, v => 2 ** ((v - 30000) / 2000));
 const world = new THREE.Group(); scene.add(world); const solid = [];
 const raw = async f => { const s = atob(JSON.parse(await files[f].text())), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); delete files[f]; return a; };
 const bin = (await raw('data/geo.json')).buffer, O1 = D.o, Q1 = D.ext / 65535, Q2 = D.ext2 / 65535;
-// wardrobe doors hang on their hinges; what is inside is only drawn while a wardrobe is open
-const doors = D.doors.map(d => { const o = new THREE.Group(); o.position.set(d.h[0], 0, d.h[1]); world.add(o); return { ...d, o, a: 0 }; });
-const robes = D.robes.map((b, i) => ({ lo: b[0], hi: b[1], open: false, inside: [], doors: doors.filter(d => d.r === i) }));
+// doors, flaps and drawers are vertex ranges inside the merged meshes; what is inside is only drawn while something in front of it is open
+const doors = D.doors.map(d => ({ ...d, parts: [], mirrors: [] })), cells = Array.from({ length: D.cells }, () => []);
+const opens = D.opens.map((o, i) => ({ ...o, i, open: false, a: 0, shown: 0, doors: doors.filter(d => d.o === i) }));
+const movable = (G, mv) => { const p = G.attributes.position, n = G.attributes.normal, P0 = p.array.slice(), N0 = n.array.slice(); p.setUsage(THREE.DynamicDrawUsage); n.setUsage(THREE.DynamicDrawUsage); for (const [d, s, c] of mv) doors[d].parts.push({ G, P0, N0, s, c }); G.computeBoundingSphere(); G.boundingSphere.radius += 1.3; };
+function pose(d, a) {   // hinge upright (y) or lying (z), or slide (d)
+  const ang = d.k === 'd' ? 0 : d.v * a, c = Math.cos(ang), s = Math.sin(ang), t = d.k === 'd' ? d.v.map(v => v * a) : [0, 0, 0], [px, py, pz] = d.p, y = d.k === 'y', z = d.k === 'z';
+  const turn = (b, i, o, x0, y0, z0, w) => { const x = b[i] - x0, v = b[i + 1] - y0, q = b[i + 2] - z0; o[i] = (y ? c * x + s * q : z ? c * x - s * v : x) + x0 + w[0]; o[i + 1] = (z ? s * x + c * v : v) + y0 + w[1]; o[i + 2] = (y ? c * q - s * x : q) + z0 + w[2]; };
+  for (const g of d.parts) { const P = g.G.attributes.position, N = g.G.attributes.normal, m = N.itemSize; for (let i = g.s; i < g.s + g.c; i++) { turn(g.P0, i * 3, P.array, px, py, pz, t); if (ang || a === 0) turn(g.N0, i * m, N.array, 0, 0, 0, [0, 0, 0]); } P.addUpdateRange(g.s * 3, g.c * 3); P.needsUpdate = true; if (d.k !== 'd') { N.addUpdateRange(g.s * m, g.c * m); N.needsUpdate = true; } }
+  for (const m of d.mirrors) { const e = [...m.userData.c]; turn(e, 0, e, px, py, pz, t); m.position.set(...e); m.rotation.y = m.userData.ry + (y ? ang : 0); }
+}
 for (const g of D.groups) {
-  const O = g.f ? D.o2 : O1, Q = g.f ? Q2 : Q1, hx = g.d == null ? 0 : D.doors[g.d].h[0], hz = g.d == null ? 0 : D.doors[g.d].h[1];
+  const O = g.f ? D.o2 : O1, Q = g.f ? Q2 : Q1;
   const m = D.mats[g.m], v = new Uint16Array(bin, g.v, g.nv * 8), n = new Int8Array(bin, g.n, g.nv * 4), P = new Float32Array(g.nv * 3), U = new Float32Array(g.nv * 2), L = new Uint16Array(g.nv * 2);
-  for (let i = 0; i < g.nv; i++) { P[i * 3] = v[i * 8] * Q + O[0] - hx; P[i * 3 + 1] = v[i * 8 + 1] * Q + O[1]; P[i * 3 + 2] = v[i * 8 + 2] * Q + O[2] - hz; U[i * 2] = v[i * 8 + 4] / 65535 * g.us + g.uo[0]; U[i * 2 + 1] = v[i * 8 + 5] / 65535 * g.us + g.uo[1]; L[i * 2] = v[i * 8 + 6]; L[i * 2 + 1] = v[i * 8 + 7]; }
+  for (let i = 0; i < g.nv; i++) { P[i * 3] = v[i * 8] * Q + O[0]; P[i * 3 + 1] = v[i * 8 + 1] * Q + O[1]; P[i * 3 + 2] = v[i * 8 + 2] * Q + O[2]; U[i * 2] = v[i * 8 + 4] / 65535 * g.us + g.uo[0]; U[i * 2 + 1] = v[i * 8 + 5] / 65535 * g.us + g.uo[1]; L[i * 2] = v[i * 8 + 6]; L[i * 2 + 1] = v[i * 8 + 7]; }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.setAttribute('luv', new THREE.BufferAttribute(L, 2, true));
   G.setAttribute('lsc', new THREE.BufferAttribute(scale(new Uint16Array(bin, g.s, g.nv)), 1)); G.setIndex(new THREE.BufferAttribute(g.i32 ? new Uint32Array(bin, g.i, g.ni) : new Uint16Array(bin, g.i, g.ni), 1));
   const M = new THREE.MeshStandardMaterial({ roughness: m.r, metalness: m.m, envMap: envs[g.z], map: m.t ? texs[m.t] : null, normalMap: m.n ? texs[m.t + '_n'] : null });
@@ -92,16 +99,16 @@ for (const g of D.groups) {
   if (m.ds) M.side = THREE.DoubleSide;
   if (m.a) { M.alphaTest = .4; M.side = THREE.DoubleSide; }
   if (m.o < 1) { M.transparent = true; M.opacity = m.k === 'sheer' ? .72 : m.o; M.side = THREE.DoubleSide; M.depthWrite = m.k !== 'sheer'; }
-  const o = new THREE.Mesh(G, patch(M, g.z, g.pg, G, m)); o.matrixAutoUpdate = false; if (g.f) o.frustumCulled = false; if (m.o < 1) o.renderOrder = 2; (g.d == null ? world : doors[g.d].o).add(o); if (g.w != null) { o.visible = false; robes[g.w].inside.push(o); } if (m.k !== 'sheer') solid.push(o);
+  const o = new THREE.Mesh(G, patch(M, g.z, g.pg, G, m)); o.matrixAutoUpdate = false; if (g.f) o.frustumCulled = false; if (m.o < 1) o.renderOrder = 2; world.add(o); if (g.mv) { o.userData.mv = g.mv; movable(G, g.mv); } if (g.w != null) { o.visible = false; o.userData.w = g.w; cells[g.w].push(o); } if (m.k !== 'sheer') solid.push(o);
 }
 { // clear panes
-  const by = {}; for (const g of D.glass) (by[g[3] + g[2]] ||= []).push(g);
-  for (const k in by) { const pos = [], nor = [], idx = [];
-    for (const [a, b] of by[k]) { const d = [0, 1, 2].map(i => b[i] - a[i]), ax = d.indexOf(Math.min(...d)), [p, q] = [0, 1, 2].filter(i => i !== ax), c = (a[ax] + b[ax]) / 2, s = pos.length / 3;
+  const by = {}; for (const g of D.glass) (by[g[3] + g[2] + (g[4] != null ? 'm' : '')] ||= []).push(g);
+  for (const k in by) { const pos = [], nor = [], idx = [], mv = [];
+    for (const [a, b, , , dr] of by[k]) { const d = [0, 1, 2].map(i => b[i] - a[i]), ax = d.indexOf(Math.min(...d)), [p, q] = [0, 1, 2].filter(i => i !== ax), c = (a[ax] + b[ax]) / 2, s = pos.length / 3; if (dr != null) mv.push([dr, s, 4]);
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const t = [0, 0, 0]; t[ax] = c; t[p] = u ? b[p] : a[p]; t[q] = v ? b[q] : a[q]; pos.push(...t); const n = [0, 0, 0]; n[ax] = 1; nor.push(...n); } idx.push(s, s + 1, s + 2, s, s + 2, s + 3); }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); G.setAttribute('luv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); G.setIndex(idx);
-    const z = by[k][0][3], f = by[k][0][2] === 'flute', M = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: f ? .15 : .03, envMap: envs[z], transparent: true, opacity: f ? .10 : .06, side: THREE.DoubleSide, depthWrite: false }); if (f) M.color.set(0x667070);
-    const o = new THREE.Mesh(G, patch(M, z, null)); o.renderOrder = 3; world.add(o); } }
+    const z = by[k][0][3], kind = by[k][0][2], f = kind === 'flute', sm = kind === 'smoke', M = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: f ? .15 : .03, envMap: envs[z], transparent: true, opacity: f ? .10 : sm ? .55 : .06, side: THREE.DoubleSide, depthWrite: false }); if (f) M.color.set(0x667070); if (sm) M.color.set(0x0b0c0d);
+    const o = new THREE.Mesh(G, patch(M, z, null)); o.renderOrder = 3; world.add(o); if (mv.length) { movable(G, mv); o.userData.mv = mv; solid.push(o); } } }
 // outside view: one panorama for the windows and balcony, one for the entrance corridor
 const skyT = async f => { const t = await plain(f); t.wrapS = THREE.RepeatWrapping; return t; }, sky = await skyT('data/outside.webp'), sky2 = await skyT('data/outside2.webp');
 const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { t: { value: sky }, t2: { value: sky2 }, side: { value: 0 }, k: { value: 1 } }, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position.z = gl_Position.w * .9999998; }',
@@ -112,7 +119,7 @@ const mirrors = D.mirrors.map(m => {
   const s = new THREE.Shape(), w = m.w / 2, h = m.h / 2, r = m.shape === 'round' ? .08 : .004;
   if (m.shape === 'circle') s.absarc(0, 0, w, 0, Math.PI * 2); else { s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); }
   const o = new Reflector(new THREE.ShapeGeometry(s, 24), { textureWidth: 768, textureHeight: Math.round(Math.min(1024, 768 * m.h / m.w)), clipBias: .002, multisample: 2, color: 0x7b7d7d });
-  o.position.set(...m.c); o.rotation.y = m.ax === 0 ? m.s * Math.PI / 2 : m.s > 0 ? 0 : Math.PI; o.visible = false; o.userData = m; if (m.d != null) { o.position.x -= doors[m.d].h[0]; o.position.z -= doors[m.d].h[1]; doors[m.d].o.add(o); } else scene.add(o); return o; });
+  o.position.set(...m.c); o.rotation.y = m.ax === 0 ? m.s * Math.PI / 2 : m.s > 0 ? 0 : Math.PI; o.visible = false; o.userData = m; m.ry = o.rotation.y; if (m.d != null) doors[m.d].mirrors.push(o); scene.add(o); return o; });
 
 // ---------- walking ----------
 const GR = D.grid, bits = await raw('data/walk.json');
@@ -120,11 +127,14 @@ const cell = (i, j) => i >= 0 && j >= 0 && i < GR.w && j < GR.h && (bits[(j * GR
 const ok = (x, z) => cell(Math.floor((x - GR.x) / GR.c), Math.floor((z - GR.z) / GR.c));
 const near = (x, z, max = 2.5) => { const a = Math.floor((x - GR.x) / GR.c), b = Math.floor((z - GR.z) / GR.c); let best = null, bd = 1e9; const n = Math.ceil(max / GR.c); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const d = i * i + j * j; if (d < bd && cell(a + i, b + j)) { bd = d; best = [a + i, b + j]; } } return best; };
 const toW = c => [GR.x + (c[0] + .5) * GR.c, GR.z + (c[1] + .5) * GR.c];
-const clear = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .03); for (let i = 0; i <= n; i++) if (!ok(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)) return false; return true; };
+// how far each spot is from the nearest thing: tight gaps are allowed, but a walk keeps clear of furniture where it can
+const gap = (() => { const W = GR.w, H = GR.h, f = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) f[j * W + i] = cell(i, j) ? 99 : 0; const m = (a, b, d) => { if (f[b] + d < f[a]) f[a] = f[b] + d; }; for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) { const a = j * W + i; m(a, a - 1, 1); m(a, a - W, 1); m(a, a - W - 1, 1.41); m(a, a - W + 1, 1.41); } for (let j = H - 2; j; j--) for (let i = W - 2; i; i--) { const a = j * W + i; m(a, a + 1, 1); m(a, a + W, 1); m(a, a + W + 1, 1.41); m(a, a + W - 1, 1.41); } return f; })();
+const room = (x, z) => gap[Math.floor((z - GR.z) / GR.c) * GR.w + Math.floor((x - GR.x) / GR.c)] || 0, EASY = 5;
+const clear = (a, b) => { const e = Math.hypot(b[0] - a[0], b[1] - a[1]) > .5 ? Math.min(EASY, room(...a), room(...b)) : 1;  const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .03); for (let i = 0; i <= n; i++) if (room(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) < e) return false; return true; };
 function route(from, to) {   // shortest walk around furniture, then straightened
   const W = GR.w, N = W * GR.h, s = near(...from), t = near(...to); if (!s || !t) return []; const S = s[1] * W + s[0], T = t[1] * W + t[0], dist = new Float32Array(N).fill(1e9), prev = new Int32Array(N).fill(-1), bk = [[]]; dist[S] = 0; bk[0].push(S);
   for (let d = 0; d < bk.length; d++) for (let q = 0; q < (bk[d] || []).length; q++) { const c = bk[d][q]; if (Math.round(dist[c] * 5) !== d) continue; if (c === T) { d = 1e9; break; } const x = c % W, y = (c - x) / W;
-    for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { if (!(i || j) || !cell(x + i, y + j)) continue; const e = c + j * W + i, nd = dist[c] + (i && j ? 1.414 : 1); if (nd < dist[e] - 1e-4) { dist[e] = nd; prev[e] = c; (bk[Math.round(nd * 5)] ||= []).push(e); } } }
+    for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { if (!(i || j) || !cell(x + i, y + j)) continue; const e = c + j * W + i, nd = dist[c] + (i && j ? 1.414 : 1) * (1 + Math.max(0, EASY - gap[e]) * .8); if (nd < dist[e] - 1e-4) { dist[e] = nd; prev[e] = c; (bk[Math.round(nd * 5)] ||= []).push(e); } } }
   if (prev[T] < 0) return []; const path = []; for (let c = T; c >= 0; c = prev[c]) path.push(toW([c % W, Math.floor(c / W)])); path.reverse();
   const out = []; let a = 0; while (a < path.length - 1) { let b = path.length - 1; while (b > a + 1 && !clear(path[a], path[b])) b = b - a > 40 ? b - 8 : b - 1; out.push(path[b]); a = b; } return out;
 }
@@ -136,7 +146,7 @@ const zoneAt = () => { const bm = D.zones[7]; if (!(me.x >= bm.a[0] && me.x <= b
 function wantExpo() { let w = 0, s = 0; for (const Z of D.zones) { const d = Math.max(Z.a[0] - me.x, me.x - Z.b[0], Z.a[1] - me.z, me.z - Z.b[1], 0), k = Math.max(0, 1 - d / .7); w += k; s += k * Math.log((eve ? .33 : /^(lobby|corr)$/.test(Z.id) ? .48 : .60) / Z.l ** .82); } return Math.exp(s / (w || 1)); }
 
 const keys = new Set(), K = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr', ShiftLeft: 'run', ShiftRight: 'run' };
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = K[e.code]; if (k && !/^(BUTTON)$/.test(document.activeElement?.tagName) || (k && /^Key/.test(e.code))) { keys.add(k); path = path.length && k !== 'run' && k !== 'tl' && k !== 'tr' ? [] : path; if (/Arrow/.test(e.code)) e.preventDefault(); wake(); } if (e.code === 'Escape') panel(null); if (e.code === 'KeyE' && !e.repeat) { const r = robeNear(); if (r) toggle(r); } });
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = K[e.code]; if (k && !/^(BUTTON)$/.test(document.activeElement?.tagName) || (k && /^Key/.test(e.code))) { keys.add(k); path = path.length && k !== 'run' && k !== 'tl' && k !== 'tr' ? [] : path; if (/Arrow/.test(e.code)) e.preventDefault(); wake(); } if (e.code === 'Escape') panel(null); if (e.code === 'KeyE' && !e.repeat) { const o = nearest(); if (o) toggle(o); } });
 addEventListener('keyup', e => keys.delete(K[e.code])); addEventListener('blur', () => keys.clear());
 let look = null, stick = { id: null, x: 0, y: 0 }; const pts = new Map(); let pinch = 0;
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); canvas.focus({ preventScroll: true }); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) look = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false }; else { look && (look.moved = true); pinch = 0; } });
@@ -148,15 +158,26 @@ const up = e => { pts.delete(e.pointerId); if (look && look.id === e.pointerId) 
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 const zoom = d => { me.fov = Math.max(-28, Math.min(12, me.fov + d)); size(); }; canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.sign(e.deltaY) * 2.5); }, { passive: false });
 const ray = new THREE.Raycaster();
-function toggle(r) { r.open = !r.open; if (r.open) r.inside.forEach(o => o.visible = true); wake(); }
-function swing(dt) {   // doors ease open and shut
+function bounds(d) { const b = [9e9, 9e9, 9e9, -9e9, -9e9, -9e9]; for (const g of d.parts) { const P = g.G.attributes.position.array; for (let i = g.s; i < g.s + g.c; i++) for (let k = 0; k < 3; k++) { const v = P[i * 3 + k]; if (v < b[k]) b[k] = v; if (v > b[k + 3]) b[k + 3] = v; } } d.box = b; }
+function toggle(o) { o.open = !o.open; wake(); }
+function swing(dt) {   // doors and drawers ease open and shut
   let moving = false;
-  for (const r of robes) { let busy = false; for (const d of r.doors) { const t = r.open ? d.s * 1.47 : 0, e = t - d.a; if (Math.abs(e) < .002) d.a = t; else { d.a += e * (1 - Math.exp(-dt * 5)); busy = true; } d.o.rotation.y = d.a; } if (!busy && !r.open && r.inside[0]?.visible) { r.inside.forEach(o => o.visible = false); moving = true; } moving ||= busy; }
+  for (const o of opens) { const t = o.open ? 1 : 0; if (o.a === t) continue; const e = t - o.a; o.a = Math.abs(e) < .003 ? t : o.a + e * (1 - Math.exp(-dt * 5)); o.doors.forEach(d => { pose(d, o.a); if (o.a === 1) bounds(d); }); moving = true; }
+  if (moving) cells.forEach((l, c) => { const v = opens.some(o => o.a > 0 && o.c.includes(c)); l.forEach(m => { m.visible = v; }); });
   return moving;
 }
-function robeAt(h) { const p = h.point; if (h.distance > 4.5) return null; for (let o = h.object; o; o = o.parent) { const d = doors.find(d => d.o === o); if (d) return robes[d.r]; } return robes.find(r => [0, 1, 2].every(i => [p.x, p.y, p.z][i] > r.lo[i] - .03 && [p.x, p.y, p.z][i] < r.hi[i] + .03)) || null; }
-const robeNear = () => { let b = null, bd = 2.6; for (const r of robes) { const d = Math.hypot((r.lo[0] + r.hi[0]) / 2 - me.x, (r.lo[2] + r.hi[2]) / 2 - me.z); if (d < bd) { bd = d; b = r; } } return b; };
-function tap(x, y) { if (!$('places').hidden || !$('plan').hidden) return panel(null); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), cam); const h = ray.intersectObjects(solid, false).find(h => h.object.visible); if (!h) return; const rb = robeAt(h); if (rb) return toggle(rb); const p = h.point; if (h.face && p.y > .3) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); p.x += n.x * .3; p.z += n.z * .3; } const c = near(p.x, p.z); if (c) { path = route([me.x, me.z], toW(c)); wake(); } }
+function openAt(h) { if (h.distance > 4.5) return null; const u = h.object.userData, v = h.face?.a; if (u.mv) { const m = u.mv.find(m => v >= m[1] && v < m[1] + m[2]); if (m) return opens[doors[m[0]].o]; } return u.w == null ? null : opens.find(o => o.open && o.c.includes(u.w)) || null; }
+// pulsing dots: on closed things that open, near you, facing you and not behind something
+const dots = opens.map(() => { const e = document.createElement('i'); e.className = 'dot'; $('dots').append(e); return e; }), v3 = new THREE.Vector3();
+const hidden = (p, q) => D.occ.concat(opens.flatMap(o => o.open && o.a === 1 ? o.doors.map(d => d.box) : [])).some(b => { let a = 0, z = .97; for (let i = 0; i < 3; i++) { const d = q[i] - p[i], lo = b[i], hi = b[i + 3]; if (Math.abs(d) < 1e-6) { if (p[i] < lo || p[i] > hi) return false; continue; } const s = (lo - p[i]) / d, t = (hi - p[i]) / d; a = Math.max(a, Math.min(s, t)); z = Math.min(z, Math.max(s, t)); if (a >= z) return false; } return true; });
+function placeDots() {
+  const c = [me.x, EYE, me.z], seen = [];
+  for (const o of opens) { o.xy = null; if (o.open || o.a > .02) continue; const d = o.p.map((v, i) => c[i] - v), l = Math.hypot(...d); if (l > 3.6 || (d[0] * o.n[0] + d[1] * o.n[1] + d[2] * o.n[2]) < .12 * l) continue; v3.set(...o.p).project(cam); if (v3.z > 1 || Math.abs(v3.x) > .98 || Math.abs(v3.y) > .97) continue; if (hidden(c, o.p.map((v, i) => v + o.n[i] * .03))) continue; seen.push([l, o, (v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]); }
+  seen.sort((a, b) => a[0] - b[0]); const put = []; for (const [, o, x, y] of seen) { if (put.length > 11) break; if (put.some(p => Math.hypot(p[0] - x, p[1] - y) < 20)) continue; put.push([x, y]); o.xy = [x, y]; }
+  opens.forEach((o, i) => { const e = dots[i], on = !!o.xy; if (on) e.style.transform = `translate(${o.xy[0].toFixed(1)}px,${o.xy[1].toFixed(1)}px)`; if (on !== !!o.shown) { e.classList.toggle('on', on); o.shown = on; } });
+}
+const nearest = () => { let b = null, bd = 1e9; for (const o of opens) { const d = [o.p[0] - me.x, o.p[1] - EYE, o.p[2] - me.z], l = Math.hypot(...d); if (l > 3) continue; v3.set(...o.p).project(cam); if (v3.z > 1 || Math.abs(v3.x) > 1.1 || Math.abs(v3.y) > 1.1 || !o.open && !o.xy) continue; const s = Math.hypot(v3.x, v3.y); if (s < bd) { bd = s; b = o; } } return b; };   // the one closest to where you look
+function tap(x, y) { if (!$('places').hidden || !$('plan').hidden) return panel(null); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), cam); const h = ray.intersectObjects(solid, false).find(h => h.object.visible); let o = null, od = touch ? 26 : 16; for (const q of opens) if (q.xy) { const d = Math.hypot(q.xy[0] - x, q.xy[1] - y); if (d < od) { od = d; o = q; } } o ||= h && openAt(h); if (o) return toggle(o); if (!h) return; const p = h.point; if (h.face && p.y > .3) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); p.x += n.x * .3; p.z += n.z * .3; } const c = near(p.x, p.z); if (c) { path = route([me.x, me.z], toW(c)); wake(); } }
 const st = $('stick'), knob = st.firstElementChild, setK = (x, y) => { stick.x = x; stick.y = y; knob.style.transform = `translate(${x * 32}px,${y * 32}px)`; wake(); };
 st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); stick.id = e.pointerId; path = []; mv(e); }); const mv = e => { if (stick.id !== e.pointerId) return; const r = st.getBoundingClientRect(); let x = (e.clientX - r.left - 56) / 44, y = (e.clientY - r.top - 56) / 44; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } setK(x, y); };
 st.addEventListener('pointermove', mv); for (const t of ['pointerup', 'pointercancel']) st.addEventListener(t, () => { stick.id = null; setK(0, 0); });
@@ -205,7 +226,7 @@ function step(dt) {
   if (path.length) { const [px, pz] = path[0], dx = px - me.x, dz = pz - me.z, d = Math.hypot(dx, dz); if (d < .08) path.shift(); else { const sp = Math.min(1.9, .5 + d * (path.length > 1 ? 4 : 2)); tx = dx / d * sp; tz = dz / d * sp; if (d > .5 && !look) { let a = Math.atan2(-dx, -dz) - me.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); me.yaw += a * Math.min(1, dt * 2.2); } } }
   const k = 1 - Math.exp(-dt * 11); vx += (tx - vx) * k; vz += (tz - vz) * k;
   if (path.length) { me.x += vx * dt; me.z += vz * dt; const t = near(me.x, me.z, .3); if (!ok(me.x, me.z) && t) [me.x, me.z] = toW(t); }
-  else { const nx = me.x + vx * dt, nz = me.z + vz * dt; if (ok(nx, nz)) { me.x = nx; me.z = nz; } else if (ok(nx, me.z)) { me.x = nx; vz = 0; } else if (ok(me.x, nz)) { me.z = nz; vx = 0; } else vx = vz = 0; }
+  else { const nx = me.x + vx * dt, nz = me.z + vz * dt; if (ok(nx, nz)) { me.x = nx; me.z = nz; } else if (ok(nx, me.z)) { me.x = nx; vz = 0; } else if (ok(me.x, nz)) { me.z = nz; vx = 0; } else { const t = near(nx, nz, .12), w = t && toW(t), dx = w ? w[0] - me.x : 0, dz = w ? w[1] - me.z : 0, l = Math.hypot(dx, dz), st = Math.hypot(vx, vz) * dt; if (l > .004 && dx * vx + dz * vz > .25 * l * Math.hypot(vx, vz)) { const m = Math.min(1, st / l), qx = me.x + dx * m, qz = me.z + dz * m; if (ok(qx, qz)) { me.x = qx; me.z = qz; } else { me.x = w[0]; me.z = w[1]; } } else vx = vz = 0; } }
   return Math.hypot(vx, vz) > .004 || path.length || keys.has('tl') || keys.has('tr') || l > 0;
 }
 function frame(t) {
@@ -218,11 +239,11 @@ function frame(t) {
   if (z === 0) { const n = me.z > 6.7 ? names.dining : names.living; if ($('here').textContent !== n) $('here').textContent = n; }
   let best = null, bd = 9; for (const m of mirrors) { m.visible = false; const u = m.userData, e = m.matrixWorld.elements, dx = me.x - e[12], dz = me.z - e[14], d = Math.hypot(dx, dz), front = dx * e[8] + dz * e[10] > .05; if (front && d < 5 && (u.z === z || d < 2.2) && d < bd) { bd = d; best = m; } } if (best) best.visible = true;
   if (!$('plan').hidden) $('dot').setAttribute('transform', `translate(${me.x} ${me.z}) rotate(${-me.yaw * 180 / Math.PI})`);
-  R.render(scene, cam);
+  R.render(scene, cam); placeDots();
 }
 canvas.addEventListener('webglcontextrestored', () => wake(30)); document.addEventListener('visibilitychange', () => wake(10));
 const start = D.places.find(p => '#' + p.id === location.hash) || D.places[0]; put(start); size();
 addEventListener('hashchange', () => { const p = D.places.find(p => '#' + p.id === location.hash); if (p) go(p); });
 $('here').hidden = $('bar').hidden = false; requestAnimationFrame(frame);
-requestAnimationFrame(() => requestAnimationFrame(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 750); $('hint').textContent = touch ? 'Drag to look, tap the floor or use the stick to walk, tap a wardrobe to open it' : 'Drag to look, W A S D to walk, click the floor to go there, click a wardrobe to open it'; $('hint').style.opacity = 1; setTimeout(() => $('hint').style.opacity = 0, 7000); }));
-window.__f34 = { robes, toggle, tap, doors, scene, lits, me, put, D, wake, setLight, light: () => eve, cam, R, route, frame, go: id => put(D.places.find(p => p.id === id)), busy: () => dirty };
+requestAnimationFrame(() => requestAnimationFrame(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 750); $('hint').textContent = touch ? 'Drag to look, tap the floor or use the stick to walk, tap a dot to open or close' : 'Drag to look, W A S D to walk, click the floor to go there, click a dot to open or close'; $('hint').style.opacity = 1; setTimeout(() => $('hint').style.opacity = 0, 7000); }));
+window.__f34 = { opens, cells, near, toW, ok, room, toggle, tap, doors, scene, lits, me, put, D, wake, setLight, light: () => eve, cam, R, route, frame, go: id => put(D.places.find(p => p.id === id)), busy: () => dirty };

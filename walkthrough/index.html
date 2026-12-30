@@ -28,6 +28,12 @@ button:focus-visible{outline:2px solid #1c1c1c;outline-offset:-2px}
 #stick{position:fixed;left:24px;bottom:84px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);touch-action:none;display:none}
 #stick i{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92)}
 .touch #stick{display:block}
+#dots{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,28,28,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.dot.on{opacity:1;visibility:visible}
+.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(28,28,28,.5),inset 0 0 0 .5px rgba(28,28,28,.5)}
+.dot.on:after{animation:pulse 1.9s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.95}75%,100%{transform:scale(3);opacity:0}}
 #hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:rgba(28,28,28,.82);color:#fff;border-radius:16px;padding:7px 16px;text-align:center;transition:opacity .5s;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .touch #hint{top:62px}
 #load{position:fixed;inset:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .7s;text-align:center;padding:24px}
@@ -35,12 +41,13 @@ button:focus-visible{outline:2px solid #1c1c1c;outline-offset:-2px}
 #load p{margin:0;font-variant-numeric:tabular-nums}
 #fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s}
 .wall{fill:#1c1c1c;stroke:#1c1c1c;stroke-width:.05}.win{fill:#fff}.furn{fill:none;stroke:#b9b8b4;stroke-width:.025}.lab{font-size:.36px;text-anchor:middle;fill:#1c1c1c;paint-order:stroke;stroke:#fff;stroke-width:.12px}
-@media(prefers-reduced-motion:reduce){#hint,#load,#fade{transition:none}}
+@media(prefers-reduced-motion:reduce){#hint,#load,#fade,.dot{transition:none}.dot.on:after{animation:none;transform:scale(1.9);opacity:.7}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="3D view of the flat"></canvas>
+<div id="dots" aria-hidden="true"></div>
 <div id="here" hidden></div>
 <div id="hint" style="opacity:0"></div>
 <div id="stick" aria-hidden="true"><i></i></div>
