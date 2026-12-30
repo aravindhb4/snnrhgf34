@@ -29,12 +29,12 @@ button:focus-visible{outline:2px solid #1c1c1c;outline-offset:-2px}
 #stick i{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92)}
 .touch #stick{display:block}
 #dots{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,28,28,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.dot.on{opacity:1;visibility:visible}
-.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(28,28,28,.5),inset 0 0 0 .5px rgba(28,28,28,.5)}
-.dot.on:after{animation:pulse 1.9s ease-out infinite}
-@keyframes pulse{0%{transform:scale(1);opacity:.95}75%,100%{transform:scale(3);opacity:0}}
-#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:rgba(28,28,28,.82);color:#fff;border-radius:16px;padding:7px 16px;text-align:center;transition:opacity .5s;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.dot{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,28,28,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.dot.on{opacity:.9;visibility:visible}
+.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 .5px rgba(28,28,28,.4)}
+.dot.on:after{animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(2.8);opacity:0}}
+#hint{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:rgba(28,28,28,.82);color:#fff;border-radius:16px;padding:7px 16px;text-align:center;transition:opacity .5s;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .touch #hint{top:62px}
 #load{position:fixed;inset:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .7s;text-align:center;padding:24px}
 #load svg{width:min(70vw,300px);height:auto}
