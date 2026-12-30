@@ -282,8 +282,8 @@ let build3D=()=>{};
     const pl=new THREE.Mesh(new THREE.PlaneGeometry(mm(ART.w),mm(ART.h)),mat); pl.position.set(mm(ax),mm(ART.y+ART.h/2),mm(22));
     pl.castShadow=true; pl.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tx,alphaTest:.3}); scene.add(pl);}
   [[TBL.x0+80,TBL.z0+60],[TBL.x1-130,TBL.z0+60],[TBL.x0+80,TBL.z1-110],[TBL.x1-130,TBL.z1-110]].forEach(([x,z])=>box(x,0,z,50,TBL.h-40,50,tableM,false));
-  [1071,1671].forEach(cx=>{box(cx-220,420,TBL.z1+120,440,40,440,walnut,true,20);box(cx-220,460,TBL.z1+520,440,420,40,walnut,true,40);
-    [[cx-210,TBL.z1+130],[cx+170,TBL.z1+130],[cx-210,TBL.z1+510],[cx+170,TBL.z1+510]].forEach(([x,z])=>box(x,0,z,40,420,40,walnutD,false))});
+  [1071,1671].forEach(cx=>{box(cx-220,420,TBL.z1+150,440,40,440,walnut,true,20);box(cx-220,460,TBL.z1+550,440,420,40,walnut,true,40);
+    [[cx-210,TBL.z1+160],[cx+170,TBL.z1+160],[cx-210,TBL.z1+540],[cx+170,TBL.z1+540]].forEach(([x,z])=>box(x,0,z,40,420,40,walnutD,false))});
 
   let grp=null;
   build3D=function(L){

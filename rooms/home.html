@@ -125,7 +125,7 @@ const ROOMS={};
 /* Master Bedroom (was Bedroom 1). North up as in the brochure plan.
    Main area 10'6" x 13'6" (window wall to toilet wall). North of it a passage with the room door and toilet door.
    Toilet 5'x8': 5' face holds the wardrobe; it projects TB_D into the room and the rest continues outside. Bay window south wall, west end. */
-const MAIN=4110, TB_W=1600, TB_D=1200, TB_LEN=2440, BAY_X=150, BAY_W=2000, BAY_D=450, RD=MAIN+TB_D, BW=110; // BW: toilet wall thickness, drawn 110 (25 Nov, matches whole home)
+const MAIN=4110, TB_W=1600, TB_D=1200, TB_LEN=2440, BAY_X=150, BAY_W=2000, BAY_D=610, RD=MAIN+TB_D, BW=110; // BW: toilet wall thickness, drawn 110 (25 Nov, matches whole home)
 const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
 {const R=room({id:'bedroom-1',name:'Master Bedroom',W:3200,D:RD,top:1300,mk:{N:0.62},hole:{x0:BAY_X,x1:BAY_X+BAY_W,y0:450,y1:2150},
   note:'From site photos IMG_3044–3049, the brochure plan and the sale-agreement plan. 13′6″ runs from the window wall to the toilet wall; the passage with the room door and toilet door is extra. Toilet to the right as you enter, wardrobe on its 5′ face, bed on the west wall, foldable study table opposite the bed, between the low plug point and the dresser.',
@@ -156,8 +156,8 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
     tall mirror door on the right, hinged on its right edge, handle on the left edge, storage behind. */
  A(R,'S','vanity',0,1050,0,2150,450,{mat:'ivory',sw:450,sd:300,niche:1250,open:true,dim:true}); // 22 Nov (Aravindh): 3.5 ft wall to the bay; tower 1.5 ft (drawers 450 deep, open shelves 300 deep), mirror unit 2 ft x 450 deep; ivory; empty niche with switch board above the counter
  A(R,'S','panel',3200-BAY_X-BAY_W,BAY_W,420,30,10,{mat:'tile',lab:'',elevOnly:true});
- A(R,'S','cushion',3200-BAY_X-BAY_W,BAY_W,450,80,10,{elevOnly:true});
- A(R,'S','cushion',3200-BAY_X-100,110,530,600,10,{elevOnly:true}); // backrest cushion on the bay's west (brick) side
+ A(R,'S','cushion',3200-BAY_X-BAY_W,BAY_W,450,80,10,{elevOnly:true,fill:'#8a6a52'});
+ A(R,'S','cushion',3200-BAY_X-100,110,530,600,10,{elevOnly:true,fill:'#8a6a52'}); // backrest cushion on the bay's west (brick) side
  A(R,'S','window',3200-BAY_X-BAY_W,BAY_W,450,1650,40,{dim:true,elevOnly:true});
  {const u=3200-BAY_X-BAY_W, top=2150, bot=540;
   A(R,'S','curtain',u,BAY_W,bot,top-bot,10,{sheer:true,elevOnly:true});
@@ -179,10 +179,10 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   // bay window: tile top with cushion
   el('rect',{x:BAY_X,y:RD-10,width:BAY_W,height:150,fill:c('bg')});
   el('rect',{x:BAY_X,y:RD,width:BAY_W,height:BAY_D,fill:c('tile'),stroke:c('fg'),'stroke-width':6});
-  el('rect',{x:BAY_X+40,y:RD+30,width:BAY_W-80,height:BAY_D-60,fill:c('fabric'),stroke:'none',rx:40});
+  el('rect',{x:BAY_X+40,y:RD+30,width:BAY_W-80,height:BAY_D-60,fill:'#8a6a52',stroke:'none',rx:40});
   el('path',{d:`M${BAY_X} ${RD} V${RD+BAY_D} H${BAY_X+BAY_W} V${RD}`,fill:'none',stroke:c('fg'),'stroke-width':14});
   el('rect',{x:BAY_X-120,y:RD,width:120,height:BAY_D+60,fill:c('fg')}); // west side: brick wall
-  el('rect',{x:BAY_X+10,y:RD+20,width:80,height:BAY_D-40,rx:30,fill:c('fabric'),stroke:c('fg'),'stroke-width':4}); // lean-back cushion
+  el('rect',{x:BAY_X+10,y:RD+20,width:80,height:BAY_D-40,rx:30,fill:'#8a6a52',stroke:c('fg'),'stroke-width':4}); // lean-back cushion
   el('path',{d:`M${BAY_X+70} ${RD+BAY_D-70} H${BAY_X+BAY_W-70} V${RD}`,fill:'none',stroke:c('fg'),'stroke-width':8,'stroke-dasharray':'40 20'});
   text(BAY_X+BAY_W/2,RD+BAY_D/2+35,'bay seat, cushion','middle',85,c('fg'));
   text(BAY_X+BAY_W/2,RD+BAY_D+180,'curtain rod along the bay','middle',70);
@@ -191,13 +191,14 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   box(0,0,0,TB_W+BW,CEIL,TB_D+BW,MAT.wall);
   box(TB_W+BW,0,250,6,DH,750,MAT.tile,false); box(TB_W+BW-40,0,250,46,DH,40,MAT.door,false); // toilet door open (23 Nov): opens INTO the toilet, so only the open doorway and the leaf edge at the hinge show
   box(BAY_X,0,RD,BAY_W,450,BAY_D,MAT.tile);
-  box(BAY_X+30,450,RD+20,BAY_W-60,80,BAY_D-40,MAT.fabric,true,30);
+  const BRN=new THREE.MeshStandardMaterial({color:0x7a5a44,roughness:.95}); // brown cushions (30 Dec)
+  box(BAY_X+30,450,RD+20,BAY_W-60,80,BAY_D-40,BRN,true,30);
   const CLR=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.07,roughness:0,depthWrite:false}); // clear glass (22 Nov, Aravindh)
   box(BAY_X,450,RD+BAY_D-20,BAY_W,1700,20,CLR);
   box(BAY_X+BAY_W/2-25,450,RD+BAY_D-45,50,1700,45,MAT.white,false); box(BAY_X,1280,RD+BAY_D-45,BAY_W,50,45,MAT.white,false); // white uPVC mullion and transom (site photo)
   box(BAY_X+BAY_W-45,1280,RD,45,50,BAY_D,MAT.white,false);
   box(BAY_X-120,0,RD,120,2230,BAY_D,MAT.wall,false); box(BAY_X+BAY_W-20,450,RD,20,1700,BAY_D,CLR); // west side is brick wall (site photo 20 Nov), east side glass
-  soft(BAY_X,530,RD+15,90,600,BAY_D-30,MAT.fabric,40,.08);              // half-height backrest cushion on the west wall
+  soft(BAY_X,530,RD+15,90,600,BAY_D-30,BRN,40,.08);              // half-height backrest cushion on the west wall
   box(BAY_X,2150,RD,BAY_W,80,BAY_D,MAT.white);
   [[BAY_X,0],[BAY_X+BAY_W-40,0]].forEach(([x])=>box(x,450,RD+BAY_D-40,40,1700,40,MAT.white,false));
   box(3200-750,1000,RD-12,700,1200,12,MAT.glass);
@@ -224,7 +225,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   ['AC','Wall split AC about 1000 × 300 × 230, at 2350–2650, centred over the study table.'],
   ['Photos','Three large framed photos above the headboard, 500 × 700 each, 80 apart, 1400–2100, thin black frames with white mats.'],
   ['Dresser','Mirror dresser 1050 × 2150 filling the 3.5′ wall from the corner to the bay, ivory super-matt. Left (corner side): 1.5′ (450) tower with 3 drawers to 880 at 450 deep and a counter at 900; above it an empty niche to 1250 with a switch board (hair dryer etc.); then backlit open shelves 300 (1′) deep with a left side panel only; the switch-board niche below them has no side panels with partitions at 1250, 1550 and 1850 up to 2150. Right: 2′ (600) mirror unit, 450 (1.5′) deep, tall mirror door with a rounded warm LED frame, hinged on its right edge, black handle on its left edge, shelves behind.'],
-  ['Window','Existing bay with a plain tile top, about 2000 wide, 450 deep, at 450. Cushion on top. Glass on the front and the east side; the west side is a solid brick wall (site photo), with a half-height backrest cushion (530 to 1130) to lean against. Clear glass with white uPVC frames (site photo). Thin sheer curtain only, on a slim brushed-aluminium track along the long glass side and the leg-side glass (none on the brick, cushion side), slides fully open to the ends, ending just above the cushion (no thick drapes, 22 Nov).'],
+  ['Window','Existing bay with a plain tile top, about 2000 wide, 610 (2 ft) deep, at 450. Brown cushion on top (30 Dec). Glass on the front and the east side; the west side is a solid brick wall (site photo), with a half-height backrest cushion (530 to 1130) to lean against. Clear glass with white uPVC frames (site photo). Thin sheer curtain only, on a slim brushed-aluminium track along the long glass side and the leg-side glass (none on the brick, cushion side), slides fully open to the ends, ending just above the cushion (no thick drapes, 22 Nov).'],
   ['Edges','Rounded only on the outer edges of each unit or run. Wardrobe and loft read as one block; shutters and drawer fronts are plain where they meet.'],
   ['Handles','Slim matt black bar handles everywhere: vertical 300 bars on wardrobe doors at 1100, short horizontal pulls on drawers, short upright bar at the bottom corner of loft shutters on the opening side.'],
   ['Open points','Passage depth, plug point position and height, bay width. All sizes to be measured.']];
@@ -478,7 +479,7 @@ const ROOMS={};
  A(R,'N','panel',1408,2154,198,1804,3,{mat:'paper',lab:'wallpaper in moulded frame',dim:true});
  A(R,'N','mould',1310,2350,100,2000,20,{});
  A(R,'N','unit',1435,2100,200,254,457,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
- A(R,'N','tv',1765,1440,950,830,80,{lab:'65″ TV'});
+ A(R,'N','tv',1765,1440,800,830,80,{lab:'65″ TV'}); // 30 Dec: lowered 150 (was 950)
  A(R,'N','board',2160,500,350,90,10,{lab:'existing sockets'});
  A(R,'N','door',3770,900,0,DH,40,{lab:'bedroom 3',swing:null,dim:true});
  A(R,'S','gap',1150,1132,0,DH,0,{lab:'passage to bedrooms'});
@@ -584,6 +585,7 @@ const ROOMS={};
  A(R,'S','board',920,160,1265,90,10,{lab:'plug'});
  A(R,'S','inlet',1010,50,900,50,10,{lab:'water inlet'});
  A(R,'S','counter',0,1400,950,20,620,{});
+ A(R,'S','panel',1400,25,0,950,620,{mat:'walnut',lab:'end panel',dim:true}); // 30 Dec: wood side panel on the fridge side carries the granite over the DW/WM (was hanging)
  /* cable holes (60 grommets) in the granite, near the wall, one over each appliance, for the plug above (Aravindh 21 Nov) */
  [370,1000].forEach(u=>A(R,'S','grommet',u-30,60,970,0,60,{t0:40}));
  L(R,'loose',1705,2510,555,640,0,1545,{mat:'silver',lab:'fridge',on:['S'],dim:true});
@@ -617,11 +619,12 @@ const ROOMS={};
  A(R,'N','hob',830,690,850,8,500,{t0:40,lab:'3-burner hob'}); // black glass top, 3 brass burners in a row (bigger centre), cast-iron pan supports, front knobs (Aravindh 29 Nov)
  A(R,'N','sink',2200,750,610,220,450,{t0:70});
  A(R,'N','rack',3000,450,850,300,340,{t0:90,lab:'drying basket'}); // dish-drying basket on the counter right of the sink (Aravindh 29 Nov)
- A(R,'N','hood',800,750,1600,550,500,{lab:'T chimney 75'});
+ A(R,'N','hoodslant',800,750,1550,600,480,{lab:'slanted chimney 75, black'}); // 30 Dec: slanted black glass chimney instead of the T hood
  /* first row: clear glass only on the two shutters beside the chimney, plain white for the rest (Aravindh 21 Nov) */
  A(R,'N','unit',0,350,1450,700,350,{mat:'ivory',cols:1});
  A(R,'N','unit',350,400,1450,700,350,{mat:'ivory',glass:true,cols:1,hand:'L'});
- A(R,'N','unit',1600,580,1450,700,350,{mat:'ivory',glass:true,cols:1});
+ A(R,'N','unit',1600,580,1650,500,350,{mat:'ivory',glass:true,cols:1}); // 30 Dec: upper 3/4 glass door
+ A(R,'N','open',1600,580,1450,200,350,{mat:'ivory',shelves:1,lab:'open 200'}); // bottom ~8 in open shelf
  A(R,'N','unit',2180,1330,1450,700,350,{mat:'ivory',cols:2});
  A(R,'N','unit',0,3510,2150,750,600,{mat:'ivory',cols:6,lab:'top shutters'});
  A(R,'N','board',350,160,1150,90,10,{});
@@ -642,7 +645,7 @@ const ROOMS={};
  R.spec=[
   ['Room','12′6″ × 10′6″ (3810 × 3200). Cooking wall is the 12′6″ side; the entrance is in the wall opposite it. Confirmed by Aravindh.'],
   ['Entrance','About 4′ (1220) wide at the end of the wall opposite the cooking wall, next to the common-toilet wall. That leaves about 8′6″ (2590) of wall for the appliances.'],
-  ['Entrance wall','From the window corner: 100 gap, washing machine (600) on the tiled corner with the drain, 100 gap, dishwasher (600), 150 gap, fridge (555), about 75 to the fridge plug, then open floor to the entrance. Granite top 0–1400 over the WM and DW, underside at 950 (100 clear of the 848 WM, room for anti-vibration feet), top at 970. Two cable holes with grommets at the back of the granite so the plugs reach the socket above the tiles. The water inlet (about 900) sits just below the granite, reached by sliding the WM or DW out. Site tiles kept: white marble 600 × 300, floor to 1200.'],
+  ['Entrance wall','From the window corner: 100 gap, washing machine (600) on the tiled corner with the drain, 100 gap, dishwasher (600), 150 gap, fridge (555), about 75 to the fridge plug, then open floor to the entrance. Granite top 0–1400 over the WM and DW, closed on the fridge side by a 25 dark walnut end panel to the floor (30 Dec), underside at 950 (100 clear of the 848 WM, room for anti-vibration feet), top at 970. Two cable holes with grommets at the back of the granite so the plugs reach the socket above the tiles. The water inlet (about 900) sits just below the granite, reached by sliding the WM or DW out. Site tiles kept: white marble 600 × 300, floor to 1200.'],
   ['Washbasin','Integrated pedestal basin (Hindware style, 29 Nov): one-piece wall-hung white ceramic, about 450 × 400 at the rim (rim at 830), flaring down into a 260 pedestal that hides the trap and pipes and stops at about 450 above the floor, so the floor stays clear. Black pillar tap; rounded mirror with a black edge above. For repairs the trap is reached from below the pedestal; the basin itself is bolted to the wall and can be taken down if needed. About 250 in from the entrance; water and drain from the common toilet behind this wall, to be checked with the builder.'],
   ['Appliances','Your models: Samsung RT28C3053S8 fridge, silver, 555 W × 637 D × 1545 H (100 left, ~300 right, 50 behind for heat). Bosch WAJ24266IN 7 kg front-load, silver, 598 W × 550 D × 848 H. Bosch 13-place freestanding dishwasher, white, 600 W × 600 D × 845 H. Sizes from standard specs, check against the listings.'],
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
@@ -650,8 +653,8 @@ const ROOMS={};
   ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 closed single-door unit; then, on the right facing the window, a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits). Granite 300 deep on top, plinth set back. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: gas-cylinder corner, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
-  ['Chimney','T-shaped chimney, 75 cm, centred on the 750 hob base, bottom about 750 above the counter; duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
-  ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
+  ['Chimney','Slanted black glass chimney (30 Dec), 75 cm, centred on the 750 hob base, bottom about 700 above the counter, 450 slanted face; black duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
+  ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (aluminium profile, light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Right of the chimney (30 Dec): glass door on the upper 500 (about 3/4) with a 200 (8 in) open shelf below it. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
   ['Gas cylinders','Corner unit left of the hob (27 Dec): one 600 door from the floor to under the counter (no plinth), no shelves inside, for two 14.2 kg cylinders (about 320 across, 630 tall with the valve). Ventilation (27 Dec): louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door for air flow. Inside about 564 wide × 560 deep × 800 high. Two cylinders do not fit side by side (640) or one behind the other; they fit only set diagonally (one back-left in the corner, one front-right), with little room for the hose and regulator. Widening the unit to 800 by dropping the oil pull-out would let them stand side by side.'],
@@ -753,8 +756,16 @@ SPACES.push(
   {id:'toiletC',name:'Common toilet',size:'8′ × 5′',x0:9470,z0:6880,x1:11910,z1:8400,floor:'tilefloor'},
   {id:'shaft',name:'Shaft',x0:2970,z0:3720,x1:4570,z1:4330,floor:'tilefloor'},
   {id:'toilet1',name:'Toilet',size:'5′ × 8′',x0:2970,z0:4450,x1:4570,z1:5570,floor:'tilefloor'},
-  {id:'lobby',name:'Lobby',size:'1500 wide',x0:11010,z0:-900,x1:12510,z1:3290,open:['N','S','E','W'],floor:'tilefloor'}); // common corridor outside the main door (floor plan, 22 Nov)
-const MASS=[{x0:10350,z0:6610,x1:11970,z1:6820},{x0:12510,z0:2000,x1:12625,z1:3410,h:1000},{x0:10890,z0:600,x1:11010,z1:650},{x0:10890,z0:1840,x1:11010,z1:2040},{x0:10890,z0:650,x1:11010,z1:1840,h:900},{x0:10890,z0:650,x1:11010,z1:1840,y0:2100}]; // + lobby: waist-high block opposite the door (site photos 22 Nov), door wall north of the main door with a uPVC window (sill 900); corridor open to the north (towards F35) and beyond the block
+  {id:'lobby',name:'Lobby',size:'1500 wide',x0:11010,z0:-2500,x1:12510,z1:3290,open:['N','S','E','W'],floor:'tilefloor'},
+  {id:'corridor',name:'',x0:12510,z0:-30,x1:14700,z1:1980,open:['N','S','E','W'],floor:'tilefloor'}); // lobby to F35 + common corridor (brochure, 30 Dec) // common corridor outside the main door (floor plan, 22 Nov)
+const MASS=[{x0:10350,z0:6610,x1:11970,z1:6820},
+ // outside the flat (30 Dec, site photos IMG_1424/1425 + brochure typical floor): solid 3rd-floor lobby, corridor and shaft instead of an open void
+ {x0:12510,z0:1980,x1:12630,z1:3410,h:1000},{x0:12630,z0:1980,x1:14460,z1:2100,h:1000},   // waist-high shaft walls opposite the door (west + north sides), shaft open above
+ {x0:14460,z0:1980,x1:14700,z1:3410},{x0:12630,z0:3300,x1:14460,z1:3410},                   // shaft: far sides full height
+ {x0:12510,z0:-150,x1:14700,z1:-30},{x0:12510,z0:-2500,x1:12630,z1:-150},                   // corridor north wall (blank), lobby east wall north of the corridor
+ {x0:10890,z0:-2620,x1:12630,z1:-2500},                                                       // lobby end wall (F35 kitchen)
+ {x0:10890,z0:-2500,x1:11010,z1:-2400},{x0:10890,z0:-2400,x1:11010,z1:-1400,y0:2100},{x0:10890,z0:-1400,x1:11010,z1:-1150}, // west wall: F35 main door, pilaster
+ {x0:10890,z0:-1150,x1:11010,z1:1840,h:900},{x0:10890,z0:-1150,x1:11010,z1:1840,y0:2100},{x0:10890,z0:1840,x1:11010,z1:2040}]; // uPVC window over the open-to-sky shaft (sill 900, head 2100), pilaster by our door
 /* Lobby outside the main door (Aravindh 22 Nov): the end wall beside the door has only ~100 of wall, so the tall shoe rack goes on the wall opposite the door
    (floor to ceiling, 350 deep, about 1150 clear in front of the door) and the seat on the longer door-side wall north of the door, facing the rack */
 /* entrance: round mirror + name board (Aravindh 22 Nov). Drawn on a wall face at z=zw; s=-1 faces -z. */
@@ -768,7 +779,7 @@ var XENT=window.XENT||(window.XENT={
   draw(); if(document.fonts)document.fonts.load('80px "Great Vibes"').then(draw).catch(()=>{});
   const p=new THREE.Mesh(new THREE.PlaneGeometry(mm(w),mm(h)),new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:.5,metalness:.3}));
   p.position.set(mm(cx),mm(cy),mm(zw+s*21)); if(s<0)p.rotation.y=Math.PI; G.add(p)}});
-const LOBBY={bench:{x1:12510,z0:2000,z1:3290,d:400,h:600},win:{z0:650,z1:1840,y0:900,y1:2100}}; // outside: straight open bench with 3 open rows along the block opposite the door, mirror on the end wall; closed rack moved inside the living (Aravindh 22 Nov)
+const LOBBY={bench:{x1:12510,z0:2000,z1:3290,d:400,h:600},win:{z0:-1150,z1:1840,y0:900,y1:2100}}; // outside: straight open bench with 3 open rows along the block opposite the door, mirror on the end wall; closed rack moved inside the living (Aravindh 22 Nov)
 const GROUPS={'shaft':'bedroom-1','recess':'living','livingB':'living','strip':'living','passage':'bedroom-1','toilet1':'bedroom-1','toilet2':'bedroom-2','balcony':'dining'};
 
 /* openings: {o:'x'|'z' (direction the wall runs), a0,a1 along it, c across (wall line), y0,y1, kind} */
@@ -829,7 +840,7 @@ function drawPlan(){
     el('path',{d,fill:'none',stroke:c('muted'),'stroke-width':10})}
   text(9250,9130,'sheer screen','end',100,c('muted')); text(5640,5470,'sheer screen','middle',100,c('muted'));
   {const S=LOBBY.bench; el('rect',{x:S.x1-S.d,y:S.z0,width:S.d,height:S.z1-S.z0,fill:c('white'),stroke:c('fg'),'stroke-width':8});
-   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11760,-500,'to F35','middle',90,c('muted'))}
+   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11100,-1900,'F35 door','start',90,c('muted')); text(13600,1000,'corridor','middle',90,c('muted')); text(13550,2750,'shaft','middle',90,c('muted'))}
   el('rect',{x:KEYS.x,y:KEYS.z,width:KEYS.w,height:30,fill:c('fg')}); text(KEYS.x+KEYS.w/2,KEYS.z+130,'key holder','middle',100,c('muted'));
   {const P=PHOTO2; for(const [dx,,w] of P.F)el('rect',{x:P.xc+dx-w/2,y:P.z-30,width:w,height:30,fill:c('fg')});
    text(P.xc,P.z-90,'photo wall','middle',110,c('muted'))}
@@ -1075,7 +1086,7 @@ function drawDining(el){
   r(0,130,180,2800,{fill:'none',stroke:c('fg'),'stroke-width':8,'stroke-dasharray':'40 30'}); // balcony pelmet (overhead)
   r(DW.BEN0,80,DW.BEN1-DW.BEN0,420,{fill:c('fabric'),stroke:c('fg'),'stroke-width':12,rx:40});
   r(DW.BEN0,DW.TZ0,DW.BEN1-DW.BEN0,DW.TZ1-DW.TZ0,{fill:'none',stroke:c('fg'),'stroke-width':12,'stroke-dasharray':'60 40',rx:120});
-  [1071,1671].forEach(cx=>r(cx-220,DW.TZ1+120,440,440,{fill:'none',stroke:c('fg'),'stroke-width':10,'stroke-dasharray':'60 40',rx:40}));
+  [1071,1671].forEach(cx=>r(cx-220,DW.TZ1+150,440,440,{fill:'none',stroke:c('fg'),'stroke-width':10,'stroke-dasharray':'60 40',rx:40}));
   r(3050,0,230,3060,{fill:'none',stroke:c('muted'),'stroke-width':8,'stroke-dasharray':'30 30'});
 }
 
@@ -1228,6 +1239,8 @@ let focusRoom=()=>{}, setWalls=()=>{};
                 return q};
               add(half(true),td,0,0); add(half(false),td,0,uw-cw);
               wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
+              // glass flap-down front on the open middle (30 Dec): clear glass, hinged at the bottom, thin black pull lip on top
+              wbox(R,it,u0+cw+4,cw-8,y0+6,hh-12,td,6,MAT.glass,false); wbox(R,it,u0+cw+cw/2-90,180,y0+hh-20,10,td+6,10,MAT.handle,false);
               // 2 x 60 wire holes with black grommets in the top, near the back, one towards each side (27 Dec)
               [cw+150,2*cw-150].forEach(du=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.022,24),MAT.handle);g.position.set(mm(u0+du),mm(y0+hh)-.01,mm(80));G.add(g)});
               // Apple TV box and a HomePod mini on the open shelf (stand-ins)
@@ -1295,7 +1308,13 @@ let focusRoom=()=>{}, setWalls=()=>{};
           });
           break}
         case 'flap': wbox(R,it,u0,uw,y0,h,t0,td,MAT.wood); break;
-        case 'hoodslant': case 'hood': wbox(R,it,u0+uw/2-450,900,y0,300,t0,td,MAT.metal); wbox(R,it,u0+uw/2-150,300,y0+300,Math.max(100,h-300),t0,300,MAT.metal); break;
+        case 'hoodslant':{ // slanted black glass chimney (kitchen page, 30 Dec)
+          const hg=MAT.hobglass||(MAT.hobglass=M(0x0e0e0f,{roughness:.08,metalness:.2}));
+          const sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(mm(td),0); sh.lineTo(mm(180),mm(450)); sh.lineTo(0,mm(450)); sh.lineTo(0,0);
+          const g=new THREE.ExtrudeGeometry(sh,{depth:mm(uw),bevelEnabled:false}), o=new THREE.Mesh(g,hg);
+          const b=W2R(R,it.wall,u0,uw,0,td); o.rotation.y=-Math.PI/2; o.position.set(mm(b.x+b.w),mm(y0),mm(b.z)); o.castShadow=true; G.add(o);
+          wbox(R,it,u0+uw/2-150,300,y0+420,h-420,0,250,MAT.black); break}
+        case 'hood': wbox(R,it,u0+uw/2-450,900,y0,300,t0,td,MAT.metal); wbox(R,it,u0+uw/2-150,300,y0+300,Math.max(100,h-300),t0,300,MAT.metal); break;
         case 'hob':{ MAT.hobglass=MAT.hobglass||M(0x0e0e0f,{roughness:.08}); MAT.brass=MAT.brass||M(0xb08a4a,{metalness:.5,roughness:.35}); // 3-burner glass hob: black glass top, brass burners (bigger centre one), black cast-iron pan supports, knobs at the front
           const T=it.t0!=null?it.t0:40, top=y0+h, cyl=(f,t,r,ht,y,mat)=>{const q=W2R(R,it.wall,u0+uw*f,1,t,1),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(ht),32),mat);o.position.set(mm(q.x),mm(y+ht/2),mm(q.z));o.castShadow=true;G.add(o);return o};
           wbox(R,it,u0,uw,y0,h,T,td,MAT.hobglass,false);
@@ -1480,8 +1499,8 @@ let focusRoom=()=>{}, setWalls=()=>{};
      rbox(BEN0-10,SH-60,BZ0,BEN1-BEN0+20,60,SD+10,MAT.fabric,30); rbox(BEN0-10,SH,BZ0,BEN1-BEN0+20,580,110,MAT.fabric,40);
      rbox(T.x0,T.h-40,T.z0,T.x1-T.x0,40,T.z1-T.z0,MAT.walnut,15);
      [[T.x0+80,T.z0+60],[T.x1-130,T.z0+60],[T.x0+80,T.z1-110],[T.x1-130,T.z1-110]].forEach(([x,z])=>box(x,0,z,50,T.h-40,50,MAT.walnut,false));
-     [1071,1671].forEach(cx=>{rbox(cx-220,420,T.z1+120,440,40,440,MAT.walnut,15);rbox(cx-220,460,T.z1+520,440,420,40,MAT.walnut,15);
-       [[cx-210,T.z1+130],[cx+170,T.z1+130],[cx-210,T.z1+510],[cx+170,T.z1+510]].forEach(([x,z])=>box(x,0,z,40,420,40,MAT.walnut,false))});}
+     [1071,1671].forEach(cx=>{rbox(cx-220,420,T.z1+150,440,40,440,MAT.walnut,15);rbox(cx-220,460,T.z1+550,440,420,40,MAT.walnut,15);
+       [[cx-210,T.z1+160],[cx+170,T.z1+160],[cx-210,T.z1+540],[cx+170,T.z1+540]].forEach(([x,z])=>box(x,0,z,40,420,40,MAT.walnut,false))});}
     {const ART={w:1100,h:937,y:1450}; // layered elephant wall art above the bench, about 20 off the wall (dining page)
      if(ELART){const ax=(BEN0+BEN1)/2, tx=new THREE.TextureLoader().load(ELART);
       const mat=new THREE.MeshStandardMaterial({map:tx,transparent:true,alphaTest:.3,roughness:.8,side:THREE.DoubleSide});
@@ -1494,7 +1513,11 @@ let focusRoom=()=>{}, setWalls=()=>{};
     if(wallG){scene.remove(wallG);wallG.traverse(o=>{o.geometry&&o.geometry.dispose()})}
     wallG=new THREE.Group(); scene.add(wallG); G=wallG;
     const H=low?1100:CEIL;
-    for(const m of MASS)box(m.x0,m.y0||0,m.z0,m.x1-m.x0,m.h||H-(m.y0||0),m.z1-m.z0,MAT.wall,false);
+    for(const m of MASS){const hh=m.h||H-(m.y0||0); if(hh>0)box(m.x0,m.y0||0,m.z0,m.x1-m.x0,hh,m.z1-m.z0,MAT.wall,false)}
+    box(12630,-9000,2100,1830,8000,1200,MAT.wgrey,false); // shaft opposite the door: open above, its floor far below
+    // the building below (30 Dec): F34 is on the 3rd floor, so the flat sits on a solid plastered block 3 floors deep with slab bands, not floating
+    for(const sp of SPACES){if(sp.id==='shaft')continue; const e=120; box(sp.x0-e,-9000,sp.z0-e,sp.x1-sp.x0+2*e,8990,sp.z1-sp.z0+2*e,MAT.wall,false);
+      for(const y of [-150,-3150,-6150])box(sp.x0-e-15,y,sp.z0-e-15,sp.x1-sp.x0+2*e+30,140,sp.z1-sp.z0+2*e+30,MAT.wgrey,false)}
     for(const sp of SPACES)for(const sl of slabs(sp)){
       const bx=(a,b,y0,y1)=>{if(y1<=y0)return; if(sl.o==='x')box(a,y0,sl.c0,b-a,y1-y0,sl.c1-sl.c0,MAT.wall,false); else box(sl.c0,y0,a,sl.c1-sl.c0,y1-y0,b-a,MAT.wall,false)};
       // split into bands by opening heights
@@ -1537,9 +1560,13 @@ let focusRoom=()=>{}, setWalls=()=>{};
   if(window.BATH3D)for(const b of Object.values(BATHS))BATH3D(scene,b);
   // master bath walls inside the bedroom (25 Nov): 110 thick to the ceiling so the door frame sits within the wall
   if(window.BATH3D){box(4570,0,5690,110,CEIL,5900-5690,MAT.wall,false);box(4570,2140,5900,110,CEIL-2140,830,MAT.wall,false);box(4570,0,6730,110,CEIL,6890-6730,MAT.wall,false);box(2970,0,6890,1710,CEIL,110,MAT.wall,false)} // bathrooms from bathrooms.html (tiles, fittings, doors opening in)
-  {const Wn=LOBBY.win,W=MAT.white,zm=Wn.z0+(Wn.z1-Wn.z0)*0.54;
-   box(10930,Wn.y0,Wn.z0,40,Wn.y1-Wn.y0,Wn.z1-Wn.z0,MAT.white,false); box(10935,Wn.y0+40,Wn.z0+40,30,Wn.y1-Wn.y0-80,zm-Wn.z0-60,MAT.glass,false); // uPVC window: frame, fixed pane (north)
-   for(let y=Wn.y0+60;y<Wn.y1-50;y+=70)box(10930,y,zm+20,60,30,Wn.z1-zm-60,MAT.white,false);                                                 // louvred section next to the door
+  {const Wn=LOBBY.win,W=MAT.white,FR=new THREE.MeshStandardMaterial({color:0xd9dedd,transparent:true,opacity:.85,roughness:.6}),zA=Wn.z0+650,zB=Wn.z1-650,hh=Wn.y1-Wn.y0;
+   box(10930,Wn.y0,Wn.z0,40,40,Wn.z1-Wn.z0,W,false); box(10930,Wn.y1-40,Wn.z0,40,40,Wn.z1-Wn.z0,W,false);                             // uPVC frame (site photos): sill + head
+   for(const z of [Wn.z0,zA-30,zB-30,Wn.z1-60])box(10930,Wn.y0,z,40,hh,60,W,false);                                                 // jambs + mullions
+   box(10940,Wn.y0+40,Wn.z0+60,20,hh-80,zA-Wn.z0-90,FR,false); box(10940,Wn.y0+40,zA+30,20,hh-80,zB-zA-60,FR,false);               // narrow openable pane (north) + wide fixed pane, frosted
+   for(let y=Wn.y0+70;y<Wn.y1-50;y+=70)box(10930,y,zB+30,60,30,Wn.z1-zB-90,W,false);                                               // louvred pane next to our door
+   box(10990,0,-2400,40,2100,1000,MAT.door,false);                                                                                  // F35 main door (closed)
+   box(12505,1000,1975,1960,20,130,MAT.granite,false);                                                                              // rough top on the shaft's north wall
    box(12505,1000,2000,135,20,1410,MAT.granite,false);                                                                    // block top
    const B=LOBBY.bench,Mi=LOBBY.mirror,bx=B.x1-B.d,BL=B.z1-B.z0,ez=3290;
    box(bx,0,B.z0,B.d,B.h,18,MAT.walnut,false); box(B.x1-18,0,B.z0,18,B.h,BL,MAT.walnut,false);                                    // bench along the block: end panel, back panel
@@ -1556,7 +1583,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
   for(const sp of SPACES){const cx=mm((sp.x0+sp.x1)/2),cz=mm((sp.z0+sp.z1)/2),s=Math.max(mm(sp.x1-sp.x0),mm(sp.z1-sp.z0));
     VIEWS[sp.id]={t:[cx,0.9,cz],p:[cx+s*0.5,s*1.1+2.4,cz+s*1.1+1.6]}}
   VIEWS.photo2={t:[mm(PHOTO2.xc),1.5,mm(PHOTO2.z)],p:[mm(PHOTO2.xc),1.6,mm(PHOTO2.z)-2.4]}; // eye-level view of the second photo wall from the living room
-  VIEWS.lobby={t:[11.3,0.9,2.5],p:[13.6,4.2,-1.0]}; // entrance lobby: main door, footwear bench, mirror and name board
+  VIEWS.lobby={t:[11.5,0.9,2.3],p:[12.2,3.4,-2.3]}; // entrance lobby: main door, footwear bench, mirror and name board
   VIEWS.photo={t:[mm(PHOTO.x),1.5,mm(PHOTO.zc)],p:[mm(PHOTO.x)+2.6,1.6,mm(PHOTO.zc)]}; // eye-level view of the passage photo wall from the living room
   window.__view=(t,p)=>{ctl.target.set(...t);cam.position.set(...p);ctl.update()};
   focusRoom=id=>{const v=VIEWS[id]||VIEWS.all; ctl.target.set(...v.t); cam.position.set(...v.p); ctl.update();

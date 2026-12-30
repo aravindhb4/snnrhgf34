@@ -114,7 +114,7 @@ const ROOMS={};
 /* Master Bedroom (was Bedroom 1). North up as in the brochure plan.
    Main area 10'6" x 13'6" (window wall to toilet wall). North of it a passage with the room door and toilet door.
    Toilet 5'x8': 5' face holds the wardrobe; it projects TB_D into the room and the rest continues outside. Bay window south wall, west end. */
-const MAIN=4110, TB_W=1600, TB_D=1200, TB_LEN=2440, BAY_X=150, BAY_W=2000, BAY_D=450, RD=MAIN+TB_D, BW=110; // BW: toilet wall thickness, drawn 110 (25 Nov, matches whole home)
+const MAIN=4110, TB_W=1600, TB_D=1200, TB_LEN=2440, BAY_X=150, BAY_W=2000, BAY_D=610, RD=MAIN+TB_D, BW=110; // BW: toilet wall thickness, drawn 110 (25 Nov, matches whole home)
 const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
 {const R=room({id:'bedroom-1',name:'Master Bedroom',W:3200,D:RD,top:1300,mk:{N:0.62},hole:{x0:BAY_X,x1:BAY_X+BAY_W,y0:450,y1:2150},
   note:'From site photos IMG_3044–3049, the brochure plan and the sale-agreement plan. 13′6″ runs from the window wall to the toilet wall; the passage with the room door and toilet door is extra. Toilet to the right as you enter, wardrobe on its 5′ face, bed on the west wall, foldable study table opposite the bed, between the low plug point and the dresser.',
@@ -145,8 +145,8 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
     tall mirror door on the right, hinged on its right edge, handle on the left edge, storage behind. */
  A(R,'S','vanity',0,1050,0,2150,450,{mat:'ivory',sw:450,sd:300,niche:1250,open:true,dim:true}); // 22 Nov (Aravindh): 3.5 ft wall to the bay; tower 1.5 ft (drawers 450 deep, open shelves 300 deep), mirror unit 2 ft x 450 deep; ivory; empty niche with switch board above the counter
  A(R,'S','panel',3200-BAY_X-BAY_W,BAY_W,420,30,10,{mat:'tile',lab:'',elevOnly:true});
- A(R,'S','cushion',3200-BAY_X-BAY_W,BAY_W,450,80,10,{elevOnly:true});
- A(R,'S','cushion',3200-BAY_X-100,110,530,600,10,{elevOnly:true}); // backrest cushion on the bay's west (brick) side
+ A(R,'S','cushion',3200-BAY_X-BAY_W,BAY_W,450,80,10,{elevOnly:true,fill:'#8a6a52'});
+ A(R,'S','cushion',3200-BAY_X-100,110,530,600,10,{elevOnly:true,fill:'#8a6a52'}); // backrest cushion on the bay's west (brick) side
  A(R,'S','window',3200-BAY_X-BAY_W,BAY_W,450,1650,40,{dim:true,elevOnly:true});
  {const u=3200-BAY_X-BAY_W, top=2150, bot=540;
   A(R,'S','curtain',u,BAY_W,bot,top-bot,10,{sheer:true,elevOnly:true});
@@ -168,10 +168,10 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   // bay window: tile top with cushion
   el('rect',{x:BAY_X,y:RD-10,width:BAY_W,height:150,fill:c('bg')});
   el('rect',{x:BAY_X,y:RD,width:BAY_W,height:BAY_D,fill:c('tile'),stroke:c('fg'),'stroke-width':6});
-  el('rect',{x:BAY_X+40,y:RD+30,width:BAY_W-80,height:BAY_D-60,fill:c('fabric'),stroke:'none',rx:40});
+  el('rect',{x:BAY_X+40,y:RD+30,width:BAY_W-80,height:BAY_D-60,fill:'#8a6a52',stroke:'none',rx:40});
   el('path',{d:`M${BAY_X} ${RD} V${RD+BAY_D} H${BAY_X+BAY_W} V${RD}`,fill:'none',stroke:c('fg'),'stroke-width':14});
   el('rect',{x:BAY_X-120,y:RD,width:120,height:BAY_D+60,fill:c('fg')}); // west side: brick wall
-  el('rect',{x:BAY_X+10,y:RD+20,width:80,height:BAY_D-40,rx:30,fill:c('fabric'),stroke:c('fg'),'stroke-width':4}); // lean-back cushion
+  el('rect',{x:BAY_X+10,y:RD+20,width:80,height:BAY_D-40,rx:30,fill:'#8a6a52',stroke:c('fg'),'stroke-width':4}); // lean-back cushion
   el('path',{d:`M${BAY_X+70} ${RD+BAY_D-70} H${BAY_X+BAY_W-70} V${RD}`,fill:'none',stroke:c('fg'),'stroke-width':8,'stroke-dasharray':'40 20'});
   text(BAY_X+BAY_W/2,RD+BAY_D/2+35,'bay seat, cushion','middle',85,c('fg'));
   text(BAY_X+BAY_W/2,RD+BAY_D+180,'curtain rod along the bay','middle',70);
@@ -180,13 +180,14 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   box(0,0,0,TB_W+BW,CEIL,TB_D+BW,MAT.wall);
   box(TB_W+BW,0,250,6,DH,750,MAT.tile,false); box(TB_W+BW-40,0,250,46,DH,40,MAT.door,false); // toilet door open (23 Nov): opens INTO the toilet, so only the open doorway and the leaf edge at the hinge show
   box(BAY_X,0,RD,BAY_W,450,BAY_D,MAT.tile);
-  box(BAY_X+30,450,RD+20,BAY_W-60,80,BAY_D-40,MAT.fabric,true,30);
+  const BRN=new THREE.MeshStandardMaterial({color:0x7a5a44,roughness:.95}); // brown cushions (30 Dec)
+  box(BAY_X+30,450,RD+20,BAY_W-60,80,BAY_D-40,BRN,true,30);
   const CLR=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.07,roughness:0,depthWrite:false}); // clear glass (22 Nov, Aravindh)
   box(BAY_X,450,RD+BAY_D-20,BAY_W,1700,20,CLR);
   box(BAY_X+BAY_W/2-25,450,RD+BAY_D-45,50,1700,45,MAT.white,false); box(BAY_X,1280,RD+BAY_D-45,BAY_W,50,45,MAT.white,false); // white uPVC mullion and transom (site photo)
   box(BAY_X+BAY_W-45,1280,RD,45,50,BAY_D,MAT.white,false);
   box(BAY_X-120,0,RD,120,2230,BAY_D,MAT.wall,false); box(BAY_X+BAY_W-20,450,RD,20,1700,BAY_D,CLR); // west side is brick wall (site photo 20 Nov), east side glass
-  soft(BAY_X,530,RD+15,90,600,BAY_D-30,MAT.fabric,40,.08);              // half-height backrest cushion on the west wall
+  soft(BAY_X,530,RD+15,90,600,BAY_D-30,BRN,40,.08);              // half-height backrest cushion on the west wall
   box(BAY_X,2150,RD,BAY_W,80,BAY_D,MAT.white);
   [[BAY_X,0],[BAY_X+BAY_W-40,0]].forEach(([x])=>box(x,450,RD+BAY_D-40,40,1700,40,MAT.white,false));
   box(3200-750,1000,RD-12,700,1200,12,MAT.glass);
@@ -213,7 +214,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
   ['AC','Wall split AC about 1000 × 300 × 230, at 2350–2650, centred over the study table.'],
   ['Photos','Three large framed photos above the headboard, 500 × 700 each, 80 apart, 1400–2100, thin black frames with white mats.'],
   ['Dresser','Mirror dresser 1050 × 2150 filling the 3.5′ wall from the corner to the bay, ivory super-matt. Left (corner side): 1.5′ (450) tower with 3 drawers to 880 at 450 deep and a counter at 900; above it an empty niche to 1250 with a switch board (hair dryer etc.); then backlit open shelves 300 (1′) deep with a left side panel only; the switch-board niche below them has no side panels with partitions at 1250, 1550 and 1850 up to 2150. Right: 2′ (600) mirror unit, 450 (1.5′) deep, tall mirror door with a rounded warm LED frame, hinged on its right edge, black handle on its left edge, shelves behind.'],
-  ['Window','Existing bay with a plain tile top, about 2000 wide, 450 deep, at 450. Cushion on top. Glass on the front and the east side; the west side is a solid brick wall (site photo), with a half-height backrest cushion (530 to 1130) to lean against. Clear glass with white uPVC frames (site photo). Thin sheer curtain only, on a slim brushed-aluminium track along the long glass side and the leg-side glass (none on the brick, cushion side), slides fully open to the ends, ending just above the cushion (no thick drapes, 22 Nov).'],
+  ['Window','Existing bay with a plain tile top, about 2000 wide, 610 (2 ft) deep, at 450. Brown cushion on top (30 Dec). Glass on the front and the east side; the west side is a solid brick wall (site photo), with a half-height backrest cushion (530 to 1130) to lean against. Clear glass with white uPVC frames (site photo). Thin sheer curtain only, on a slim brushed-aluminium track along the long glass side and the leg-side glass (none on the brick, cushion side), slides fully open to the ends, ending just above the cushion (no thick drapes, 22 Nov).'],
   ['Edges','Rounded only on the outer edges of each unit or run. Wardrobe and loft read as one block; shutters and drawer fronts are plain where they meet.'],
   ['Handles','Slim matt black bar handles everywhere: vertical 300 bars on wardrobe doors at 1100, short horizontal pulls on drawers, short upright bar at the bottom corner of loft shutters on the opening side.'],
   ['Open points','Passage depth, plug point position and height, bay width. All sizes to be measured.']];
@@ -311,7 +312,7 @@ function drawElev(R,wall,letter,title){
         line(u0,y0+h/2,u0+uw,y0+h/2,1.5,{stroke:c('muted')});break;
       case 'plinth': rect(u0,y0,uw,h,c('panel'),3,{stroke:c('muted')});break;
       case 'counter': rect(u0-10,y0,uw+20,h+10,c('granite'),3,{rx:8});break;
-      case 'cushion': rect(u0+10,y0,uw-20,h,c('fabric'),3,{rx:20});break;
+      case 'cushion': rect(u0+10,y0,uw-20,h,it.fill||c('fabric'),3,{rx:20});break;
       case 'curtain':{ const sheer=it.sheer; rect(u0,y0,uw,h,sheer?c('white'):c('fabric'),sheer?2:3,{stroke:c('muted'),'fill-opacity':sheer?0.55:1,rx:sheer?0:30});
         const tie=y0+h*0.45, n=sheer?Math.floor(uw/80):5;
         for(let i=1;i<n;i++){const x=u0+i*uw/n; if(sheer)line(x,y0+10,x,y0+h-10,1.5,{stroke:c('muted')}); else{const m=u0+uw/2; el('path',{d:`M${x} ${Y(y0+h)} Q${m+(x-m)*0.25} ${Y(tie)} ${x} ${Y(y0)}`,fill:'none',stroke:c('muted'),'stroke-width':2})}}

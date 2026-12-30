@@ -122,7 +122,7 @@ const ROOMS={};
  A(R,'N','panel',1408,2154,198,1804,3,{mat:'paper',lab:'wallpaper in moulded frame',dim:true});
  A(R,'N','mould',1310,2350,100,2000,20,{});
  A(R,'N','unit',1435,2100,200,254,457,{mat:'ivory',cols:3,flap:true,openMid:true,lab:'floating console',dim:true,round:75}); // 26 Dec site visit: 3 equal sections of 700, middle one open
- A(R,'N','tv',1765,1440,950,830,80,{lab:'65″ TV'});
+ A(R,'N','tv',1765,1440,800,830,80,{lab:'65″ TV'}); // 30 Dec: lowered 150 (was 950)
  A(R,'N','board',2160,500,350,90,10,{lab:'existing sockets'});
  A(R,'N','door',3770,900,0,DH,40,{lab:'bedroom 3',swing:null,dim:true});
  A(R,'S','gap',1150,1132,0,DH,0,{lab:'passage to bedrooms'});
@@ -267,7 +267,7 @@ function drawElev(R,wall,letter,title){
           const ir=rx?Math.max(0,rx-8):0, l=j===0&&ir, r=j===cols-1&&ir;
           if(ir&&(l||r)){const x0=x+8,x1=x+cw-8,yt=Y(y+rh-8),yb=Y(y+8);
             el('path',{d:`M${x0+(l?ir:0)} ${yt} H${x1-(r?ir:0)} ${r?`A${ir} ${ir} 0 0 1 ${x1} ${yt+ir} V${yb-ir} A${ir} ${ir} 0 0 1 ${x1-ir} ${yb}`:`V${yb}`} H${x0+(l?ir:0)} ${l?`A${ir} ${ir} 0 0 1 ${x0} ${yb-ir} V${yt+ir} A${ir} ${ir} 0 0 1 ${x0+ir} ${yt}`:`V${yt}`} Z`,fill,stroke:S.stroke,'stroke-width':3})}
-          else if(it.openMid&&j===1&&cols===3){rect(x+18,y+18,cw-36,rh-36,c('panel'),3,{stroke:c('muted')});text(x+cw/2,y+rh/2-14,'open','middle',40,c('muted'));continue}
+          else if(it.openMid&&j===1&&cols===3){rect(x+18,y+18,cw-36,rh-36,c('glass'),3,{stroke:c('muted')});text(x+cw/2,y+rh/2-14,'glass flap','middle',40,c('muted'));continue}
           else rect(x+8,y+8,cw-16,rh-16,it.glass?c('glass'):(it.front?c(it.front):fill),3,S);
           if(rows>1||it.flap) line(x+cw/2-80,y+rh-55,x+cw/2+80,y+rh-55,12,{'stroke-linecap':'round',stroke:c('alu')});
           else {const hx=(cols===1)?x+cw-45:(j%2===0?x+cw-45:x+45); const hy=Math.min(y+rh/2,1100); line(hx,hy-120,hx,hy+120,7)}
@@ -583,6 +583,8 @@ let build3D=()=>{};
                 return q};
               add(half(true),td,0,0); add(half(false),td,0,uw-cw);
               wbox(R,it,u0+cw,cw,y0,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+hh-18,18,0,td,m,false); wbox(R,it,u0+cw,cw,y0+18,hh-36,0,18,MAT.panel,false);
+              // glass flap-down front on the open middle (30 Dec): clear glass, hinged at the bottom, thin black pull lip on top
+              wbox(R,it,u0+cw+4,cw-8,y0+6,hh-12,td,6,MAT.glass,false); wbox(R,it,u0+cw+cw/2-90,180,y0+hh-20,10,td+6,10,MAT.handle,false);
               // 2 x 60 wire holes with black grommets in the top, near the back, one towards each side (27 Dec)
               [cw+150,2*cw-150].forEach(du=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.022,24),MAT.handle);g.position.set(mm(u0+du),mm(y0+hh)-.01,mm(80));G.add(g)});
               // Apple TV box and a HomePod mini on the open shelf (stand-ins)
