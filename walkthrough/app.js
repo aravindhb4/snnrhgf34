@@ -16,8 +16,8 @@ const [VB, WALLS] = planSVG();
 $('lsvg').setAttribute('viewBox', VB); $('lsvg').innerHTML = WALLS;
 const lw = [...$('lsvg').children]; lw.forEach(e => e.style.opacity = .08);
 const files = {}, total = D.files.reduce((a, f) => a + f[1], 0); let got = 0;
-const progress = n => { got += n; const p = Math.min(1, got / total); $('lt').textContent = `Opening F34, ${Math.round(p * 100)}%`; lw.forEach((e, i) => { if (i < p * lw.length) e.style.opacity = 1; }); };
-async function load(f) {
+const progressDay = n => { got += n; const p = Math.min(1, got / total); $('lt').textContent = `Opening F34, ${Math.round(p * 100)}%`; lw.forEach((e, i) => { if (i < p * lw.length) e.style.opacity = 1; }); };
+async function load(f, progress = progressDay) {
   const r = await fetch('./' + f); if (!r.ok) throw new Error(f + ' ' + r.status);
   if (!r.body) { const b = await r.blob(); progress(b.size); return b; }
   const rd = r.body.getReader(), parts = []; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); progress(value.length); }
@@ -46,9 +46,8 @@ function floatEquirect(img, scale) {   // 4th-root coded image -> half-float pan
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = (y * w + x) * 4, b = ((h - 1 - y) * w + x) * 4; o[b] = lut[s[a]]; o[b + 1] = lut[s[a + 1]]; o[b + 2] = lut[s[a + 2]]; o[b + 3] = 15360; }
   const t = new THREE.DataTexture(o, w, h, THREE.RGBAFormat, THREE.HalfFloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
-const pm = new THREE.PMREMGenerator(R), envs = [];
-for (const z of D.zones) { const t = floatEquirect(await image(`data/env_${z.id}.webp`), 16); envs.push(pm.fromEquirectangular(t).texture); t.dispose(); }
-pm.dispose();
+async function rooms(dir) { const pm = new THREE.PMREMGenerator(R), out = []; for (const z of D.zones) { const t = floatEquirect(await image(`${dir}env_${z.id}.webp`), 16); out.push(pm.fromEquirectangular(t)); t.dispose(); } pm.dispose(); return out; }
+let envRT = await rooms('data/'); const envs = envRT.map(t => t.texture);
 const plain = async f => { const t = new THREE.Texture(await image(f)); t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
 const LM = [], LS = []; for (let i = 0; i < D.pages; i++) { LM.push(await plain(`data/lm${i}.webp`)); LS.push(await plain(`data/ls${i}.png`)); }
 const texs = {};
@@ -56,13 +55,14 @@ for (const m of D.mats) for (const [k, n] of [[m.t, false], [m.n && m.t + '_n', 
   const t = new THREE.Texture(await image(`tex/${k}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; if (!n) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; texs[k] = t; }
 
 // ---------- materials: baked light + room reflections that follow the room's box ----------
-function patch(mat, z, pg) {
+const lits = [];   // everything that changes between day and evening
+function patch(mat, z, pg, geo, m) {
   const Z = D.zones[z], u = { lmA: { value: pg == null ? null : LM[pg] }, lmS: { value: pg == null ? null : LS[pg] }, bMin: { value: new THREE.Vector3(Z.a[0], 0, Z.a[1]) }, bMax: { value: new THREE.Vector3(Z.b[0], 2.9, Z.b[1]) }, bPos: { value: new THREE.Vector3(...Z.p) }, zl: { value: Z.l } };
-  const lit = pg != null;
+  const lit = pg != null; lits.push({ mat, z, pg, u, geo, m });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 luv; attribute float lsc; varying vec2 vL; varying float vS; varying vec3 vW;`).replace('#include <project_vertex>', `#include <project_vertex>\nvL = luv; vS = lsc; vW = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 vL; varying float vS; varying vec3 vW; uniform sampler2D lmA, lmS; uniform vec3 bMin, bMax, bPos; uniform float zl;`)
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 luv; attribute float lsc; centroid varying vec2 vL; varying float vS; varying vec3 vW;`).replace('#include <project_vertex>', `#include <project_vertex>\nvL = luv; vS = lsc; vW = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\ncentroid varying vec2 vL; varying float vS; varying vec3 vW; uniform sampler2D lmA, lmS; uniform vec3 bMin, bMax, bPos; uniform float zl;`)
       .replace('#include <lights_fragment_maps>', `
         ${lit ? `vec3 L = texture2D(lmA, vL).rgb; L *= L * exp2(texture2D(lmS, vL).r * 14.0 - 10.0) * vS; irradiance += L * PI; float occ = clamp(dot(L, vec3(.33)) / (zl * .8), .12, 1.0);` : 'float occ = 1.0;'}
         vec3 rv = reflect(-geometryViewDir, geometryNormal); rv = normalize(mix(rv, geometryNormal, material.roughness * material.roughness));
@@ -73,6 +73,7 @@ function patch(mat, z, pg) {
   };
   mat.customProgramCacheKey = () => 'f34' + lit; return mat;
 }
+const scale = a => Float32Array.from(a, v => 2 ** ((v - 30000) / 2000));
 const world = new THREE.Group(); scene.add(world); const solid = [];
 const raw = async f => { const s = atob(JSON.parse(await files[f].text())), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); delete files[f]; return a; };
 const bin = (await raw('data/geo.json')).buffer, O = D.o, Q = D.ext / 65535;
@@ -80,13 +81,14 @@ for (const g of D.groups) {
   const m = D.mats[g.m], v = new Uint16Array(bin, g.v, g.nv * 8), n = new Int8Array(bin, g.n, g.nv * 4), P = new Float32Array(g.nv * 3), U = new Float32Array(g.nv * 2), L = new Uint16Array(g.nv * 2);
   for (let i = 0; i < g.nv; i++) { P[i * 3] = v[i * 8] * Q + O[0]; P[i * 3 + 1] = v[i * 8 + 1] * Q + O[1]; P[i * 3 + 2] = v[i * 8 + 2] * Q + O[2]; U[i * 2] = v[i * 8 + 4] / 65535 * g.us + g.uo[0]; U[i * 2 + 1] = v[i * 8 + 5] / 65535 * g.us + g.uo[1]; L[i * 2] = v[i * 8 + 6]; L[i * 2 + 1] = v[i * 8 + 7]; }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.setAttribute('luv', new THREE.BufferAttribute(L, 2, true));
-  G.setAttribute('lsc', new THREE.BufferAttribute(new Float32Array(bin, g.s, g.nv), 1)); G.setIndex(new THREE.BufferAttribute(g.i32 ? new Uint32Array(bin, g.i, g.ni) : new Uint16Array(bin, g.i, g.ni), 1));
+  G.setAttribute('lsc', new THREE.BufferAttribute(scale(new Uint16Array(bin, g.s, g.nv)), 1)); G.setIndex(new THREE.BufferAttribute(g.i32 ? new Uint32Array(bin, g.i, g.ni) : new Uint16Array(bin, g.i, g.ni), 1));
   const M = new THREE.MeshStandardMaterial({ roughness: m.r, metalness: m.m, envMap: envs[g.z], map: m.t ? texs[m.t] : null, normalMap: m.n ? texs[m.t + '_n'] : null });
   M.color.setRGB(...m.c, THREE.LinearSRGBColorSpace);
   if (m.e) { M.emissive.copy(M.color); M.emissiveIntensity = m.e * .5; }
+  if (m.ds) M.side = THREE.DoubleSide;
   if (m.a) { M.alphaTest = .4; M.side = THREE.DoubleSide; }
   if (m.o < 1) { M.transparent = true; M.opacity = m.k === 'sheer' ? .72 : m.o; M.side = THREE.DoubleSide; M.depthWrite = m.k !== 'sheer'; }
-  const o = new THREE.Mesh(G, patch(M, g.z, g.pg)); o.matrixAutoUpdate = false; if (m.o < 1) o.renderOrder = 2; world.add(o); if (m.k !== 'sheer') solid.push(o);
+  const o = new THREE.Mesh(G, patch(M, g.z, g.pg, G, m)); o.matrixAutoUpdate = false; if (m.o < 1) o.renderOrder = 2; world.add(o); if (m.k !== 'sheer') solid.push(o);
 }
 { // clear panes
   const by = {}; for (const g of D.glass) (by[g[3] + g[2]] ||= []).push(g);
@@ -127,7 +129,7 @@ const wake = (n = 3) => { dirty = Math.max(dirty, n); };
 function put(p) { path = []; vx = vz = 0; [me.x, me.z] = p.p; const [x, y, z] = p.look; me.yaw = Math.atan2(-(x - me.x), -(z - me.z)); me.pitch = Math.atan2(y - EYE, Math.hypot(x - me.x, z - me.z)); expo = 0; wake(); }
 const go = p => { $('fade').style.opacity = 1; setTimeout(() => { put(p); $('fade').style.opacity = 0; }, 190); };
 const zoneAt = () => { const bm = D.zones[7]; if (!(me.x >= bm.a[0] && me.x <= bm.b[0] && me.z >= bm.a[1] && me.z <= bm.b[1])) for (const p of D.plan) if (p.z >= 0 && me.x >= p.r[0] && me.x <= p.r[2] && me.z >= p.r[1] && me.z <= p.r[3]) return p.z; let b = 0, bd = 1e9; D.zones.forEach((Z, i) => { const d = Math.max(Z.a[0] - me.x, me.x - Z.b[0], Z.a[1] - me.z, me.z - Z.b[1], 0); if (d < bd - 1e-6 || (d === bd && i >= 6 && i <= 8)) { bd = d; b = i; } }); return b; };
-function wantExpo() { let w = 0, s = 0; for (const Z of D.zones) { const d = Math.max(Z.a[0] - me.x, me.x - Z.b[0], Z.a[1] - me.z, me.z - Z.b[1], 0), k = Math.max(0, 1 - d / .7); w += k; s += k * Math.log(.60 / Z.l ** .82); } return Math.exp(s / (w || 1)); }
+function wantExpo() { let w = 0, s = 0; for (const Z of D.zones) { const d = Math.max(Z.a[0] - me.x, me.x - Z.b[0], Z.a[1] - me.z, me.z - Z.b[1], 0), k = Math.max(0, 1 - d / .7); w += k; s += k * Math.log((eve ? .33 : .60) / Z.l ** .82); } return Math.exp(s / (w || 1)); }
 
 const keys = new Set(), K = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr', ShiftLeft: 'run', ShiftRight: 'run' };
 addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = K[e.code]; if (k && !/^(BUTTON)$/.test(document.activeElement?.tagName) || (k && /^Key/.test(e.code))) { keys.add(k); path = path.length && k !== 'run' && k !== 'tl' && k !== 'tr' ? [] : path; if (/Arrow/.test(e.code)) e.preventDefault(); wake(); } if (e.code === 'Escape') panel(null); });
@@ -156,6 +158,28 @@ const lab = { living: ['Living', 8.4, 4.1], 'bedroom-1': ['Master', 4.6, 8.9], '
 $('plan').innerHTML = `<svg viewBox="${VB}" role="img" aria-label="Floor plan. Tap to go there.">${D.furn.map(f => `<rect class="furn" x="${f[0]}" y="${f[1]}" width="${f[2] - f[0]}" height="${f[3] - f[1]}"/>`).join('')}${WALLS}${Object.values(lab).map(l => `<text class="lab" x="${l[1]}" y="${l[2]}">${l[0]}</text>`).join('')}<g id="dot"><path d="M0 0L-.42 -.95A1.05 1.05 0 0 1 .42 -.95Z" fill="#1c1c1c" opacity=".22"/><circle r=".17" fill="#1c1c1c" stroke="#fff" stroke-width=".05"/></g></svg>`;
 const psvg = $('plan').firstElementChild; psvg.addEventListener('click', e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(psvg.getScreenCTM().inverse()), c = near(p.x, p.y, 1.5); if (!c) return; const [x, z] = toW(c); $('fade').style.opacity = 1; setTimeout(() => { path = []; me.x = x; me.z = z; me.pitch = -.05; expo = 0; wake(); $('fade').style.opacity = 0; }, 190); });
 const full = document.documentElement.requestFullscreen; if (!full || touch && /iPhone/.test(navigator.userAgent)) $('bFull').hidden = true; else $('bFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : full.call(document.documentElement).catch(() => { $('bFull').hidden = true; });
+
+// ---------- day / evening: only one set of light sits in graphics memory at a time ----------
+const bEve = $('bEve'); let eve = false, busyLight = false; const dayL = D.zones.map(z => z.l); let eveD = null;
+async function setLight(on) {
+  if (busyLight || on === eve) return; busyLight = true; const dir = on ? 'data/eve/' : 'data/', label = bEve.textContent;
+  try {
+    if (on && !eveD) { const q = D.efiles.map(f => f[0]), sum = D.efiles.reduce((a, f) => a + f[1], 0); let n = 0; const prog = k => { n += k; bEve.textContent = Math.min(99, Math.round(n / sum * 100)) + '%'; };
+      await Promise.all([...Array(6)].map(async () => { while (q.length) { const f = q.shift(); if (!files[f]) files[f] = await load(f, prog); } }));
+      const j = JSON.parse(await files['data/eve/light.json'].text()), s = atob(j.s), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); eveD = { l: j.l, s: new Uint16Array(b.buffer) }; }
+    const fade = $('fade'); fade.style.background = on ? '#15161c' : '#fff'; fade.style.opacity = 1; await new Promise(r => setTimeout(r, 220));
+    const swap = async (o, f, wrap) => { const t = await plain(f); if (wrap) t.wrapS = THREE.RepeatWrapping; o.dispose(); return t; };
+    for (let i = 0; i < D.pages; i++) { LM[i] = await swap(LM[i], `${dir}lm${i}.webp`); LS[i] = await swap(LS[i], `${dir}ls${i}.png`); }
+    skyM.uniforms.t.value = await swap(skyM.uniforms.t.value, dir + 'outside.webp', 1); skyM.uniforms.t2.value = await swap(skyM.uniforms.t2.value, dir + 'outside2.webp', 1);
+    envRT.forEach(t => t.dispose()); envRT = await rooms(dir); D.zones.forEach((z, i) => { z.l = on ? eveD.l[i] : dayL[i]; });
+    let o = 0, k = 0; for (const x of lits) { x.mat.envMap = envRT[x.z].texture; x.u.zl.value = D.zones[x.z].l; if (x.pg == null) continue; x.u.lmA.value = LM[x.pg]; x.u.lmS.value = LS[x.pg];
+      const g = D.groups[k++], src = on ? eveD.s.subarray(o, o + g.nv) : new Uint16Array(bin, g.s, g.nv); o += g.nv; x.geo.attributes.lsc.array.set(scale(src)); x.geo.attributes.lsc.needsUpdate = true;
+      const e = on ? x.m.ee * .5 : x.m.e * .5; x.mat.emissive.setRGB(...(e ? x.m.c : [0, 0, 0]), THREE.LinearSRGBColorSpace); x.mat.emissiveIntensity = e || 1; }
+    eve = on; expo = 0; document.body.classList.toggle('eve', on); wake(6); setTimeout(() => { fade.style.opacity = 0; setTimeout(() => { fade.style.background = '#fff'; }, 250); }, 120); bEve.textContent = on ? 'Day' : 'Evening';
+  } catch (e) { console.error(e); bEve.textContent = label; $('fade').style.opacity = 0; $('hint').textContent = 'Evening could not load. Check the connection and try again.'; $('hint').style.opacity = 1; setTimeout(() => $('hint').style.opacity = 0, 5000); }
+  busyLight = false;
+}
+bEve.onclick = () => { panel(null); setLight(!eve); };
 
 // ---------- frame ----------
 let ratio = 0; const top_ = Math.min(devicePixelRatio || 1, 2);
@@ -189,4 +213,4 @@ const start = D.places.find(p => '#' + p.id === location.hash) || D.places[0]; p
 addEventListener('hashchange', () => { const p = D.places.find(p => '#' + p.id === location.hash); if (p) go(p); });
 $('here').hidden = $('bar').hidden = false; requestAnimationFrame(frame);
 requestAnimationFrame(() => requestAnimationFrame(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 750); $('hint').textContent = touch ? 'Drag to look, tap the floor or use the stick to walk' : 'Drag to look, W A S D to walk, click the floor to go there'; $('hint').style.opacity = 1; setTimeout(() => $('hint').style.opacity = 0, 7000); }));
-window.__f34 = { me, put, D, wake, cam, R, route, frame, go: id => put(D.places.find(p => p.id === id)), busy: () => dirty };
+window.__f34 = { scene, lits, me, put, D, wake, setLight, light: () => eve, cam, R, route, frame, go: id => put(D.places.find(p => p.id === id)), busy: () => dirty };
