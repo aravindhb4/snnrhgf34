@@ -173,8 +173,9 @@ const ROOMS={};
  A(R,'W','unit',730,600,2150,750,600,{mat:'ivory',cols:1});
  A(R,'W','wicker',1330,670,100,730,580,{mat:'mauve',topDrawer:true,lab:'wicker baskets',dim:true});
  A(R,'W','cyl',2000,1200,0,830,580,{mat:'mauve',dw:600,cyls:[210,560],lab:'gas cylinders',dim:true}); // gas cupboard (27/31 Dec): vented 600 door where the drawers were, cupboard runs back into the corner; floor to counter, no shelves
- A(R,'W','plinth',1330,670,0,100,560,{}); // stops at the gas cupboard, which runs to the floor
+ A(R,'W','plinth',730,1270,0,100,560,{}); // under the tall unit too (31 Dec); stops at the gas cupboard, which runs to the floor
  A(R,'W','counter',1330,1270,830,20,620,{});
+ A(R,'W','board',1380,260,1150,90,10,{mods:'PPSSSS',lab:'2 plugs + 4 switches'}); // new point right of the tall unit (31 Dec)
  A(R,'W','tile',1330,1870,850,600,10,{lab:'dado 600'});
  A(R,'W','unit',1330,1520,1450,700,350,{mat:'ivory',cols:2,lab:'L corner'});
  A(R,'W','unit',1330,1270,2150,750,600,{mat:'ivory',cols:2});
@@ -210,7 +211,8 @@ const ROOMS={};
  A(R,'E','unit',620,550,100,730,300,{mat:'mauve',cols:1,lab:'300 deep',dim:true});
  A(R,'E','plinth',620,1100,0,100,280,{});
  A(R,'E','counter',620,1100,830,20,300,{});
- A(R,'E','tile',2100,1100,0,1200,10,{marble:true});
+ A(R,'E','tile',620,2580,0,1050,10,{marble:true,bold:true,lab:'existing tiles'}); // builder's tiles, shaft to corner, floor to the sill (site photo 31 Dec)
+ A(R,'E','board',690,140,1250,90,10,{mods:'PS',lab:'plug + switch'}); // new single point between the shaft and the window (31 Dec)
  A(R,'E','window',900,1200,1050,1050,40,{dim:true});
  R.vd={S:[[0,850,'850'],[850,950,'100'],[950,970,''],[970,1200,'230'],[1200,DH,'900']],
        W:[[0,100,'100'],[100,850,'750'],[850,1450,'600'],[1450,2150,'700'],[2150,2900,'750']],
@@ -224,16 +226,16 @@ const ROOMS={};
   ['Appliances','Your models: Samsung RT28C3053S8 fridge, silver, 555 W × 637 D × 1545 H (100 left, ~300 right, 50 behind for heat). Bosch WAJ24266IN 7 kg front-load, silver, 598 W × 550 D × 848 H. Bosch 13-place freestanding dishwasher, white, 600 W × 600 D × 845 H. Sizes from standard specs, check against the listings.'],
   ['Counter','On the left wall and the cooking wall (about 3510 up to the pillar). 850 high, 600 deep, granite. Plinth 100.'],
   ['Base units','Kitchen colour updated to mauve (DesignCafe presentation, 26 Dec): a soft dusty-rose matte laminate on all base units under the counter (including the wicker frame and window-wall unit) and the tall unit up to 2150; the presentation does not name the laminate code. Ivory SM stays on the wall units, the glass-shutter frames, the top row and the tall-unit loft. Black handles.'],
-  ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 closed single-door unit; then, on the right facing the window, a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits). Granite 300 deep on top, plinth set back. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
+  ['Window wall','Recessed behind the pillar (shaft) at the end of the cooking wall. Base unit about 1100 long under the window, only 300 (1 ft) deep so its front lines up with the corner shaft (site visit, 26 Dec). Next to the shaft: a 550 closed single-door unit; then, on the right facing the window, a 550 open bay for the wet dustbin (a slim bin about 400 × 250 × 450, around 15 L, fits). Granite 300 deep on top, plinth set back. The builder’s white marble-look tiles (600 × 300, landscape, bold grey diagonal veins) already cover this wall from the shaft to the corner, floor to the sill (site photo, 31 Dec), and continue on the entrance wall corner. New single plug with switch between the shaft and the window, above the tiles, at about 1250. Leaves more floor in front of the window; the sink and cooking-wall counter are not affected.'],
   ['Sink','White quartz undermount single bowl, about 750 × 450 and 220 deep (29 Nov), set to the left in a 1000 sink unit, with the granite cut out over it. Black gooseneck tap behind the bowl; black waste pipe from the bowl bottom into the wall inside the cabinet. About 560 of counter right of the bowl for a black dish-drying basket (about 450 × 340 × 300, drip tray with a spout into the sink, cutlery holder at the back), then a 360 pull-out to the pillar. The drawer unit between the hob and the sink is now 600.'],
   ['Hob base','750 wide drawer unit under the hob, moved left: gas-cylinder corner, 200 oil pull-out, 750 hob base, then a 600 drawer unit before the sink. Hob: 3-burner black glass top, about 690 × 500, brass burners in a row with a bigger centre burner, black cast-iron pan supports and front knobs.'],
   ['Chimney','Slanted black glass chimney (30 Dec), 75 cm, centred on the 750 hob base, bottom about 700 above the counter, 450 slanted face; black duct cover up to the top row. Ducted, filterless auto-clean, BLDC recommended.'],
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (rose gold profile, 30 Dec; light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Right of the chimney (30 Dec): glass door on the upper 500 (about 3/4) with a 200 (8 in) open shelf below it. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
-  ['Tall unit','600 wide, one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
+  ['Tall unit','600 wide, on a 100 plinth like the base units (31 Dec), one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
   ['Gas cylinders','Gas cupboard in the corner left of the hob (27 Dec; drawers removed 31 Dec): on the left wall, a single vented 600 door where the 600 drawer unit was, opening into a cupboard about 1200 long that runs back into the corner (the corner behind the hob-wall run is part of it). Floor to under the counter (no plinth), no shelves. Two 14.2 kg cylinders (about 320 across, 630 tall with the valve) stand side by side along the wall with room for the hose and regulator; the one in use sits by the door, the spare further in. Louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door. The oil pull-out stays.'],
   ['Oil pull-out','200 wide pull-out for oil bottles and spices, left of the hob, next to the gas-cylinder unit.'],
-  ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), then the vented gas-cylinder door, whose cupboard runs back into the corner (no drawer unit here, so the cylinder door is not blocked).'],
+  ['Left wall','New switch board just right of the tall unit, above the counter (31 Dec): 2 plug sockets and 4 switches, about 260 wide, at 1150. From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), then the vented gas-cylinder door, whose cupboard runs back into the corner (no drawer unit here, so the cylinder door is not blocked).'],
   ['Handles','Base cabinets under the counter (drawers, pull-outs, corner and sink units, wicker top drawer, window-wall unit): handleless, with a slim black J-profile grip along the top edge (28 Nov). Everything else keeps slim black bar handles placed by how each front opens: upright on the opening side of doors (tall unit boxes on the side), a short upright bar at the bottom corner of the top-row shutters, pairs meeting in the middle. None on the dishwasher and washing machine.'],
   ['Open points','Measure the wall lengths, entrance and window positions, and existing water points.']];
  ROOMS.kitchen=R}
@@ -321,7 +323,8 @@ function drawElev(R,wall,letter,title){
           for(let x=u0+600;x<u0+uw;x+=600)line(x,y0,x,y0+h,1.5,{stroke:c('muted')});
           for(let y=y0+300;y<y0+h;y+=300)line(u0,y,u0+uw,y,1.5,{stroke:c('muted')});
           for(let x=u0;x<u0+uw-1;x+=600)for(let y=y0;y<y0+h-1;y+=300){const w=Math.min(600,u0+uw-x),k=((x+y)/300)%2;
-            line(x+w*(k?.15:.55),y+40,x+w*(k?.6:.9),y+260,1,{stroke:c('muted'),opacity:.55});line(x+w*(k?.45:.2),y+30,x+w*(k?.7:.4),y+150,1,{stroke:c('muted'),opacity:.4})}
+            const top=Math.min(y+300,y0+h), vy=f=>Math.min(y+f,top-10), bw=it.bold?2.5:1, bo=it.bold?.85:.55; // bold: builder's tiles under the window (31 Dec photo)
+            line(x+w*(k?.15:.55),vy(40),x+w*(k?.6:.9),vy(260),bw,{stroke:c('muted'),opacity:bo});line(x+w*(k?.45:.2),vy(30),x+w*(k?.7:.4),vy(150),bw,{stroke:c('muted'),opacity:bo*.75})}
           break}
         for(let x=u0+300;x<u0+uw;x+=300)line(x,y0,x,y0+h,1.5,{stroke:c('muted')});
         line(u0,y0+h/2,u0+uw,y0+h/2,1.5,{stroke:c('muted')});break;
@@ -397,6 +400,9 @@ function drawElev(R,wall,letter,title){
         break}
       case 'tv': rect(u0,y0,uw,h,c('granite'),4);break;
       case 'board': rect(u0,y0-45,uw,90,'none',3,S);
+        if(it.mods){const n=it.mods.length; [...it.mods].forEach((m,i)=>{const x=u0+uw*(i+.5)/n; // P = 3-pin socket, S = switch
+          if(m==='P'){el('circle',{cx:x,cy:Y(y0),r:20,fill:'none',stroke,'stroke-width':2});[[-7,6],[7,6],[0,-8]].forEach(([dx,dy])=>el('circle',{cx:x+dx,cy:Y(y0)+dy,r:3,fill:stroke}))}
+          else rect(x-8,y0-22,16,44,'none',2,{...S,rx:3})});break}
         [0.25,0.5,0.75].forEach(f=>el('circle',{cx:u0+uw*f,cy:Y(y0),r:8,fill:stroke}));break;
       case 'loose': rect(u0,y0,uw,h,'none',it.chg?6:3,{stroke,'stroke-dasharray':'18 12'});break;
       case 'bed': rect(u0,y0,uw,h-180,'none',3,{'stroke-dasharray':'18 12'});rect(u0+20,y0+h-180,uw-40,180,'none',3,{'stroke-dasharray':'18 12'});break;
