@@ -122,7 +122,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  A(R,'N','door',2250,900,0,DH,40,{lab:'room door (open)',swing:'R',open:true,dim:true});
  // finishes (22 Nov designer meeting): wardrobes ivory super-matt, final laminates (27 Nov, DesignCafe): wardrobe Ivory SM, loft storage Dark Walnut, ledges/standalone furniture Dark Walnut, all matt, handles black.
  // wardrobe (22 Nov evening, Aravindh): 4 doors of 400 each (picked 22 Nov) on the 5' toilet face to 2400, loft to the ceiling, no base drawers
- A(R,'N','unit',0,TB_W+BW,0,2400,600,{t0:TB_D+BW,mat:'ivory',cols:4,hs:['R','L','R','L'],lab:'wardrobe',dim:true,round:'bottom',carcH:2400});
+ A(R,'N','unit',0,TB_W+BW,0,2400,600,{t0:TB_D+BW,mat:'ivory',cols:4,inside:[{u:0,w:855,t:'dbl'},{u:855,w:855,t:'dbl'}],hs:['R','L','R','L'],lab:'wardrobe',dim:true,round:'bottom',carcH:2400});
  A(R,'N','unit',0,TB_W+BW,2400,CEIL-2400,600,{t0:TB_D+BW,mat:'walnut',cols:4,hs:['R','L','R','L'],round:'top'});
  A(R,'N','board',1950,180,1200,0,10,{});
  A(R,'W','panel',RD-BED_Z-1115,2230,0,1200,60,{mat:'fabric',lab:'headboard panel',dim:true});
@@ -208,6 +208,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  R.spec=[
   ['Room','10′6″ × 13′6″ (3200 × 4110) from the window wall to the toilet wall, plus a passage of about 1200 to the room door. Wooden floor: medium-brown wood-look planks running east to west, matching skirting (site photo).'],
   ['Toilet','5′ × 8′. The 5′ face is the wardrobe wall; about 1200 of the 8′ projects into the room, the rest is outside it. Door on its side, to the right as you enter.'],
+  ['Wardrobe inside','Two equal bays (855), each: shelves at 1470 and 1870 on the left half, hanging rod at 2280 on the right half (partition from 1070 up), one wide 250 drawer 820-1070, open below with a shelf at 440. Drawn dashed through the doors (31 Dec).'],
   ['Wardrobe','1710 (5′ toilet face plus the end of the 110 bath wall) × 600 deep: 4 ivory hinged doors of about 427 each (two pairs) to 2400, loft with 4 matching shutters in Dark Walnut matt (final laminates, 27 Nov), loft to the ceiling, no base drawers. Inside: hanging on one side, shelves on the other.'],
   ['Bed','King 1830 wide, about 7 ft (2134) from the wall to the foot including the cot and headrest cushions, centred on the west wall, headboard panel 2230 × 1200. One dark walnut side table 400 × 450 on the window side; none on the wardrobe side so the wardrobe doors open freely.'],
   ['TV + ledge','43″ TV (about 960 × 560) wall-mounted at 1150–1710, with a plain dark walnut matt floating ledge 1200 × 200 × 40 below it (top at 750), no storage under it; about 870 clear to the foot of the bed. Existing plug point stays low (about 550, below the ledge); run a concealed conduit from it to a new socket behind the TV.'],
@@ -331,6 +332,14 @@ function drawElev(R,wall,letter,title){
           else if(y0>=2000){const hx=it.hs?(it.hs[j]==='L'?x+45:x+cw-45):(cols===1)?x+cw-45:(j%2===0?x+cw-45:x+45); line(hx,y+50,hx,y+210,9,{stroke:c('alu'),'stroke-linecap':'round'})} // loft: upright bar at the bottom corner on the opening side
           else {const hx=it.hs?(it.hs[j]==='L'?x+45:x+cw-45):(cols===1)?x+cw-45:(j%2===0?x+cw-45:x+45); const hy=Math.min(y+rh/2,1100); line(hx,hy-120,hx,hy+120,9,{stroke:c('alu'),'stroke-linecap':'round'})}
         }
+        if(it.inside){const D={stroke:c('muted'),'stroke-dasharray':'16 10'},Y0=y0+80,TOP=y0+h-18; // inside layout, dashed through the doors (31 Dec, agreed layout pictures)
+          for(const b of it.inside){const bu=u0+b.u,bw=b.w,m=bu+bw/2;
+            if(b.u>0)line(bu,Y0,bu,TOP,3,D);
+            if(b.t==='shelf'){for(const y of [360,710,1060,1460,1870])line(bu+18,y0+y,bu+bw-18,y0+y,3,D)}
+            else{line(m,y0+1070,m,TOP,3,D); for(const y of [1470,1870])line(bu+18,y0+y,m-9,y0+y,3,D);
+              line(m+40,y0+2280,bu+bw-40,y0+2280,7,D); text((m+bu+bw)/2,y0+1700,'hanging','middle',30,c('muted'));
+              const nd=b.dr||1; for(let k=0;k<nd;k++)rect(bu+18+k*(bw-36)/nd,y0+820,(bw-36)/nd,250,'none',3,D);
+              line(bu+18,y0+1070,bu+bw-18,y0+1070,3,D); line(bu+18,y0+440,bu+bw-18,y0+440,3,D); if(b.div)line(m,Y0,m,y0+440,3,D);}}}
         break}
       case 'open': rect(u0,y0,uw,h,c('panel'),4,S);
         for(let i=1;i<(it.shelves||3);i++)rect(u0+10,y0+i*h/(it.shelves||3)-10,uw-20,20,fill,3);break;
