@@ -123,8 +123,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  // finishes (22 Nov designer meeting): wardrobes ivory super-matt, final laminates (27 Nov, DesignCafe): wardrobe Ivory SM, loft storage Dark Walnut, ledges/standalone furniture Dark Walnut, all matt, handles black.
  // wardrobe (22 Nov evening, Aravindh): 4 doors of 400 each (picked 22 Nov) on the 5' toilet face to 2400, loft to the ceiling, no base drawers
  A(R,'N','unit',0,TB_W+BW,0,2100,600,{t0:TB_D+BW,mat:'ivory',cols:4,inside:[{u:0,w:855,t:'dbl'},{u:855,w:855,t:'dbl'}],hs:['R','L','R','L'],lab:'wardrobe',dim:true,round:'bottom',carcH:2100}); // 31 Dec: designer quote, wardrobe 2100 high
- A(R,'N','unit',0,TB_W+BW,2100,740,600,{t0:TB_D+BW,mat:'walnut',cols:4,hs:['R','L','R','L']}); // loft 740 (designer quote)
- A(R,'N','panel',0,TB_W+BW,2840,CEIL-2840,600,{t0:TB_D+BW,mat:'walnut',noPlan:true,round:'top'}); // 60 filler to the ceiling, flush, same laminate
+ A(R,'N','unit',0,TB_W+BW,2100,CEIL-2100,600,{t0:TB_D+BW,mat:'walnut',cols:4,hs:['R','L','R','L']}); // loft 2100 to the ceiling, no filler (31 Dec)
  A(R,'N','board',1950,180,1200,0,10,{});
  A(R,'W','panel',RD-BED_Z-1115,2230,0,1200,60,{mat:'fabric',lab:'headboard panel',dim:true});
  /* Three large framed photos above the headboard (Aravindh 20 Nov): 500 × 700 each, 80 apart, 1400–2100, thin black frames, white mats. */
@@ -152,7 +151,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  {const u=3200-BAY_X-BAY_W, top=2150, bot=540;
   A(R,'S','curtain',u,BAY_W,bot,top-bot,10,{sheer:true,elevOnly:true});
   A(R,'S','board',u-30,BAY_W+60,top,0,10,{elevOnly:true,rod:true,lab:'sheer curtain on a track along the bay'});}
- R.vd={N:[[0,2100,'2100'],[2100,2840,'740'],[2840,CEIL,'60']],W:[[0,1200,'1200']],E:[[0,550,'550'],[0,750,'750'],[1150,1710,'560']],S:[[0,900,'900'],[0,2150,'2150'],[0,450,'450'],[450,2100,'1650']]};
+ R.vd={N:[[0,2100,'2100'],[2100,CEIL,'800']],W:[[0,1200,'1200']],E:[[0,550,'550'],[0,750,'750'],[1150,1710,'560']],S:[[0,900,'900'],[0,2150,'2150'],[0,450,'450'],[450,2100,'1650']]};
  R.plan=(el,text)=>{
   // toilet: part inside the room, rest continues outside (dashed)
   el('rect',{x:0,y:0,width:TB_W+BW,height:TB_D+BW,fill:c('panel'),stroke:'none'});

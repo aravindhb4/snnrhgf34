@@ -134,8 +134,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  // finishes (22 Nov designer meeting): wardrobes ivory super-matt, final laminates (27 Nov, DesignCafe): wardrobe Ivory SM, loft storage Dark Walnut, ledges/standalone furniture Dark Walnut, all matt, handles black.
  // wardrobe (22 Nov evening, Aravindh): 4 doors of 400 each (picked 22 Nov) on the 5' toilet face to 2400, loft to the ceiling, no base drawers
  A(R,'N','unit',0,TB_W+BW,0,2100,600,{t0:TB_D+BW,mat:'ivory',cols:4,inside:[{u:0,w:855,t:'dbl'},{u:855,w:855,t:'dbl'}],hs:['R','L','R','L'],lab:'wardrobe',dim:true,round:'bottom',carcH:2100}); // 31 Dec: designer quote, wardrobe 2100 high
- A(R,'N','unit',0,TB_W+BW,2100,740,600,{t0:TB_D+BW,mat:'walnut',cols:4,hs:['R','L','R','L']}); // loft 740 (designer quote)
- A(R,'N','panel',0,TB_W+BW,2840,CEIL-2840,600,{t0:TB_D+BW,mat:'walnut',noPlan:true,round:'top'}); // 60 filler to the ceiling, flush, same laminate
+ A(R,'N','unit',0,TB_W+BW,2100,CEIL-2100,600,{t0:TB_D+BW,mat:'walnut',cols:4,hs:['R','L','R','L']}); // loft 2100 to the ceiling, no filler (31 Dec)
  A(R,'N','board',1950,180,1200,0,10,{});
  A(R,'W','panel',RD-BED_Z-1115,2230,0,1200,60,{mat:'fabric',lab:'headboard panel',dim:true});
  /* Three large framed photos above the headboard (Aravindh 20 Nov): 500 × 700 each, 80 apart, 1400–2100, thin black frames, white mats. */
@@ -163,7 +162,7 @@ const BED_Z=(TB_D+600+RD)/2; // bed centre, centred on the free bed wall
  {const u=3200-BAY_X-BAY_W, top=2150, bot=540;
   A(R,'S','curtain',u,BAY_W,bot,top-bot,10,{sheer:true,elevOnly:true});
   A(R,'S','board',u-30,BAY_W+60,top,0,10,{elevOnly:true,rod:true,lab:'sheer curtain on a track along the bay'});}
- R.vd={N:[[0,2100,'2100'],[2100,2840,'740'],[2840,CEIL,'60']],W:[[0,1200,'1200']],E:[[0,550,'550'],[0,750,'750'],[1150,1710,'560']],S:[[0,900,'900'],[0,2150,'2150'],[0,450,'450'],[450,2100,'1650']]};
+ R.vd={N:[[0,2100,'2100'],[2100,CEIL,'800']],W:[[0,1200,'1200']],E:[[0,550,'550'],[0,750,'750'],[1150,1710,'560']],S:[[0,900,'900'],[0,2150,'2150'],[0,450,'450'],[450,2100,'1650']]};
  R.plan=(el,text)=>{
   // toilet: part inside the room, rest continues outside (dashed)
   el('rect',{x:0,y:0,width:TB_W+BW,height:TB_D+BW,fill:c('panel'),stroke:'none'});
@@ -299,9 +298,8 @@ const ROOMS={};
   elevs:[['E','A','Bathroom door wall (photo IMG_3053)'],['N','B','Open shelves and wardrobe'],['S','C','Window, study table and room door'],['W','D','Bed wall']]});
  A(R,'N','open',2131,305,1113,987,400,{mat:'grey',shelves:3,lab:'open',dim:true,prc:{fl:60}});
  A(R,'N','unit',2436,2134,0,2100,600,{mat:'ivory',cols:4,mirrorCol:0,inside:[{u:0,w:1067,t:'dbl'},{u:1067,w:1067,t:'shelf'}],lab:'wardrobe 4 doors',dim:true,rc:{bl:60},prc:{fl:60}});
- A(R,'N','unit',2131,838,2100,740,600,{mat:'grey',cols:1,noR:true}); // 31 Dec: wardrobe 2100, loft 740 (designer quote)
- A(R,'N','unit',2969,1601,2100,740,600,{mat:'grey',cols:3,noL:true,flip:true});
- A(R,'N','panel',2131,2439,2840,CEIL-2840,600,{mat:'grey',noPlan:true}); // 60 filler to the ceiling, flush with the loft
+ A(R,'N','unit',2131,838,2100,CEIL-2100,600,{mat:'grey',cols:1,noR:true}); // 31 Dec: wardrobe 2100, loft full height to the ceiling, no filler (31 Dec)
+ A(R,'N','unit',2969,1601,2100,CEIL-2100,600,{mat:'grey',cols:3,noL:true,flip:true});
  A(R,'E','door',550,800,0,DH,40,{lab:'bathroom',swing:null,dim:true});
  A(R,'E','board',1450,120,1000,90,10,{lab:'existing switch'});
  A(R,'E','leaf',2310,860,0,2090,40,{}); // open room-door leaf resting on the bathroom wall, elevation only (23 Nov)
@@ -327,7 +325,7 @@ const ROOMS={};
  L(R,'bed',60,685,2030,1830,0,500,{on:['W'],lab:'king bed 1830 × 2030'});
  L(R,'loose',60,235,400,450,0,500,{mat:'wood',on:['W']});
  L(R,'loose',60,2515,400,450,0,500,{mat:'wood',on:['W']});
- R.vd={E:[[0,1000,'1000'],[0,DH,'2100']],S:[[0,750,'750'],[0,DH,'2100']],N:[[0,1131,'1131'],[1113,2100,'987'],[0,2100,'2100'],[2100,2840,'740'],[2840,CEIL,'60']],W:[[0,1200,'1200'],[1200,2400,'1200']]};
+ R.vd={E:[[0,1000,'1000'],[0,DH,'2100']],S:[[0,750,'750'],[0,DH,'2100']],N:[[0,1131,'1131'],[1113,2100,'987'],[0,2100,'2100'],[2100,CEIL,'800']],W:[[0,1200,'1200'],[1200,2400,'1200']]};
  R.spec=[
   ['Room','15′0″ × 10′6″ (4570 × 3200), attached bathroom. Bed on one 10′6″ wall, bathroom door on the opposite one.'],
   ['Bed','King 1830 × 2030, head on the west wall, centred, two 400 × 450 side tables, headboard panel 2200 × 1200.'],
@@ -337,7 +335,7 @@ const ROOMS={};
   ['Edges','Shelves, wardrobe and lofts read as one block: rounded only on the free outer corners (the bed-side edges), flush and square where units meet each other, the ceiling or the bathroom wall.'],
   ['Finishes','Final laminates (27 Nov, DesignCafe), all matt: wardrobe fully Ivory SM (no frame or band styling); lofts (top storage) Grey Panther SM. Open shelf Grey Panther SM, matching the loft above (Aravindh, 2 Dec). Book ledges Dark Walnut. Handles black.'],
   ['Handles','Slim vertical bar handles, matt black, rounded ends: on every wardrobe and loft shutter, paired at the meeting edges. Loft shutters get a short bar at the bottom corner on the opening side. Open shelves need none.'],
-  ['Loft','740 high (2100-2840) with a 60 filler to the ceiling (31 Dec). Wooden splits at the front are supports only. No internal partitions: one single hollow space behind all 4 shutters. To the ceiling. One wide unit (838) spans the open shelf and the first wardrobe door; three single units (1601) over the other doors.'],
+  ['Loft','Full height, 2100 to the 2900 ceiling (800), no filler and no front supports (31 Dec). No internal partitions: one single hollow space behind all 4 shutters. To the ceiling. One wide unit (838) spans the open shelf and the first wardrobe door; three single units (1601) over the other doors.'],
   ['Study chair','The Sleep Company SmartGRID ergonomic chair (high back, headrest, arms, 5-star base on castors), about 650 × 650, at the study table.'],
   ['Study','Your own table (4Homez): 1000 W × 500 D × 745 H, with a white open-shelf side unit at the door end. Pushed towards the room door, stopping about 50 short of the door frame so the door still opens fully. Leaves about 500 clear between the window and the table. New plug point above it.'],
   ['Room door','South-east corner, opens flat against the bathroom wall. Keep that stretch of wall clear. All doors are drawn open (23 Nov); the bathroom door opens into the bathroom.'],
@@ -387,10 +385,9 @@ const ROOMS={};
  A(R,'W','board',1175,90,1200,90,10,{lab:'switch'});
  A(R,'W','unit',1150,550,0,450,600,{mat:'ivory',rows:2,lab:'2 drawers',dim:true,rc:{tl:60},pc:'L'}); // 31 Dec (Aravindh): 450 high, white (ivory) like the wardrobe
  A(R,'W','open',1300,400,1113,987,400,{mat:'grey',shelves:3,lab:'open shelf',dim:true,noPlan:true,rc:{bl:60}});
- A(R,'W','unit',1300,900,2100,740,600,{mat:'grey',joins:'R',cols:1}); // 31 Dec: wardrobe 2100, loft 740 (designer quote)
+ A(R,'W','unit',1300,900,2100,CEIL-2100,600,{mat:'grey',joins:'R',cols:1}); // 31 Dec: wardrobe 2100, loft full height to the ceiling, no filler (31 Dec)
  A(R,'W','unit',1700,1500,0,2100,600,{mat:'ivory',cols:3,mirrorCol:0,inside:[{u:0,w:1000,t:'dbl',dr:2,div:true},{u:1000,w:500,t:'shelf'}],lab:'wardrobe 3 doors',dim:true});
- A(R,'W','unit',2200,1000,2100,740,600,{mat:'grey',joins:'L',cols:2});
- A(R,'W','panel',1300,1900,2840,CEIL-2840,600,{mat:'grey',noPlan:true}); // 60 filler to the ceiling, flush with the loft
+ A(R,'W','unit',2200,1000,2100,CEIL-2100,600,{mat:'grey',joins:'L',cols:2});
  A(R,'E','panel',500,2200,0,1200,60,{mat:'fabric',lab:'headboard panel',dim:true});
  /* Two large framed photos above the headboard (Aravindh 20 Nov): 600 × 800 each, 100 apart, 1350–2150, thin black frames, white mats. */
  [950,1650].forEach(u=>A(R,'E','frame',u,600,1350,800,30,{}));
@@ -404,14 +401,14 @@ const ROOMS={};
  L(R,'loose',2000,0,1000,20,300,450,{on:['N'],ghost:true,lab:'folded'});
  A(R,'E','board',300,90,400,90,10,{lab:'socket'});
  A(R,'E','board',2450,260,400,90,10,{lab:'switch + socket'});
- R.vd={W:[[0,450,'450'],[450,1113,'663'],[1113,2100,'987'],[2100,2840,'740'],[2840,CEIL,'60'],[0,DH,'2100']],S:[[0,750,'750'],[750,2100,'1350']],N:[[0,750,'750'],[300,750,'450 folded']],E:[[0,400,'400'],[0,1200,'1200']]};
+ R.vd={W:[[0,450,'450'],[450,1113,'663'],[1113,2100,'987'],[2100,CEIL,'800'],[0,DH,'2100']],S:[[0,750,'750'],[750,2100,'1350']],N:[[0,750,'750'],[300,750,'450 folded']],E:[[0,400,'400'],[0,1200,'1200']]};
  R.spec=[
   ['Photos','Two large framed photos above the headboard, 600 × 800 each, 100 apart, 1350–2150, thin black frames with white mats.'],
   ['Pelmet','Pelmet painted the wall colour (designer, 24 Nov), 1750 wide, 180 deep, from the window head (2100) to the ceiling, hiding the curtain track. Wall split AC (about 1000 × 300) mounted on it at 2450–2750, centred on the pelmet; the existing AC point is above the window’s right end (site photo), so the pipe runs inside the pelmet.'],
   ['Room','13′2″ × 10′6″ (4010 × 3200).'],
   ['Wardrobe inside','Left bay (two doors, 1000): shelves at 1290 and 1640 on the left half, hanging rod at 1990 on the right half, two 220 drawers side by side 725-945, shelf at 400 with a partition below. Right bay (one door, 500): shelves at 320, 630, 935, 1285 and 1640. Drawn dashed through the doors (31 Dec).'],
   ['Wardrobe','3 doors, 1500 (500 each) at the far end of the door wall, 600 deep, loft to the ceiling. Full-length mirror 420 × 1800 (250–2050) on the first door, nearest the room door.'],
-  ['Loft','To the ceiling. One wide single-door unit (900) spans the open shelf and the first wardrobe door; two single units over the other doors.'],
+  ['Loft','Full height, 2100 to the ceiling (800), no filler, no front supports, one connected space (31 Dec). One wide single-door unit (900) spans the open shelf and the first wardrobe door; two single units over the other doors.'],
   ['Open shelf','400 wide × 400 deep, 1113–2100, 3 compartments of 1 ft (305 clear), loft above (31 Dec). Starts above the switch board and 150 from the door frame.'],
   ['Open wall','663 of clear wall between the drawer top (450) and the shelf (1113); the switch board beside it stays clear, so the 2-way switch can later be extended with plug points.'],
   ['Base unit','550 wide × 600 deep × 450 high (31 Dec), 2 pull-out drawers, white (Ivory SM) like the wardrobe, under the open shelf and running to the door frame. Top doubles as a ledge.'],
@@ -772,8 +769,9 @@ const MASS=[{x0:10350,z0:6610,x1:11970,z1:6820},
  // outside the flat (30 Dec, site photos IMG_1424/1425 + brochure typical floor): solid 3rd-floor lobby, corridor and shaft instead of an open void
  {x0:12510,z0:1980,x1:12630,z1:3410,h:1000},{x0:12630,z0:1980,x1:14460,z1:2100,h:1000},   // waist-high shaft walls opposite the door (west + north sides), shaft open above
  {x0:14460,z0:1980,x1:14700,z1:3410},{x0:12630,z0:3300,x1:14460,z1:3410},                   // shaft: far sides full height
- {x0:12510,z0:-150,x1:14700,z1:-30},{x0:12510,z0:-2500,x1:12630,z1:-150},                   // corridor north wall (blank), lobby east wall north of the corridor
- {x0:10890,z0:-2620,x1:12630,z1:-2500},                                                       // lobby end wall (F35 kitchen)
+ {x0:12510,z0:-150,x1:14700,z1:-30},{x0:12510,z0:-2500,x1:12630,z1:-150,h:1000},            // corridor north wall (blank); lobby east side opposite F35 is a waist-high wall over a shaft (31 Dec photo)
+ {x0:11010,z0:-2620,x1:12630,z1:-2500,h:1000},{x0:10890,z0:-2620,x1:11010,z1:-2500},          // lobby end: waist-high wall over the shaft (31 Dec photo), pilaster at the west corner
+ {x0:10770,z0:-4900,x1:14820,z1:-4780},{x0:10770,z0:-4780,x1:10890,z1:-2500},{x0:14700,z0:-4780,x1:14820,z1:-30}, // second shaft beyond the F35 entrance: far walls full height
  {x0:10890,z0:-2500,x1:11010,z1:-2400},{x0:10890,z0:-2400,x1:11010,z1:-1400,y0:2100},{x0:10890,z0:-1400,x1:11010,z1:-1150}, // west wall: F35 main door, pilaster
  {x0:10890,z0:-1150,x1:11010,z1:1840,h:900},{x0:10890,z0:-1150,x1:11010,z1:1840,y0:2100},{x0:10890,z0:1840,x1:11010,z1:2040}]; // uPVC window over the open-to-sky shaft (sill 900, head 2100), pilaster by our door
 /* Lobby outside the main door (Aravindh 22 Nov): the end wall beside the door has only ~100 of wall, so the tall shoe rack goes on the wall opposite the door
@@ -850,7 +848,7 @@ function drawPlan(){
     el('path',{d,fill:'none',stroke:c('muted'),'stroke-width':10})}
   text(9250,9130,'sheer screen','end',100,c('muted')); text(5640,5470,'sheer screen','middle',100,c('muted'));
   {const S=LOBBY.bench; el('rect',{x:S.x1-S.d,y:S.z0,width:S.d,height:S.z1-S.z0,fill:c('white'),stroke:c('fg'),'stroke-width':8});
-   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11100,-1900,'F35 door','start',90,c('muted')); text(13600,1000,'corridor','middle',90,c('muted')); text(13550,2750,'shaft','middle',90,c('muted'))}
+   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11100,-1900,'F35 door','start',90,c('muted')); text(12700,-1300,'shaft','start',90,c('muted')); text(13600,1000,'corridor','middle',90,c('muted')); text(13550,2750,'shaft','middle',90,c('muted'))}
   el('rect',{x:KEYS.x,y:KEYS.z,width:KEYS.w,height:30,fill:c('fg')}); text(KEYS.x+KEYS.w/2,KEYS.z+130,'key holder','middle',100,c('muted'));
   {const P=PHOTO2; for(const [dx,,w] of P.F)el('rect',{x:P.xc+dx-w/2,y:P.z-30,width:w,height:30,fill:c('fg')});
    text(P.xc,P.z-90,'photo wall','middle',110,c('muted'))}
@@ -1530,6 +1528,8 @@ let focusRoom=()=>{}, setWalls=()=>{};
     const H=low?1100:CEIL;
     for(const m of MASS){const hh=m.h||H-(m.y0||0); if(hh>0)box(m.x0,m.y0||0,m.z0,m.x1-m.x0,hh,m.z1-m.z0,MAT.wall,false)}
     box(12630,-9000,2100,1830,8000,1200,MAT.wgrey,false); // shaft opposite the door: open above, its floor far below
+    box(10890,-9000,-4780,3810,8000,2160,MAT.wgrey,false); box(12630,-9000,-2620,2070,8000,2470,MAT.wgrey,false); // shaft beyond the F35 entrance (L round the lobby end and east side)
+    box(10770,-9000,-4900,4050,9000,120,MAT.wall,false); box(10770,-9000,-4780,120,9000,2280,MAT.wall,false); box(14700,-9000,-4780,120,9000,4750,MAT.wall,false);
     // the building below (30 Dec): F34 is on the 3rd floor, so the flat sits on a solid plastered block 3 floors deep with slab bands, not floating
     for(const sp of SPACES){if(sp.id==='shaft')continue; const e=120; box(sp.x0-e,-9000,sp.z0-e,sp.x1-sp.x0+2*e,8990,sp.z1-sp.z0+2*e,MAT.wall,false);
       for(const y of [-150,-3150,-6150])box(sp.x0-e-15,y,sp.z0-e-15,sp.x1-sp.x0+2*e+30,140,sp.z1-sp.z0+2*e+30,MAT.wgrey,false)}
@@ -1583,6 +1583,14 @@ let focusRoom=()=>{}, setWalls=()=>{};
    box(10940,Wn.y0+40,Wn.z0+60,20,hh-80,zA-Wn.z0-90,FR,false); box(10940,Wn.y0+40,zA+30,20,hh-80,zB-zA-60,FR,false);               // narrow openable pane (north) + wide fixed pane, frosted
    for(let y=Wn.y0+70;y<Wn.y1-50;y+=70)box(10930,y,zB+30,60,30,Wn.z1-zB-90,W,false);                                               // louvred pane next to our door
    box(10990,0,-2400,40,2100,1000,MAT.door,false);                                                                                  // F35 main door (closed)
+   {const TK=MAT.teak||(MAT.teak=M(0x7a4a2a,{roughness:.6})); box(11010,0,-2480,25,2180,80,TK,false); box(11010,0,-1400,25,2180,80,TK,false); box(11010,2100,-2400,25,80,1000,TK,false); // F35 entrance: dark wood frame round the door (31 Dec photo)
+    box(11010,0,-2400,500,8,1000,MAT.granite,false);}                                                                                // granite threshold strip
+   {const HR=MAT.rail||(MAT.rail=M(0x55585c,{roughness:.55,metalness:.3})),y=1230,r=30; // dark grey round handrail on short posts over every waist-high wall (31 Dec photo)
+    const run=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(L),20),HR);o.rotation.set(x1===x0?Math.PI/2:0,0,x1===x0?0:Math.PI/2);o.position.set(mm((x0+x1)/2),mm(y),mm((z0+z1)/2));o.castShadow=true;G.add(o);
+      const n=Math.max(1,Math.round(L/1200));for(let i=0;i<=n;i++){const t=i/n;if((i===0||i===n)&&L<300)continue;cyl(x0+(x1-x0)*t,1020,z0+(z1-z0)*t,14,y-1020,HR)}};
+    const knee=(x,z)=>{const k=new THREE.Mesh(new THREE.SphereGeometry(mm(r),16,12),HR);k.position.set(mm(x),mm(y),mm(z));G.add(k)};
+    run(11060,-2560,12570,-2560); run(12570,-2560,12570,-200); knee(12570,-2560);    // F35 entrance: lobby end + east side
+    run(12570,2040,12570,3360); run(12570,2040,14420,2040); knee(12570,2040);}          // shaft opposite our door
    box(12505,1000,1975,1960,20,130,MAT.granite,false);
    {const SK=MAT.skirt||(MAT.skirt=M(0xd8cfbf,{roughness:.5})); // beige tile skirting, 100 high, on lobby and corridor walls (site photos 31 Dec)
     box(11010,0,-2500,10,100,100,SK,false); box(11010,0,-1400,10,100,1840-(-1400)+200,SK,false);  // west wall (gaps at the two main doors)
@@ -1590,6 +1598,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
     box(12500,0,-2500,10,100,2470,SK,false); box(12500,0,1980,10,100,1310,SK,false);               // east side: lobby wall north of the corridor, low shaft wall
     box(12510,0,-40,2190,100,10,SK,false); box(12630,0,1980,2070,100,10,SK,false)}                 // corridor north wall, shaft wall + corridor south wall                                                                              // granite top on the shaft's north wall
    box(12505,1000,1980,135,20,1430,MAT.granite,false);                                                                    // block top
+   box(11010,1000,-2625,1625,20,130,MAT.granite,false); box(12505,1000,-2500,130,20,2355,MAT.granite,false);             // granite tops on the F35-side waist-high walls
    const B=LOBBY.bench,Mi=LOBBY.mirror,bx=B.x1-B.d,BL=B.z1-B.z0,ez=3290;
    box(bx,0,B.z0,B.d,B.h,18,MAT.walnut,false); box(bx,0,B.z1-18,B.d,B.h,18,MAT.walnut,false); box(B.x1-18,0,B.z0,18,B.h,BL,MAT.walnut,false);                                    // bench along the block: end panel, back panel
    for(const y of [0,(B.h-25)/3,2*(B.h-25)/3])box(bx,y,B.z0,B.d,18,BL,MAT.walnut,false);                                         // three open rows of about 200 for daily footwear

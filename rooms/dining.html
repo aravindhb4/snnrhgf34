@@ -75,8 +75,8 @@ dt{color:var(--muted)} dd{margin:0;min-width:0}
       <dt>Wall</dt><dd>About 13′ (3960) from the balcony corner to the passage. Ceiling taken as 2900, beam soffit about 2500, beam about 230 wide (estimated from photos).</dd>
       <dt>Balcony pelmet</dt><dd>Pelmet over the balcony sliding door, painted the same colour as the wall it sits on (agreed with the designer, 24 Nov), on the side wall, from the door head (about 2100) to the ceiling, 180 deep and about 2700 long (150 past each side of the opening), hiding the curtain track. Linen drapes tied back at both ends. Door position estimated from the site photo.</dd>
       <dt>Dining</dt><dd>Zone of 9′ (2743). Wall art above the bench: layered, multicolour elephant family (from your reference photo), about 1100 × 940, centred on the bench, bottom at 1450, about 20 off the wall. Loose, movable bench about 5′3″ (1600) × 420 deep × 450 high on legs, with a seat cushion and its own backrest, fully upholstered in one long cushion like the seat (no wood showing) (nothing fixed to the wall), so the whole bench moves as one piece. About 1′10″ clear at each end. Table 1600 × 800 (5′3″ × 2′7″), same length as the bench, rounded corners, 2 chairs opposite.</dd>
-      <dt>Crockery</dt><dd>About 1′9″ (537) wide, single door, upper 1300–2500 in ivory white with vertical transparent fluted glass and a rose gold rim; stops at 2500, nothing above it (beam left exposed). Charging socket in the open gap.</dd>
-      <dt>Pooja</dt><dd>About 2′3″ (680), right of the beam, attached to the crockery. Open gap 690–1300 (2′) with the existing switch board. Upper 1300–2500 (1200), top level with the crockery, ivory white with two doors of vertical transparent fluted glass and rose gold rims. Temple top in gopuram style: 2 tapering tiers with small arch niches, a small rounded top step and a large metal kalasam; sits above the pooja in the 400 below the ceiling, tip at about 2880.</dd>
+      <dt>Crockery</dt><dd>About 1′9″ (537) wide, single door, upper 1300–2500 in ivory white with vertical transparent fluted glass and a rose gold rim; stops at 2500, nothing above it (beam left exposed). Three glass shelves inside at 1600, 1900 and 2200 (one added 31 Dec); the door opens outward into the room. Charging socket in the open gap.</dd>
+      <dt>Pooja</dt><dd>About 2′3″ (680), right of the beam, attached to the crockery. Open gap 690–1300 (2′) with the existing switch board. Upper 1300–2500 (1200), top level with the crockery, ivory white with two doors of vertical transparent fluted glass and rose gold rims, opening outward into the room; no shelf inside, one open space for the idols (31 Dec). Temple top in gopuram style: 2 tapering tiers with small arch niches, a small rounded top step and a large metal kalasam; sits above the pooja in the 400 below the ceiling, tip at about 2880.</dd>
       <dt>Version 2</dt><dd>Tall crockery: one full-height unit, pull-outs at the bottom and the glass door running straight from 670 to 2500, no gap and no granite on the crockery, 450 deep throughout. Only the pooja keeps the granite and the gap for the switch board. The charging socket moves to the pooja gap or the bench side.</dd>
       <dt>Finishes</dt><dd>Decided 22 Nov: crockery and pooja changed to ivory white (23 Nov); base unit in ivory super matte with black granite on top; all handles black. The bench frame, table and chairs are shown in dark walnut matte as standalone furniture.</dd>
       <dt>Base</dt><dd>One granite top at 690 (lowered so the gap below the uppers is 2′) across crockery and pooja (1217 long), 450 deep, rounded front corners, pull-outs below. Only the outer corners of each run of units are rounded; where units touch they merge as one block with square joints. Handles are slim brushed aluminium bar handles (drawers, glass and pooja doors, top storage).</dd>
@@ -167,7 +167,7 @@ function drawElev(L){
   const nd=(C1-C0)>700?2:1, dW=(C1-C0-50)/nd;
   for(let k=0;k<nd;k++){const x=C0+25+k*dW;rect(x+(k?5:0),GU+25,dW-5,BSOF-GU-50,c('glass'),10,{stroke:c('rose')});flutes(x+(k?5:0),GU+25,dW-5,BSOF-GU-50);
     line(x+dW-45,1450,x+dW-45,1750,8,{stroke:'#1d1d1b'})}
-  (L.tall?[1300,1700,2100]:[1700,2100]).forEach(y=>line(C0+35,y,C1-35,y,3,{'stroke-dasharray':'14 10',stroke:c('muted')}));
+  (L.tall?[1150,1500,1850,2200]:[1600,1900,2200]).forEach(y=>line(C0+35,y,C1-35,y,3,{'stroke-dasharray':'14 10',stroke:c('muted')}));
   if(L.tall)rect(C0,0,C1-C0,BASE,'none',5);
 
   // pooja temple upper
@@ -301,7 +301,7 @@ let build3D=()=>{};
     const CD=L.tall?BD:350, cw=C1-C0, GU=L.tall?BASE:UP;
     box(C0,GU,0,cw,BSOF-GU,18,ivory,false);
     box(C0,GU,0,cw,BSOF-GU,CD,ivory,true,[0,0,0,L.tall?0:50],[18,18,18,18]);
-    (L.tall?[1300,1700,2100]:[1700,2100]).forEach(y=>box(C0+18,y,18,cw-36,8,CD-40,glass,false));
+    (L.tall?[1150,1500,1850,2200]:[1600,1900,2200]).forEach(y=>box(C0+18,y,18,cw-36,8,CD-40,glass,false));
     const nd=cw>700?2:1,dW=(cw-30)/nd;for(let k=0;k<nd;k++){box(C0+15+k*dW+(k?4:0),GU+15,CD-4,dW-4,BSOF-GU-30,6,glass);fluted(C0+15+k*dW+(k?4:0),GU+15,dW-4,BSOF-GU-30,CD+3)}
     box(C1-62,1450,CD+8,12,300,14,alu,false);
     const PD=400, pw=P1-P0;
