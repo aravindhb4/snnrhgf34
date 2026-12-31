@@ -122,10 +122,11 @@ const ROOMS={};
 {const R=room({id:'bedroom-2',name:'Summary',W:4570,D:3200,
   note:'Layout confirmed with Aravindh on 19 Nov: study table between window and room door, mirror on the first wardrobe door, open shelves beside the bed.',
   elevs:[['E','A','Bathroom door wall (photo IMG_3053)'],['N','B','Open shelves and wardrobe'],['S','C','Window, study table and room door'],['W','D','Bed wall']]});
- A(R,'N','open',2131,305,1200,1200,400,{mat:'grey',shelves:3,lab:'open',dim:true,prc:{fl:60}});
- A(R,'N','unit',2436,2134,0,2400,600,{mat:'ivory',cols:4,mirrorCol:0,inside:[{u:0,w:1067,t:'dbl'},{u:1067,w:1067,t:'shelf'}],lab:'wardrobe 4 doors',dim:true,rc:{bl:60},prc:{fl:60}});
- A(R,'N','unit',2131,838,2400,500,600,{mat:'grey',cols:1,noR:true});
- A(R,'N','unit',2969,1601,2400,500,600,{mat:'grey',cols:3,noL:true,flip:true});
+ A(R,'N','open',2131,305,1200,900,400,{mat:'grey',shelves:3,lab:'open',dim:true,prc:{fl:60}});
+ A(R,'N','unit',2436,2134,0,2100,600,{mat:'ivory',cols:4,mirrorCol:0,inside:[{u:0,w:1067,t:'dbl'},{u:1067,w:1067,t:'shelf'}],lab:'wardrobe 4 doors',dim:true,rc:{bl:60},prc:{fl:60}});
+ A(R,'N','unit',2131,838,2100,740,600,{mat:'grey',cols:1,noR:true}); // 31 Dec: wardrobe 2100, loft 740 (designer quote)
+ A(R,'N','unit',2969,1601,2100,740,600,{mat:'grey',cols:3,noL:true,flip:true});
+ A(R,'N','panel',2131,2439,2840,CEIL-2840,600,{mat:'grey',noPlan:true}); // 60 filler to the ceiling, flush with the loft
  A(R,'E','door',550,800,0,DH,40,{lab:'bathroom',swing:null,dim:true});
  A(R,'E','board',1450,120,1000,90,10,{lab:'existing switch'});
  A(R,'E','leaf',2310,860,0,2090,40,{}); // open room-door leaf resting on the bathroom wall, elevation only (23 Nov)
@@ -151,12 +152,12 @@ const ROOMS={};
  L(R,'bed',60,685,2030,1830,0,500,{on:['W'],lab:'king bed 1830 × 2030'});
  L(R,'loose',60,235,400,450,0,500,{mat:'wood',on:['W']});
  L(R,'loose',60,2515,400,450,0,500,{mat:'wood',on:['W']});
- R.vd={E:[[0,1000,'1000'],[0,DH,'2100']],S:[[0,750,'750'],[0,DH,'2100']],N:[[0,1200,'1200'],[0,2400,'2400'],[2400,CEIL,'500']],W:[[0,1200,'1200'],[1200,2400,'1200']]};
+ R.vd={E:[[0,1000,'1000'],[0,DH,'2100']],S:[[0,750,'750'],[0,DH,'2100']],N:[[0,1200,'1200'],[1200,2100,'900'],[0,2100,'2100'],[2100,2840,'740'],[2840,CEIL,'60']],W:[[0,1200,'1200'],[1200,2400,'1200']]};
  R.spec=[
   ['Room','15′0″ × 10′6″ (4570 × 3200), attached bathroom. Bed on one 10′6″ wall, bathroom door on the opposite one.'],
   ['Bed','King 1830 × 2030, head on the west wall, centred, two 400 × 450 side tables, headboard panel 2200 × 1200.'],
-  ['Open shelves','305 (1 ft) wide × 400 deep (site validation, 26 Dec), 3 open compartments from 1200 to 2400, floor below clear. Right after the bed foot, for quick-access items.'],
-  ['Wardrobe inside','Left bay (two doors, 1067): shelves at 1470 and 1870 on the left half, hanging rod at 2280 on the right half, one wide 250 drawer 820-1070, shelf at 440. Right bay (two doors): shelves at 360, 710, 1060, 1460 and 1870. Drawn dashed through the doors (31 Dec).'],
+  ['Open shelves','305 (1 ft) wide × 400 deep (site validation, 26 Dec), 3 open compartments of 300 from 1200 to 2100 (under the loft), floor below clear. Right after the bed foot, for quick-access items.'],
+  ['Wardrobe inside','Left bay (two doors, 1067): shelves at 1290 and 1640 on the left half, hanging rod at 1990 on the right half, one wide 220 drawer 725-945, shelf at 400. Right bay (two doors): shelves at 320, 630, 935, 1285 and 1640. Drawn dashed through the doors (31 Dec).'],
   ['Wardrobe','4 doors of 533 (1.75 ft) each, total 2134 (7 ft), running to the bathroom wall, 600 deep (site validation, 26 Dec). Mirror covers almost the full first door (about 450 × 1800), next to the open shelf.'],
   ['Edges','Shelves, wardrobe and lofts read as one block: rounded only on the free outer corners (the bed-side edges), flush and square where units meet each other, the ceiling or the bathroom wall.'],
   ['Finishes','Final laminates (27 Nov, DesignCafe), all matt: wardrobe fully Ivory SM (no frame or band styling); lofts (top storage) Grey Panther SM. Open shelf Grey Panther SM, matching the loft above (Aravindh, 2 Dec). Book ledges Dark Walnut. Handles black.'],
@@ -254,11 +255,11 @@ function drawElev(R,wall,letter,title){
         if(it.inside){const D={stroke:c('muted'),'stroke-dasharray':'16 10'},Y0=y0+80,TOP=y0+h-18; // inside layout, dashed through the doors (31 Dec, agreed layout pictures)
           for(const b of it.inside){const bu=u0+b.u,bw=b.w,m=bu+bw/2;
             if(b.u>0)line(bu,Y0,bu,TOP,3,D);
-            if(b.t==='shelf'){for(const y of [360,710,1060,1460,1870])line(bu+18,y0+y,bu+bw-18,y0+y,3,D)}
-            else{line(m,y0+1070,m,TOP,3,D); for(const y of [1470,1870])line(bu+18,y0+y,m-9,y0+y,3,D);
-              line(m+40,y0+2280,bu+bw-40,y0+2280,7,D); text((m+bu+bw)/2,y0+1700,'hanging','middle',30,c('muted'));
-              const nd=b.dr||1; for(let k=0;k<nd;k++)rect(bu+18+k*(bw-36)/nd,y0+820,(bw-36)/nd,250,'none',3,D);
-              line(bu+18,y0+1070,bu+bw-18,y0+1070,3,D); line(bu+18,y0+440,bu+bw-18,y0+440,3,D); if(b.div)line(m,Y0,m,y0+440,3,D);}}}
+            if(b.t==='shelf'){for(const y of [320,630,935,1285,1640])line(bu+18,y0+y,bu+bw-18,y0+y,3,D)}
+            else{line(m,y0+945,m,TOP,3,D); for(const y of [1290,1640])line(bu+18,y0+y,m-9,y0+y,3,D);
+              line(m+40,y0+1990,bu+bw-40,y0+1990,7,D); text((m+bu+bw)/2,y0+1500,'hanging','middle',30,c('muted'));
+              const nd=b.dr||1; for(let k=0;k<nd;k++)rect(bu+18+k*(bw-36)/nd,y0+725,(bw-36)/nd,220,'none',3,D);
+              line(bu+18,y0+945,bu+bw-18,y0+945,3,D); line(bu+18,y0+400,bu+bw-18,y0+400,3,D); if(b.div)line(m,Y0,m,y0+400,3,D);}}}
         break}
       case 'ledge': rect(u0,y0,uw,h,fill,3,S);
         (it.books||[]).forEach(([bu,bw,by,bh,,ci])=>rect(bu,by,bw,bh,BOOKC[ci],1.5,{stroke:c('muted')}));break;

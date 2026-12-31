@@ -120,10 +120,11 @@ const ROOMS={};
  A(R,'W','door',200,900,0,DH,40,{lab:'room door',swing:'L',dim:true});
  A(R,'W','board',1175,90,1200,90,10,{lab:'switch'});
  A(R,'W','unit',1150,550,0,750,600,{mat:'grey',rows:2,lab:'2 drawers',dim:true,rc:{tl:60},pc:'L'});
- A(R,'W','open',1300,400,1350,1050,400,{mat:'grey',shelves:3,lab:'open shelf',dim:true,noPlan:true,rc:{bl:60}});
- A(R,'W','unit',1300,900,2400,500,600,{mat:'grey',joins:'R',cols:1});
- A(R,'W','unit',1700,1500,0,2400,600,{mat:'ivory',cols:3,mirrorCol:0,inside:[{u:0,w:1000,t:'dbl',dr:2,div:true},{u:1000,w:500,t:'shelf'}],lab:'wardrobe 3 doors',dim:true});
- A(R,'W','unit',2200,1000,2400,500,600,{mat:'grey',joins:'L',cols:2});
+ A(R,'W','open',1300,400,1350,750,400,{mat:'grey',shelves:3,lab:'open shelf',dim:true,noPlan:true,rc:{bl:60}});
+ A(R,'W','unit',1300,900,2100,740,600,{mat:'grey',joins:'R',cols:1}); // 31 Dec: wardrobe 2100, loft 740 (designer quote)
+ A(R,'W','unit',1700,1500,0,2100,600,{mat:'ivory',cols:3,mirrorCol:0,inside:[{u:0,w:1000,t:'dbl',dr:2,div:true},{u:1000,w:500,t:'shelf'}],lab:'wardrobe 3 doors',dim:true});
+ A(R,'W','unit',2200,1000,2100,740,600,{mat:'grey',joins:'L',cols:2});
+ A(R,'W','panel',1300,1900,2840,CEIL-2840,600,{mat:'grey',noPlan:true}); // 60 filler to the ceiling, flush with the loft
  A(R,'E','panel',500,2200,0,1200,60,{mat:'fabric',lab:'headboard panel',dim:true});
  /* Two large framed photos above the headboard (Aravindh 20 Nov): 600 × 800 each, 100 apart, 1350–2150, thin black frames, white mats. */
  [950,1650].forEach(u=>A(R,'E','frame',u,600,1350,800,30,{}));
@@ -137,15 +138,15 @@ const ROOMS={};
  L(R,'loose',2000,0,1000,20,300,450,{on:['N'],ghost:true,lab:'folded'});
  A(R,'E','board',300,90,400,90,10,{lab:'socket'});
  A(R,'E','board',2450,260,400,90,10,{lab:'switch + socket'});
- R.vd={W:[[0,750,'750'],[750,1350,'600'],[1350,2400,'1050'],[2400,CEIL,'500'],[0,DH,'2100']],S:[[0,750,'750'],[750,2100,'1350']],N:[[0,750,'750'],[300,750,'450 folded']],E:[[0,400,'400'],[0,1200,'1200']]};
+ R.vd={W:[[0,750,'750'],[750,1350,'600'],[1350,2100,'750'],[2100,2840,'740'],[2840,CEIL,'60'],[0,DH,'2100']],S:[[0,750,'750'],[750,2100,'1350']],N:[[0,750,'750'],[300,750,'450 folded']],E:[[0,400,'400'],[0,1200,'1200']]};
  R.spec=[
   ['Photos','Two large framed photos above the headboard, 600 × 800 each, 100 apart, 1350–2150, thin black frames with white mats.'],
   ['Pelmet','Pelmet painted the wall colour (designer, 24 Nov), 1750 wide, 180 deep, from the window head (2100) to the ceiling, hiding the curtain track. Wall split AC (about 1000 × 300) mounted on it at 2450–2750, centred on the pelmet; the existing AC point is above the window’s right end (site photo), so the pipe runs inside the pelmet.'],
   ['Room','13′2″ × 10′6″ (4010 × 3200).'],
-  ['Wardrobe inside','Left bay (two doors, 1000): shelves at 1470 and 1870 on the left half, hanging rod at 2280 on the right half, two 250 drawers side by side 820-1070, shelf at 440 with a partition below. Right bay (one door, 500): shelves at 360, 710, 1060, 1460 and 1870. Drawn dashed through the doors (31 Dec).'],
+  ['Wardrobe inside','Left bay (two doors, 1000): shelves at 1290 and 1640 on the left half, hanging rod at 1990 on the right half, two 220 drawers side by side 725-945, shelf at 400 with a partition below. Right bay (one door, 500): shelves at 320, 630, 935, 1285 and 1640. Drawn dashed through the doors (31 Dec).'],
   ['Wardrobe','3 doors, 1500 (500 each) at the far end of the door wall, 600 deep, loft to the ceiling. Full-length mirror 420 × 1800 (250–2050) on the first door, nearest the room door.'],
   ['Loft','To the ceiling. One wide single-door unit (900) spans the open shelf and the first wardrobe door; two single units over the other doors.'],
-  ['Open shelf','400 wide × 400 deep, 1350–2400, 3 compartments of 350, loft above. Starts above the switch board and 150 from the door frame.'],
+  ['Open shelf','400 wide × 400 deep, 1350–2100, 3 compartments of 250, loft above (31 Dec). Starts above the switch board and 150 from the door frame.'],
   ['Open wall','600 of clear wall between the drawer top (750) and the shelf (1350), so the 2-way switch can later be extended with plug points.'],
   ['Base unit','550 wide × 600 deep × 750 high, 2 pull-out drawers, under the open shelf and running to the door frame. Top doubles as a ledge.'],
   ['Switch','Existing board just right of the door frame at about 1200 (photo 19 Nov). Sits between the door frame and the open shelf.'],
@@ -257,11 +258,11 @@ function drawElev(R,wall,letter,title){
         if(it.inside){const D={stroke:c('muted'),'stroke-dasharray':'16 10'},Y0=y0+80,TOP=y0+h-18; // inside layout, dashed through the doors (31 Dec, agreed layout pictures)
           for(const b of it.inside){const bu=u0+b.u,bw=b.w,m=bu+bw/2;
             if(b.u>0)line(bu,Y0,bu,TOP,3,D);
-            if(b.t==='shelf'){for(const y of [360,710,1060,1460,1870])line(bu+18,y0+y,bu+bw-18,y0+y,3,D)}
-            else{line(m,y0+1070,m,TOP,3,D); for(const y of [1470,1870])line(bu+18,y0+y,m-9,y0+y,3,D);
-              line(m+40,y0+2280,bu+bw-40,y0+2280,7,D); text((m+bu+bw)/2,y0+1700,'hanging','middle',30,c('muted'));
-              const nd=b.dr||1; for(let k=0;k<nd;k++)rect(bu+18+k*(bw-36)/nd,y0+820,(bw-36)/nd,250,'none',3,D);
-              line(bu+18,y0+1070,bu+bw-18,y0+1070,3,D); line(bu+18,y0+440,bu+bw-18,y0+440,3,D); if(b.div)line(m,Y0,m,y0+440,3,D);}}}
+            if(b.t==='shelf'){for(const y of [320,630,935,1285,1640])line(bu+18,y0+y,bu+bw-18,y0+y,3,D)}
+            else{line(m,y0+945,m,TOP,3,D); for(const y of [1290,1640])line(bu+18,y0+y,m-9,y0+y,3,D);
+              line(m+40,y0+1990,bu+bw-40,y0+1990,7,D); text((m+bu+bw)/2,y0+1500,'hanging','middle',30,c('muted'));
+              const nd=b.dr||1; for(let k=0;k<nd;k++)rect(bu+18+k*(bw-36)/nd,y0+725,(bw-36)/nd,220,'none',3,D);
+              line(bu+18,y0+945,bu+bw-18,y0+945,3,D); line(bu+18,y0+400,bu+bw-18,y0+400,3,D); if(b.div)line(m,Y0,m,y0+400,3,D);}}}
         break}
       case 'open': rrect(u0,y0,uw,h,RC(it),it.mat?fill:c('panel'),4,S);
         for(let i=1;i<(it.shelves||3);i++)rect(u0+10,y0+i*h/(it.shelves||3)-10,uw-20,20,fill,3);break;
