@@ -136,11 +136,11 @@ const ROOMS={};
  A(R,'S','door',20,900,0,DH,40,{lab:'room door',swing:'L',dim:true});
  /* Book ledges (Aravindh, 22 Nov, designer meeting): bookshelf no longer L-shaped; long north wall only, no closed units or back panels.
     Three floating dark walnut ledges (stay wood, Aravindh 2 Dec), corner to the open shelf, 250 deep, 36 thick, tops at 1236 / 1636 / 2036. Books stand on top (representation only). */
- [1095,1495,1895].forEach((y,k)=>A(R,'N','ledge',0,2131,y,36,250,{mat:'walnut',lab:k===1?'book ledges':null,dim:k===0}));
+ [1095,1418,1741].forEach((y,k)=>A(R,'N','ledge',0,2131,y,36,250,{mat:'walnut',lab:k===1?'book ledges':null,dim:k===0}));
  R.items.filter(it=>it.kind==='ledge').forEach((it,k)=>{let sd=7+k*131;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const B=[],y=it.y0+it.h,ch=360;let u=it.u0+40;const end=it.u0+it.uw-40;
   while(u<end){if(rnd()<0.07){u+=60+rnd()*120;continue}
-   const w=18+rnd()*30;if(u+w>end)break;B.push([u,w,y,Math.min(330,ch*(0.55+rnd()*0.35)),150+rnd()*80,Math.floor(rnd()*8)]);u+=w+1}
+   const w=18+rnd()*30;if(u+w>end)break;B.push([u,w,y,k<2?180+rnd()*90:Math.min(330,ch*(0.6+rnd()*0.32)),150+rnd()*80,Math.floor(rnd()*8)]);u+=w+1}
   it.books=B});
  L(R,'loose',2580,2700,1000,500,0,745,{mat:'wood',on:['S'],desk:true,lab:'study table 1000 × 500 (own)'});
  /* Study chair: The Sleep Company SmartGRID ergonomic chair (Aravindh, 20 Nov), ~650 × 650, facing the study table (south), partly tucked under it. */
@@ -168,7 +168,7 @@ const ROOMS={};
   ['Room door','South-east corner, opens flat against the bathroom wall. Keep that stretch of wall clear. All doors are drawn open (23 Nov); the bathroom door opens into the bathroom.'],
   ['Pelmet','Pelmet painted the same colour as the wall it sits on (agreed with the designer, 24 Nov), 2000 wide, 180 deep, from the window head (2100) to the ceiling, hiding the curtain track. Wall split AC (about 1000 × 300) mounted on it at 2450–2750, centred on the pelmet; the existing AC point is above the window’s right end (site photo), so the pipe runs inside the pelmet.'],
   ['Photos','Three large framed photos above the headboard, 500 × 700 each, 80 apart, 1400–2100, thin black frames with white mats.'],
-  ['Book ledges','Three floating dark walnut ledges on the long north wall only (no L, no closed units, no back panel), from the corner to the open shelf, 2131 long, 250 deep, 36 thick, tops at 1131 / 1531 / 1931 (31 Dec: lowest ledge level with the bottom board of the open shelf, 400 apart). Concealed brackets. About 6.4 m of shelf, roughly 160 to 185 books.'],
+  ['Book ledges','Three floating dark walnut ledges on the long north wall only (no L, no closed units, no back panel), from the corner to the open shelf, 2131 long, 250 deep, 36 thick, tops at 1131 / 1454 / 1777, each level with a board of the open shelf (1 ft rows; tall books on the top ledge, 31 Dec). Concealed brackets. About 6.4 m of shelf, roughly 160 to 185 books.'],
   ['TV','None.'],
   ['Check on site','Bathroom door frame looks about 550 from the north corner; the wardrobe end may need to be 550 deep there. Window, door and switch positions to be measured.']];
  ROOMS['bedroom-2']=R}
