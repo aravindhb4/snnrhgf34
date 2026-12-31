@@ -600,14 +600,16 @@ const ROOMS={};
  A(R,'W','unit',730,600,100,2050,600,{mat:'mauve',cols:1,lab:'tall unit',dim:true});
  A(R,'W','unit',730,600,2150,750,600,{mat:'ivory',cols:1});
  A(R,'W','wicker',1330,670,100,730,580,{mat:'mauve',topDrawer:true,lab:'wicker baskets',dim:true});
- A(R,'W','unit',2000,600,100,730,580,{mat:'mauve',rows:3,dim:true});
- A(R,'W','plinth',1330,1270,0,100,560,{}); // stops before the corner: the gas-cylinder unit there runs to the floor
+ A(R,'W','cyl',2000,1200,0,830,580,{mat:'mauve',dw:600,cyls:[210,560],lab:'gas cylinders',dim:true}); // gas cupboard (27/31 Dec): vented 600 door where the drawers were, cupboard runs back into the corner; floor to counter, no shelves
+ A(R,'W','plinth',1330,670,0,100,560,{}); // stops at the gas cupboard, which runs to the floor
  A(R,'W','counter',1330,1270,830,20,620,{});
  A(R,'W','tile',1330,1870,850,600,10,{lab:'dado 600'});
  A(R,'W','unit',1330,1520,1450,700,350,{mat:'ivory',cols:2,lab:'L corner'});
  A(R,'W','unit',1330,1270,2150,750,600,{mat:'ivory',cols:2});
  /* N wall, u from west. Run ends at the pillar in front of the recessed window wall. */
- A(R,'N','cyl',0,600,0,830,580,{mat:'mauve',lab:'gas cylinders',dim:true}); // corner left of the hob (Aravindh 27 Dec): single door floor to counter, no shelves, two 14.2 kg cylinders, drawn open
+ /* N wall 0–600: the corner square is the inside end of the gas cupboard on the left wall (no front here); drawn in the elevations only */
+ A(R,'N','panel',0,600,0,830,10,{mat:'mauve',elevOnly:true,lab:'gas cupboard'});
+ A(R,'W','counter',2600,600,830,20,620,{elevOnly:true});
  A(R,'N','unit',600,200,100,730,580,{mat:'mauve',cols:1,open:'pullout',lab:'oil',dim:true});
  A(R,'N','unit',800,750,100,730,580,{mat:'mauve',rows:3,lab:'hob drawers',dim:true});
  A(R,'N','unit',1550,600,100,730,580,{mat:'mauve',rows:3,dim:true});
@@ -657,9 +659,9 @@ const ROOMS={};
   ['Uppers','First row 350 deep, 1450–2150, ivory. Clear glass shutters (rose gold profile, 30 Dec; light inside, glass shelf) only on the two shutters beside the chimney, with a 50 gap each side of the chimney. Right of the chimney (30 Dec): glass door on the upper 500 (about 3/4) with a 200 (8 in) open shelf below it. Left-wall uppers meet the cooking-wall uppers in the corner (L corner, no gap). Hinged top row 2150–2900, 600 deep, flush with the tall unit, running to the ceiling with no top panel (the ceiling closes it) and no partitions or dividers inside: the tall-unit loft, the left-wall top row and the cooking-wall top row form one connected hollow space behind the shutters.'],
   ['Tall unit','600 wide, one full-height door (26 Dec) with a black bar handle, loft above, to the ceiling, on the left wall right after the washbasin.'],
   ['Edges','Only the outer corners of each run of units are rounded. Where units touch, side by side or stacked, they meet square and read as one block.'],
-  ['Gas cylinders','Corner unit left of the hob (27 Dec): one 600 door from the floor to under the counter (no plinth), no shelves inside, for two 14.2 kg cylinders (about 320 across, 630 tall with the valve). Ventilation (27 Dec): louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door for air flow. Inside about 564 wide × 560 deep × 800 high. Two cylinders do not fit side by side (640) or one behind the other; they fit only set diagonally (one back-left in the corner, one front-right), with little room for the hose and regulator. Widening the unit to 800 by dropping the oil pull-out would let them stand side by side.'],
+  ['Gas cylinders','Gas cupboard in the corner left of the hob (27 Dec; drawers removed 31 Dec): on the left wall, a single vented 600 door where the 600 drawer unit was, opening into a cupboard about 1200 long that runs back into the corner (the corner behind the hob-wall run is part of it). Floor to under the counter (no plinth), no shelves. Two 14.2 kg cylinders (about 320 across, 630 tall with the valve) stand side by side along the wall with room for the hose and regulator; the one in use sits by the door, the spare further in. Louvred vents at the bottom of the door and low in the back panel (leaked LPG is heavier than air and settles at the floor), plus a smaller louvre near the top of the door. The oil pull-out stays.'],
   ['Oil pull-out','200 wide pull-out for oil bottles and spices, left of the hob, next to the gas-cylinder unit.'],
-  ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), a 600 drawer unit, then the corner unit (magic corner or carousel).'],
+  ['Left wall','From the entrance: washbasin, tall unit, wicker unit (670: a closed pull-out drawer on top; below it an open frame lined in light wood with two wooden pull-out trays, each holding a wicker basket split down the middle, as in your photo), then the vented gas-cylinder door, whose cupboard runs back into the corner (no drawer unit here, so the cylinder door is not blocked).'],
   ['Handles','Base cabinets under the counter (drawers, pull-outs, corner and sink units, wicker top drawer, window-wall unit): handleless, with a slim black J-profile grip along the top edge (28 Nov). Everything else keeps slim black bar handles placed by how each front opens: upright on the opening side of doors (tall unit boxes on the side), a short upright bar at the bottom corner of the top-row shutters, pairs meeting in the middle. None on the dishwasher and washing machine.'],
   ['Open points','Measure the wall lengths, entrance and window positions, and existing water points.']];
  ROOMS.kitchen=R}
@@ -1274,15 +1276,17 @@ let focusRoom=()=>{}, setWalls=()=>{};
           if(!it.noL)wbox(R,it,u0,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood)); if(!it.noR)wbox(R,it,u0+uw-18,18,y0,h,t0,td,(MAT[it.mat]||MAT.wood));
           for(let i=0;i<=(it.shelves||3);i++)wbox(R,it,u0,uw,y0+i*(h-18)/(it.shelves||3),18,t0,td,(MAT[it.mat]||MAT.wood));
           (it.books||[]).forEach(([bu,bw,by,bh,bd,ci])=>wbox(R,it,bu,bw,by,bh,t0+20,bd,BOOKM[ci],false));break;
-        case 'cyl':{ // gas-cylinder corner (27 Dec): open carcass, no shelves, two 14.2 kg cylinders (about 320 across, 630 tall) set diagonally, door open on the right
+        case 'cyl':{ // gas cupboard (27/31 Dec): open carcass, no shelves, two 14.2 kg cylinders (about 320 across, 630 tall); vented door u0..u0+dw shown open, hinged at u0+dw; blind front panel beyond it into the corner
+          const dw=it.dw||uw, cy=it.cyls||[uw/4,3*uw/4];
           wbox(R,it,u0,uw,y0,h,0,12,m,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false); wbox(R,it,u0,uw,y0,18,0,td,m,false);
+          if(dw<uw)wbox(R,it,u0+dw,uw-dw,y0,h,td-18,18,m,true);                   // blind front into the corner
           const cm=MAT.cylRed||(MAT.cylRed=M(0xb8322a,{roughness:.45,metalness:.2}));
-          [[u0+18+165,12+165],[u0+uw-18-165,td-170]].forEach(([cu,ct])=>{const q=W2R(R,it.wall,cu,1,ct,1);
+          cy.forEach(cu=>{const q=W2R(R,it.wall,u0+cu,1,td/2,1);
             const body=new THREE.Mesh(new THREE.CylinderGeometry(mm(160),mm(160),mm(560),28),cm); body.position.set(mm(q.x),mm(y0+18+280),mm(q.z)); body.castShadow=true; G.add(body);
             const neck=new THREE.Mesh(new THREE.CylinderGeometry(mm(80),mm(110),mm(50),24),cm); neck.position.set(mm(q.x),mm(y0+18+585),mm(q.z)); G.add(neck);
             const valve=new THREE.Mesh(new THREE.CylinderGeometry(mm(25),mm(25),mm(45),12),MAT.black); valve.position.set(mm(q.x),mm(y0+18+632),mm(q.z)); G.add(valve)});
-          wbox(R,it,u0+uw-18,18,y0+4,h-8,td,uw-20,m,true);            // door leaf swung open
-          for(const ys of [y0+40,y0+h-130])for(let y=ys;y<ys+100;y+=25){wbox(R,it,u0+uw-22,4,y,10,td+60,uw-140,MAT.black,false);wbox(R,it,u0+uw,4,y,10,td+60,uw-140,MAT.black,false)} // vent louvres low (main) and high on the door
+          wbox(R,it,u0+dw-18,18,y0+4,h-8,td,dw-20,m,true);                       // door leaf swung open
+          for(const ys of [y0+40,y0+h-130])for(let y=ys;y<ys+100;y+=25){wbox(R,it,u0+dw-22,4,y,10,td+60,dw-140,MAT.black,false);wbox(R,it,u0+dw,4,y,10,td+60,dw-140,MAT.black,false)} // vent louvres low (main) and high on the door
           for(let y=y0+30;y<y0+150;y+=28)wbox(R,it,u0+40,uw-80,y,10,12,3,MAT.black,false); break} // low vent in the back panel            // door leaf swung open
         case 'bin':{ // open carcass, slim wet dustbin with lid inside (26 Dec)
           wbox(R,it,u0,uw,y0,h,0,12,m,false); wbox(R,it,u0,18,y0,h,0,td,m,false); wbox(R,it,u0+uw-18,18,y0,h,0,td,m,false);
