@@ -765,13 +765,26 @@ SPACES.push(
   {id:'shaft',name:'Shaft',x0:2970,z0:3720,x1:4570,z1:4330,floor:'tilefloor'},
   {id:'toilet1',name:'Toilet',size:'5′ × 8′',x0:2970,z0:4450,x1:4570,z1:5570,floor:'tilefloor'},
   {id:'lobby',name:'Lobby',size:'1500 wide',x0:11010,z0:-2500,x1:12510,z1:3290,open:['N','S','E','W'],floor:'tilefloor'},
-  {id:'corridor',name:'',x0:12510,z0:-30,x1:14700,z1:1980,open:['N','S','E','W'],floor:'tilefloor'}); // lobby to F35 + common corridor (brochure, 30 Dec) // common corridor outside the main door (floor plan, 22 Nov)
+  {id:'corridor',name:'',x0:12510,z0:-30,x1:31770,z1:1980,open:['N','S','E','W'],floor:'tilefloor'},
+  {id:'liftlobby',name:'',x0:21940,z0:-4750,x1:24430,z1:-30,open:['N','S','E','W'],floor:'tilefloor'},{id:'stairs',name:'',x0:18350,z0:-1100,x1:19500,z1:-30,open:['N','S','E','W'],floor:'tilefloor'},
+  {id:'f31',name:'',x0:28900,z0:-1700,x1:30450,z1:-30,open:['N','S','E','W'],floor:'tilefloor'});  // whole floor corridor (2 Jan: brochure typical floor p5 + site photos, same layout as the walkthrough) // lobby to F35 + common corridor (brochure, 30 Dec) // common corridor outside the main door (floor plan, 22 Nov)
 const MASS=[{x0:10350,z0:6610,x1:11970,z1:6820},
  // outside the flat (30 Dec, site photos IMG_1424/1425 + brochure typical floor): solid 3rd-floor lobby, corridor and shaft instead of an open void
- {x0:12510,z0:1980,x1:12630,z1:3410,h:1000},{x0:12630,z0:1980,x1:14460,z1:2100,h:1000},   // waist-high shaft walls opposite the door (west + north sides), shaft open above
- {x0:14460,z0:1980,x1:14700,z1:3410},{x0:12630,z0:3300,x1:14460,z1:3410},                   // shaft: far sides full height
- {x0:12630,z0:-150,x1:14500,z1:-30,h:1000},{x0:12510,z0:-2500,x1:12630,z1:-30,h:1000},{x0:14500,z0:-2500,x1:14700,z1:-30}, // 31 Dec photo: waist-high walls opposite the F35 door and along the corridor's north side, over a shaft
- {x0:10890,z0:-2620,x1:14700,z1:-2500},                                                       // lobby end wall (F35 side, full height, switch) running on as the shaft's far wall
+ {x0:12510,z0:1980,x1:12630,z1:3410,h:1000},{x0:12630,z0:1980,x1:15630,z1:2100,h:1000},   // south shaft: waist-high walls opposite our door and along the corridor
+ {x0:12630,z0:3300,x1:14500,z1:3410},{x0:14500,z0:3300,x1:14680,z1:6500},{x0:15630,z0:2100,x1:15750,z1:6500}, // south shaft: room wall to 14500, then an open slot running south
+ {x0:12630,z0:-150,x1:16190,z1:-30,h:1000},{x0:12510,z0:-2500,x1:12630,z1:-30,h:1000},        // north shaft: waist-high walls opposite the F35 door and along the corridor
+ {x0:14480,z0:-6500,x1:14600,z1:-2500},{x0:16190,z0:-6500,x1:16310,z1:-30},               // north shaft: open slot to the north beyond the F35 kitchen wall
+ // corridor north wall: communication + electrical doors, stairs passage, lift lobby, frosted corner window, service door, F-31 recess
+ {x0:16310,z0:-150,x1:18350,z1:-30},{x0:19500,z0:-150,x1:21940,z1:-30},{x0:26000,z0:-150,x1:28900,z1:-30},{x0:30450,z0:-150,x1:31770,z1:-30},
+ {x0:24430,z0:-150,x1:26000,z1:-30,h:900},{x0:24430,z0:-150,x1:26000,z1:-30,y0:2100},
+ {x0:18230,z0:-6400,x1:18350,z1:-150},{x0:19500,z0:-6400,x1:19620,z1:-150},{x0:18230,z0:-6520,x1:19620,z1:-6400,h:1000},{x0:18230,z0:-6520,x1:19620,z1:-6400,y0:2600}, // stairs: side walls, window at the far end
+ {x0:21820,z0:-4870,x1:21940,z1:-150},{x0:21820,z0:-4870,x1:22060,z1:-4750},{x0:23100,z0:-4870,x1:24550,z1:-4750},{x0:24430,z0:-4750,x1:24550,z1:-2300}, // lift lobby walls
+ {x0:24430,z0:-2300,x1:24550,z1:-150,h:900},{x0:24430,z0:-2300,x1:24550,z1:-150,y0:2100},
+ {x0:28780,z0:-1700,x1:28900,z1:-150},{x0:28780,z0:-1820,x1:30450,z1:-1700},                  // F-31 recess
+ {x0:15750,z0:1980,x1:31770,z1:2100},                                                          // corridor south wall (F-33, F-32)
+ {x0:31770,z0:-30,x1:31890,z1:1980,h:1000},{x0:31890,z0:-150,x1:34500,z1:-30},{x0:31890,z0:1980,x1:34500,z1:2100},{x0:34380,z0:-30,x1:34500,z1:1980}, // east end: low wall, closed white shaft
+ // 31 Dec photo: waist-high walls opposite the F35 door and along the corridor's north side, over a shaft
+ {x0:10890,z0:-2620,x1:14600,z1:-2500},                                                       // lobby end wall (F35 side, full height, switch) running on as the shaft's far wall
  {x0:10890,z0:-2500,x1:11010,z1:-2400},{x0:10890,z0:-2400,x1:11010,z1:-1400,y0:2100},{x0:10890,z0:-1400,x1:11010,z1:-1150}, // west wall: F35 main door, pilaster
  {x0:10890,z0:-1150,x1:11010,z1:1840,h:900},{x0:10890,z0:-1150,x1:11010,z1:1840,y0:2100},{x0:10890,z0:1840,x1:11010,z1:2040}]; // uPVC window over the open-to-sky shaft (sill 900, head 2100), pilaster by our door
 /* Lobby outside the main door (Aravindh 22 Nov): the end wall beside the door has only ~100 of wall, so the tall shoe rack goes on the wall opposite the door
@@ -828,7 +841,7 @@ function pieces(sl,y){ // along-ranges of the slab that are solid at height y
 
 function drawPlan(){
   const s=document.getElementById('plan'); s.textContent='';
-  s.setAttribute('viewBox','-200 -500 15200 13200');
+  s.setAttribute('viewBox','-200 -500 15200 13200'); // corridor runs on east to x 34500 (outside this frame)
   const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
   const text=(x,y,t,a='middle',sz=150,fill=c('muted'),p=s,ex={})=>{const e=el('text',{x,y,'text-anchor':a,'font-size':sz,fill,'font-family':'Inter,system-ui,sans-serif',...ex},p);e.textContent=t;return e};
   // floors
@@ -848,7 +861,7 @@ function drawPlan(){
     el('path',{d,fill:'none',stroke:c('muted'),'stroke-width':10})}
   text(9250,9130,'sheer screen','end',100,c('muted')); text(5640,5470,'sheer screen','middle',100,c('muted'));
   {const S=LOBBY.bench; el('rect',{x:S.x1-S.d,y:S.z0,width:S.d,height:S.z1-S.z0,fill:c('white'),stroke:c('fg'),'stroke-width':8});
-   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11100,-1900,'F35 door','start',90,c('muted')); text(12700,-1300,'shaft','start',90,c('muted')); text(13600,1000,'corridor','middle',90,c('muted')); text(13550,2750,'shaft','middle',90,c('muted'))}
+   text(S.x1-S.d-60,(S.z0+S.z1)/2-200,'open bench','end',90,c('muted')); text(11760,3150,'mirror','middle',80,c('muted')); text(11100,-1900,'F35 door','start',90,c('muted')); text(12700,-1300,'shaft','start',90,c('muted')); [[18970,1700,'F-33'],[31200,1700,'F-32'],[29675,-800,'F-31'],[18925,-900,'stairs'],[23185,-2400,'lifts'],[16670,-400,'comm.'],[17675,-400,'elec.']].forEach(([x,z,t])=>text(x,z,t,'middle',90,c('muted'))); text(13600,1000,'corridor','middle',90,c('muted')); text(13550,2750,'shaft','middle',90,c('muted'))}
   el('rect',{x:KEYS.x,y:KEYS.z,width:KEYS.w,height:30,fill:c('fg')}); text(KEYS.x+KEYS.w/2,KEYS.z+130,'key holder','middle',100,c('muted'));
   {const P=PHOTO2; for(const [dx,,w] of P.F)el('rect',{x:P.xc+dx-w/2,y:P.z-30,width:w,height:30,fill:c('fg')});
    text(P.xc,P.z-90,'photo wall','middle',110,c('muted'))}
@@ -1106,7 +1119,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
   const th=document.documentElement.dataset.theme;
   const dark=th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
   const scene=new THREE.Scene(); scene.background=new THREE.Color(dark?0x171716:0xf7f7f5);
-  const cam=new THREE.PerspectiveCamera(36,16/10,0.1,200);
+  const cam=new THREE.PerspectiveCamera(36,16/10,0.1,260);
   const r=new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2)); r.shadowMap.enabled=true;
   host.appendChild(r.domElement);
   const ctl=new THREE.OrbitControls(cam,r.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI/2-0.02;
@@ -1527,8 +1540,8 @@ let focusRoom=()=>{}, setWalls=()=>{};
     wallG=new THREE.Group(); scene.add(wallG); G=wallG;
     const H=low?1100:CEIL;
     for(const m of MASS){const hh=m.h||H-(m.y0||0); if(hh>0)box(m.x0,m.y0||0,m.z0,m.x1-m.x0,hh,m.z1-m.z0,MAT.wall,false)}
-    box(12630,-9000,2100,1830,8000,1200,MAT.wgrey,false); // shaft opposite the door: open above, its floor far below
-    box(12630,-9000,-2500,1870,8000,2350,MAT.wgrey,false); // second shaft opposite the F35 door: open above, floor far below
+    box(12630,-9000,2100,3000,8000,1200,MAT.wgrey,false); box(14680,-9000,3300,950,8000,3200,MAT.wgrey,false); // south shaft and its slot: floor far below
+    box(12630,-9000,-2500,3560,8000,2350,MAT.wgrey,false); box(14600,-9000,-6500,1590,8000,4000,MAT.wgrey,false); box(31890,-9000,-30,2490,8000,2010,MAT.wgrey,false); // north shaft + slot, east-end shaft
     // the building below (30 Dec): F34 is on the 3rd floor, so the flat sits on a solid plastered block 3 floors deep with slab bands, not floating
     for(const sp of SPACES){if(sp.id==='shaft')continue; const e=120; box(sp.x0-e,-9000,sp.z0-e,sp.x1-sp.x0+2*e,8990,sp.z1-sp.z0+2*e,MAT.wall,false);
       for(const y of [-150,-3150,-6150])box(sp.x0-e-15,y,sp.z0-e-15,sp.x1-sp.x0+2*e+30,140,sp.z1-sp.z0+2*e+30,MAT.wgrey,false)}
@@ -1568,11 +1581,60 @@ let focusRoom=()=>{}, setWalls=()=>{};
    const X0=6290,X1=9350,PZ=11300;
    {const PW=MAT.white,cyl=(x,y,z,h,horiz)=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,mm(h),20),PW);if(horiz)g.rotation.z=Math.PI/2;g.position.set(mm(x),mm(y),mm(z));g.castShadow=true;scene.add(g)};
     cyl(9250,1325,9990,2650); cyl(9100,2650,9990,300,true); cyl(8950,2775,9990,250); box(9190,0,9930,120,60,120,MAT.white,false);} // 31 Dec (site photo): white 110 drain pipe in the balcony corner beside the sliding door, elbow along the door wall near the ceiling
-   box(X0,0,PZ,X1-X0,250,150,MAT.wall,false); box(X0,250,PZ-10,X1-X0,25,170,MAT.granite,false); // parapet, granite top
-   for(let x=X0+30;x<X1;x+=1000)box(x,275,PZ+55,40,790,40,MAT.sage,false);            // posts
-   box(X0,1030,PZ+45,X1-X0,40,60,MAT.sage,false); box(X0,330,PZ+60,X1-X0,25,30,MAT.sage,false); // top and bottom rails
-   for(let x=X0+90;x<X1-40;x+=115)box(x,355,PZ+67,16,675,16,MAT.sage,false);           // bars
+   // balcony as on site (2 Jan photos): speckled granite kerb, dark grey railing (round top pipe + flat rail + square bars), taupe west wall, white east wall, deep white beam at the front
+   {const RG=MAT.railD||(MAT.railD=M(0x3c4044,{roughness:.5,metalness:.35})),TP=MAT.taupeW||(MAT.taupeW=M(0x8f877b,{roughness:.95})),WH=MAT.white,SK=MAT.skirt||(MAT.skirt=M(0xd8cfbf,{roughness:.5})),RC=MAT.roughW||(MAT.roughW=M(0xecebe6,{roughness:1}));
+    box(X0,0,PZ-20,X1-X0,130,220,MAT.granite,false);                                           // kerb, granite top and front
+    const zc=PZ+90; box(X0,200,zc-25,X1-X0,12,50,RG,false); box(X0,950,zc-25,X1-X0,12,50,RG,false); // bottom and flat rails
+    for(let x=X0+70;x<X1-40;x+=110)box(x,130,zc-10,20,830,20,RG,false);                        // square bars
+    {const p=new THREE.Mesh(new THREE.CylinderGeometry(mm(30),mm(30),mm(X1-X0),24),RG);p.rotation.z=Math.PI/2;p.position.set(mm((X0+X1)/2),mm(1050),mm(zc));p.castShadow=true;G.add(p);
+     for(const x of [X0+4,X1-4]){const fl=new THREE.Mesh(new THREE.CylinderGeometry(mm(45),mm(45),mm(8),24),RG);fl.rotation.z=Math.PI/2;fl.position.set(mm(x),mm(1050),mm(zc));G.add(fl)}
+     for(let x=X0+70;x<X1-40;x+=110)box(x,962,zc-10,20,60,20,RG,false)}                        // bars carry on to the top pipe
+    box(X0,0,9920,8,CEIL,PZ-9920,TP,false);                                                    // west end wall taupe
+    box(X0+8,2000,10620,12,90,200,WH,false); {const h=new THREE.Mesh(new THREE.CylinderGeometry(mm(35),mm(35),mm(6),24),MAT.handle);h.rotation.z=Math.PI/2;h.position.set(mm(X0+10),mm(2240),mm(10380));G.add(h)} // socket plate (2 sockets + 2 switches), round hole
+    box(X1-8,0,9920,8,CEIL,PZ-9920,WH,false);                                                  // east end wall white
+    box(X0+8,0,9920,10,100,PZ-9920-20,SK,false); box(X1-18,0,9920,10,100,PZ-9920-20,SK,false); box(X0,0,9920,X1-X0,100,10,SK,false); // beige tile skirting
+    box(X0,2450,PZ-300,X1-X0,450,360,WH,false);                                                // deep white beam over the opening
+    box(X1,-300,PZ-100,160,CEIL+300,900,RC,false);                                             // rough white outer wall continuing past the east end
+    {const B={x0:5250,x1:6170,z0:11150,z1:11800,y0:500,y1:2550};                               // white-framed bay window of the next room, just past the west wall
+     box(B.x0,B.y0-120,B.z0,B.x1-B.x0,120,B.z1-B.z0,WH,false); box(B.x0,B.y1,B.z0,B.x1-B.x0,150,B.z1-B.z0,WH,false);
+     for(const [x,z] of [[B.x0,B.z1-60],[B.x1-60,B.z1-60],[(B.x0+B.x1)/2-30,B.z1-60],[B.x0,B.z0],[B.x1-60,B.z0]])box(x,B.y0,z,60,B.y1-B.y0,60,WH,false);
+     box(B.x0+60,B.y0+(B.y1-B.y0)*.62,B.z1-50,B.x1-B.x0-120,50,40,WH,false);
+     const gl=new THREE.Mesh(new THREE.BoxGeometry(mm(B.x1-B.x0-120),mm(B.y1-B.y0),mm(10)),MAT.clear);gl.position.set(mm((B.x0+B.x1)/2),mm((B.y0+B.y1)/2),mm(B.z1-30));G.add(gl)}}
    const sl=new THREE.SpotLight(0xfff4e0,0.45,0,0.6,0.7,1); sl.position.set(7.8,2.6,13.6); sl.target.position.set(7.8,0,8.4); sl.castShadow=true; sl.shadow.mapSize.set(2048,2048); sl.shadow.bias=-0.0005; scene.add(sl,sl.target);}
+  // surroundings seen from the balcony (2 Jan site photos for positions; finished look from the master plan and overview render, Aravindh 2 Jan): striped fire driveway below,
+  // clubhouse opposite with the pool deck on its roof, a lower block on the right, green terrace to the left, trees, and Wings I-N finished (white, tan bands, balconies) behind
+  {const GY=-9000, BE=MAT.beigeB||(MAT.beigeB=M(0xe3d6bd,{roughness:.9})), WH=MAT.white, GL=MAT.winD||(MAT.winD=M(0x4a5a62,{roughness:.2,metalness:.2})),
+     TN=MAT.tan||(MAT.tan=M(0xa8875a,{roughness:.85})), PL=MAT.paveL||(MAT.paveL=M(0xcfc9bd,{roughness:1})), PD=MAT.paveD||(MAT.paveD=M(0x5d6063,{roughness:1})),
+     GR=MAT.grass||(MAT.grass=M(0x9cae7c,{roughness:1})), LF=MAT.leaf||(MAT.leaf=M(0x4f6e3a,{roughness:1})), TR=MAT.trunk||(MAT.trunk=M(0x6a5240,{roughness:1})), WA=MAT.pool||(MAT.pool=M(0x3f9fc0,{roughness:.15}));
+   box(-80000,GY-20,-40000,180000,20,180000,GR,false);                                                   // grass
+   box(-9000,GY,11500,30000,8,8500,PL,false); for(let x=-9000;x<21000;x+=900)box(x,GY+8,11500,420,4,8500,PD,false); // 8 m fire driveway below the balcony, light and dark stripes
+   box(-2800,GY,20000,1800,8,26000,PL,false); box(-9000,GY,20000,30000,8,5000,PL,false); for(let z=20000;z<46000;z+=900)box(-2800,GY+8,z,1800,4,420,PD,false);       // drive along the right-hand block
+   box(-60000,GY,110000,155000,8,8000,PL,false);                                                           // internal road towards Wings I-N
+   const tree=(x,z,s=1)=>{cyl(x,GY,z,180*s,2600*s,TR);const o=new THREE.Mesh(new THREE.SphereGeometry(mm(1900*s),14,10),LF);o.position.set(mm(x),mm(GY+3800*s),mm(z));o.castShadow=true;G.add(o)};
+   const stilts=(x0,z0,x1,z1)=>{for(let x=x0+300;x<x1;x+=5000)for(let z=z0+300;z<z1;z+=5000)box(x,GY,z,450,3000,450,WH,false)};
+   const block=(x0,z0,x1,z1,face)=>{stilts(x0,z0,x1,z1); box(x0+2500,GY,z0+2500,x1-x0-5000,3000,z1-z0-5000,WH,false);      // stilt parking, two finished floors, white parapet
+    box(x0,GY+3000,z0,x1-x0,4600,z1-z0,BE,false); box(x0,GY+7600,z0,x1-x0,200,z1-z0,WH,false); box(x0,GY+7800,z0,x1-x0,1000,200,WH,false);
+    if(face==='N')for(const y of [GY+3700,GY+5900])for(let x=x0+900;x<x1-1800;x+=3300){box(x,y,z0-25,1800,1500,25,GL,false);box(x-60,y-60,z0-60,1920,60,60,WH,false)}
+    if(face==='E')for(const y of [GY+3700,GY+5900])for(let z=z0+900;z<z1-1800;z+=3300){box(x1,y,z,25,1500,1800,GL,false);box(x1,y-60,z-60,60,60,1920,WH,false)}};
+   // clubhouse opposite: pool deck on the roof, glass pavilion
+   {const x0=-1000,x1=19000,z0=22000,z1=34000; block(x0,z0,x1,z1,'N'); box(x0,GY+7800,z1-200,x1-x0,1000,200,WH,false);box(x0,GY+7800,z0,200,1000,z1-z0,WH,false);box(x1-200,GY+7800,z0,200,1000,z1-z0,WH,false);
+    box(3000,GY+7800,25500,11000,60,4500,WA,false); box(2400,GY+7800,24900,12200,40,5700,PL,false);                                  // pool and deck
+    box(14500,GY+7800,23500,3500,2800,4000,GL,false); box(14300,GY+10600,23300,3900,200,4400,WH,false)}                                 // glass pavilion on the deck
+   box(19000,GY,22000,14000,2200,12000,BE,false); box(19000,GY+2200,22000,14000,200,12000,GR,false);                                    // green terrace to the east (left facing out)
+   // lower block on the right, running away from us
+   block(-11000,13500,-3000,46000,'E');
+   // trees between the buildings and along the drives
+   [[2600,16000],[9000,16200],[15500,16000],[22000,17000],[2600,36000],[2600,41000],[10000,38000],[18000,39000],[26000,37000],[-12000,55000],[6000,56000],[22000,55000],[36000,56000],[28000,42000],[34000,46000],[-4000,70000],[14000,72000],[30000,70000],[-20000,80000],[8000,86000],[40000,84000]].forEach(([x,z])=>tree(x,z));
+   // Wings I to N behind: 14 floors, white and light grey, tan vertical bands, a balcony slab on every floor
+   {const cv=document.createElement('canvas');cv.width=64;cv.height=96;const x=cv.getContext('2d');x.fillStyle='#eeeeea';x.fillRect(0,0,64,96);x.fillStyle='#7d8b92';
+    for(let r=0;r<3;r++){x.fillRect(6,6+r*32,20,16);x.fillRect(38,6+r*32,20,16)}
+    const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;
+    for(let k=0;k<6;k++){const w=14000,h=45000,x=-60000+k*26000,z=120000+(k%2)*5000,d=18000;
+     const t=tx.clone();t.needsUpdate=true;t.repeat.set(w/6000,h/9000);
+     const o=new THREE.Mesh(new THREE.BoxGeometry(mm(w),mm(h),mm(d)),new THREE.MeshStandardMaterial({map:t,roughness:.9}));o.position.set(mm(x+w/2),mm(GY+h/2),mm(z+d/2));G.add(o);
+     box(x+w*.3,GY,z-250,1400,h+1200,300,TN,false); box(x+w*.66,GY,z-250,1400,h+1200,300,TN,false);                    // tan vertical bands
+     box(x-300,GY+h,z-300,w+600,500,d+600,MAT.grey,false); box(x+w*.4,GY+h+500,z+4000,3000,2500,4000,TN,false);        // roof parapet + headroom
+     for(let y=GY+3000;y<GY+h;y+=3000)box(x+1000,y,z-900,w-2000,120,900,WH,false)}}}                                   // balconies
   if(window.BATH3D)for(const b of Object.values(BATHS))BATH3D(scene,b);
   // master bath walls inside the bedroom (25 Nov): 110 thick to the ceiling so the door frame sits within the wall
   if(window.BATH3D){box(4570,0,5690,110,CEIL,5900-5690,MAT.wall,false);box(4570,2140,5900,110,CEIL-2140,830,MAT.wall,false);box(4570,0,6730,110,CEIL,6890-6730,MAT.wall,false);box(2970,0,6890,1710,CEIL,110,MAT.wall,false)} // bathrooms from bathrooms.html (tiles, fittings, doors opening in)
@@ -1584,21 +1646,64 @@ let focusRoom=()=>{}, setWalls=()=>{};
    box(10990,0,-2400,40,2100,1000,MAT.door,false);                                                                                  // F35 main door (closed)
    {const TK=MAT.teak||(MAT.teak=M(0x7a4a2a,{roughness:.6})); box(11010,0,-2480,25,2180,80,TK,false); box(11010,0,-1400,25,2180,80,TK,false); box(11010,2100,-2400,25,80,1000,TK,false); // F35 entrance: dark wood frame round the door (31 Dec photo)
     box(11010,0,-2400,500,8,1000,MAT.granite,false);}                                                                                // granite threshold strip
-   {const HR=MAT.rail||(MAT.rail=M(0x55585c,{roughness:.55,metalness:.3})),y=1230,r=30; // dark grey round handrail on short posts over every waist-high wall (31 Dec photo)
+   {const HR=MAT.rail||(MAT.rail=M(0x242628,{roughness:.5,metalness:.3})),y=1230,r=30; // black round rail (2 Jan photos) // dark grey round handrail on short posts over every waist-high wall (31 Dec photo)
     const run=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),o=new THREE.Mesh(new THREE.CylinderGeometry(mm(r),mm(r),mm(L),20),HR);o.rotation.set(x1===x0?Math.PI/2:0,0,x1===x0?0:Math.PI/2);o.position.set(mm((x0+x1)/2),mm(y),mm((z0+z1)/2));o.castShadow=true;G.add(o);
-      const n=Math.max(1,Math.round(L/1200));for(let i=0;i<=n;i++){const t=i/n;if((i===0||i===n)&&L<300)continue;cyl(x0+(x1-x0)*t,1020,z0+(z1-z0)*t,14,y-1020,HR)}};
+      const n=Math.max(1,Math.round(L/1200));for(let i=0;i<=n;i++){const t=i/n;if((i===0||i===n)&&L<300)continue;{const px=x0+(x1-x0)*t,pz=z0+(z1-z0)*t;cyl(px,1020,pz,14,y-1020,HR);cyl(px,1020,pz,32,18,HR);cyl(px,1038,pz,22,18,HR)}}};   // posts on stepped round bases
     const knee=(x,z)=>{const k=new THREE.Mesh(new THREE.SphereGeometry(mm(r),16,12),HR);k.position.set(mm(x),mm(y),mm(z));G.add(k)};
-    run(12570,-2450,12570,-90); run(12570,-90,14450,-90); knee(12570,-90);           // F35 side: opposite the door, then along the corridor
-    for(const [x,z,w,d] of [[12510,-2500,120,2470],[12630,-150,1870,120]])box(x,2500,z,w,400,d,MAT.wall,false);      // beams over the waist-high walls (photo)
-    run(12570,2040,12570,3360); run(12570,2040,14420,2040); knee(12570,2040);}          // shaft opposite our door
-   box(12505,1000,1975,1960,20,130,MAT.granite,false);
+    run(12570,-2450,12570,-90); run(12570,-90,16150,-90); knee(12570,-90); run(31830,-10,31830,1960);           // F35 side: opposite the door, then along the corridor
+    for(const [x,z,w,d] of [[12510,-2500,120,2470],[12630,-150,3560,120],[12630,1980,3000,120],[16220,-150,240,2270],[20200,-150,240,2270],[26300,-150,240,2270]])box(x,2500,z,w,400,d,MAT.wall,false);      // beams over the waist-high walls (photo)
+    run(12570,2040,12570,3360); run(12570,2040,15590,2040); knee(12570,2040);}          // shaft opposite our door
+   // corridor finishes (2 Jan site photos): pale pink-beige lower walls to about switch height, white above; small round ceiling lights; F35 door details
+   {const PK=MAT.dado||(MAT.dado=M(0xe9d7c9,{roughness:.9})),LT=MAT.lampW||(MAT.lampW=M(0xffffff,{emissive:0xfff6e0,emissiveIntensity:.6})),ST=MAT.metal,WH=MAT.white;
+    for(const [z0,z1,h] of [[-2500,-2400,1100],[-1400,-1150,1100],[-1150,1840,900],[1840,2040,1100]])box(11010,0,z0,6,h,z1-z0,PK,false);   // west wall (F35 door, window, our door)
+    box(11010,0,-2500,1500,1100,6,PK,false); box(11010,0,3284,1500,1100,6,PK,false);                                                  // lobby end walls
+    box(12504,0,-2500,6,1000,2470,PK,false); box(12504,0,1980,6,1000,1310,PK,false);                                                  // waist-high walls facing the lobby
+    box(12630,0,-36,1870,1000,6,PK,false); box(12630,0,1980,1830,1000,6,PK,false); box(14494,0,-30,6,1100,2010,PK,false);           // corridor sides and end
+    for(const [x,z] of [[11760,-1900],[11760,-400],[11760,1100],[11760,2600],[13400,980],[14200,980]])cyl(x,CEIL-40,z,90,40,LT);     // surface ceiling lights
+    box(11030,1560,-2010,6,70,140,WH,false); box(11030,1400,-1910,8,20,20,MAT.handle,false);                                           // F-35 number plate, peephole
+    cyl(11060,1000,-1520,14,300,ST); box(11030,1000,-1530,30,20,20,ST,false); box(11030,1300,-1530,30,20,20,ST,false);               // steel pull handle
+    cyl(11070,2330,-1900,50,25,WH); box(11010,1250,-1390,6,90,60,WH,false)}
+   // rest of the floor (2 Jan photos, walkthrough layout): flat doors, service doors, stairs, lift lobby, frosted windows, finishes
+   {const PK=MAT.dado,LT=MAT.lampW,ST=MAT.metal,WH=MAT.white,SK=MAT.skirt,GN=MAT.granite,
+     WD=MAT.doorW||(MAT.doorW=M(0x6e4c30,{roughness:.6})),FR=MAT.teak,SV=MAT.svc||(MAT.svc=M(0xe4e1da,{roughness:.7})),LB=MAT.lbl||(MAT.lbl=M(0x1f7a45,{roughness:.6})),
+     MB=MAT.marbG||(MAT.marbG=M(0x8c8d8c,{roughness:.3})),FG=MAT.frost||(MAT.frost=new THREE.MeshStandardMaterial({color:0xb9c4bd,transparent:true,opacity:.85,roughness:.6}));
+    // dado on the long corridor walls (line at 1200)
+    for(const [x0,x1] of [[16310,18350],[19500,21940],[26000,28900],[30450,31770]])box(x0,0,-36,x1-x0,1200,6,PK,false);
+    box(24430,0,-36,1570,900,6,PK,false); box(15750,0,1974,16020,1200,6,PK,false);
+    for(const [x0,x1] of [[16310,18350],[19500,21940],[24430,28900],[30450,31770]])box(x0,0,-40,x1-x0,100,10,SK,false); box(15750,0,1970,16020,100,10,SK,false);
+    // flat door: wood grain leaf, wider moulded wood frame, granite threshold, steel pull, peephole, number plate, light point above, bell switch
+    const flat=(x0,w,zf,s)=>{box(x0,0,zf,w,2100,s*40,WD,false); box(x0-90,0,zf+s*40,90,2190,s*25,FR,false); box(x0+w,0,zf+s*40,90,2190,s*25,FR,false); box(x0-90,2100,zf+s*40,w+180,90,s*25,FR,false);
+     box(x0,0,zf,w,10,s*140,GN,false); box(x0+w/2-70,1560,zf+s*42,140,70,s*6,WH,false); box(x0+w/2-10,1400,zf+s*42,20,20,s*8,MAT.handle,false);
+     cyl(x0+120,1000,zf+s*75,14,300,ST); cyl(x0+w/2,2600,zf+s*60,50,25,WH); box(x0-250,1250,zf+s*2,60,90,s*6,WH,false)};
+    flat(18450,1050,1980,-1); flat(30700,1000,1980,-1);                                        // F-33, F-32 on the south wall, facing the corridor
+    box(28900,0,-1700,40,2100,1550,WD,false); box(28940,1560,-1000,6,70,140,WH,false);          // F-31 in its recess, facing west
+    // service doors: pale grey wood grain, recessed, no wood frame, raised granite sill, small steel handle, green label
+    for(const [x0,x1] of [[16320,17020],[17300,18050],[26500,27300]]){box(x0,0,-150,x1-x0,2100,80,SV,false); box(x0,0,-70,x1-x0,60,40,GN,false);
+     box(x1-110,1000,-68,16,110,16,ST,false); if(x0<20000)box(x0+(x1-x0)/2-140,1850,-68,280,70,6,LB,false)}
+    // stairs: dark granite strip at the top, flights going down north, dark railing, tall window with louvres at the far end, fire alarm on the wall
+    box(18350,0,-1000,1150,8,200,GN,false);
+    for(let i=0;i<14;i++)box(18350,-160*(i+1),-1200-i*280,560,160,280,MAT.tile,false);
+    for(let i=0;i<14;i++)box(18940,-160*(14-i),-5120+i*280,560,160,280,MAT.tile,false);
+    box(18910,-2400,-5200,30,3400,4000,MAT.wall,false); box(18350,-9000,-6400,1150,6560,4000,MAT.wgrey,false); box(18230,-2600,-6520,120,2600,6370,MAT.wall,false); box(19500,-2600,-6520,120,2600,6370,MAT.wall,false); box(18230,-2600,-6520,1390,2600,120,MAT.wall,false); // stair well below the floor
+    {const RL=MAT.rail; box(18900,-1200,-5000,40,40,3800,RL,false)}
+    box(18350,1000,-6420,1150,1600,10,FG,false); for(let y=2300;y<2600;y+=60)box(18350,y,-6420,1150,25,40,WH,false);
+    box(18350,1800,-1500,6,160,120,M(0xc0262d),false);
+    // lift lobby: grey marble-look walls round two steel lift doors, white electrical cabinet, frosted corner window with louvres
+    box(21940,0,-4750,6,CEIL,4600,MB,false);
+    for(const [z0,z1] of [[-1750,-800],[-3850,-3000]]){box(21946,0,z0,20,2100,z1-z0,ST,false); box(21946,0,(z0+z1)/2-2,24,2100,4,MAT.handle,false); box(21950,1100,z1+150,10,120,70,MAT.handle,false)}
+    box(23400,0,-4750,700,2000,300,WH,false);
+    box(24470,900,-2300,10,1200,2150,FG,false); box(24430,900,-100,1570,1200,10,FG,false); for(let y=1800;y<2100;y+=60){box(24470,y,-2300,40,25,2150,WH,false);box(24430,y,-110,1570,25,40,WH,false)}
+    for(const x of [13400,15000,17000,19800,22600,25000,27600,30200,31200])cyl(x,CEIL-40,985,90,40,LT); cyl(23200,CEIL-40,-2400,90,40,LT);
+    // drain pipes on the south slot's east wall
+    for(const z of [5000,5600])cyl(15560,-9000,z,55,11900,WH)}                                                           // light point above the door, bell switch beside it
+   box(12505,1000,1975,3125,20,130,MAT.granite,false); box(31765,1000,-30,130,20,2010,MAT.granite,false);
    {const SK=MAT.skirt||(MAT.skirt=M(0xd8cfbf,{roughness:.5})); // beige tile skirting, 100 high, on lobby and corridor walls (site photos 31 Dec)
     box(11010,0,-2500,10,100,100,SK,false); box(11010,0,-1400,10,100,1840-(-1400)+200,SK,false);  // west wall (gaps at the two main doors)
     box(11010,0,-2500,1500,100,10,SK,false); box(11010,0,3280,1500,100,10,SK,false);              // F35 end wall, mirror end wall
     box(12500,0,-2500,10,100,2470,SK,false); box(12500,0,1980,10,100,1310,SK,false);               // east side: lobby wall north of the corridor, low shaft wall
     box(12510,0,-40,2190,100,10,SK,false); box(12630,0,1980,2070,100,10,SK,false)}                 // corridor north wall, shaft wall + corridor south wall                                                                              // granite top on the shaft's north wall
    box(12505,1000,1980,135,20,1430,MAT.granite,false);                                                                    // block top
-   box(12505,1000,-2500,130,20,2475,MAT.granite,false); box(12635,1000,-155,1865,20,130,MAT.granite,false);              // granite tops on the F35-side waist-high walls
+   box(12505,1000,-2500,130,20,2475,MAT.granite,false); box(12635,1000,-155,3555,20,130,MAT.granite,false);              // granite tops on the F35-side waist-high walls
    const B=LOBBY.bench,Mi=LOBBY.mirror,bx=B.x1-B.d,BL=B.z1-B.z0,ez=3290;
    box(bx,0,B.z0,B.d,B.h,18,MAT.walnut,false); box(bx,0,B.z1-18,B.d,B.h,18,MAT.walnut,false); box(B.x1-18,0,B.z0,18,B.h,BL,MAT.walnut,false);                                    // bench along the block: end panel, back panel
    for(const y of [0,(B.h-25)/3,2*(B.h-25)/3])box(bx,y,B.z0,B.d,18,BL,MAT.walnut,false);                                         // three open rows of about 200 for daily footwear
