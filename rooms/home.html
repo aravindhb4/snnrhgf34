@@ -1603,7 +1603,7 @@ let focusRoom=()=>{}, setWalls=()=>{};
    const sl=new THREE.SpotLight(0xfff4e0,0.45,0,0.6,0.7,1); sl.position.set(7.8,2.6,13.6); sl.target.position.set(7.8,0,8.4); sl.castShadow=true; sl.shadow.mapSize.set(2048,2048); sl.shadow.bias=-0.0005; scene.add(sl,sl.target);}
   // surroundings seen from the balcony (2 Jan site photos for positions; finished look from the master plan and overview render, Aravindh 2 Jan): striped fire driveway below,
   // clubhouse opposite with the pool deck on its roof, a lower block on the right, green terrace to the left, trees, and Wings I-N finished (white, tan bands, balconies) behind
-  {const GY=-9000, BE=MAT.beigeB||(MAT.beigeB=M(0xe3d6bd,{roughness:.9})), WH=MAT.white, GL=MAT.winD||(MAT.winD=M(0x4a5a62,{roughness:.2,metalness:.2})),
+  {const GY=-7600, BE=MAT.beigeB||(MAT.beigeB=M(0xe3d6bd,{roughness:.9})), WH=MAT.white, GL=MAT.winD||(MAT.winD=M(0x4a5a62,{roughness:.2,metalness:.2})),
      TN=MAT.tan||(MAT.tan=M(0xa8875a,{roughness:.85})), PL=MAT.paveL||(MAT.paveL=M(0xcfc9bd,{roughness:1})), PD=MAT.paveD||(MAT.paveD=M(0x5d6063,{roughness:1})),
      GR=MAT.grass||(MAT.grass=M(0x9cae7c,{roughness:1})), LF=MAT.leaf||(MAT.leaf=M(0x4f6e3a,{roughness:1})), TR=MAT.trunk||(MAT.trunk=M(0x6a5240,{roughness:1})), WA=MAT.pool||(MAT.pool=M(0x3f9fc0,{roughness:.15}));
    box(-80000,GY-20,-40000,180000,20,180000,GR,false);                                                   // grass
@@ -1611,15 +1611,15 @@ let focusRoom=()=>{}, setWalls=()=>{};
    box(-2800,GY,20000,1800,8,26000,PL,false); box(-9000,GY,20000,30000,8,5000,PL,false); for(let z=20000;z<46000;z+=900)box(-2800,GY+8,z,1800,4,420,PD,false);       // drive along the right-hand block
    box(-60000,GY,110000,155000,8,8000,PL,false);                                                           // internal road towards Wings I-N
    const tree=(x,z,s=1)=>{cyl(x,GY,z,180*s,2600*s,TR);const o=new THREE.Mesh(new THREE.SphereGeometry(mm(1900*s),14,10),LF);o.position.set(mm(x),mm(GY+3800*s),mm(z));o.castShadow=true;G.add(o)};
-   const stilts=(x0,z0,x1,z1)=>{for(let x=x0+300;x<x1;x+=5000)for(let z=z0+300;z<z1;z+=5000)box(x,GY,z,450,3000,450,WH,false)};
-   const block=(x0,z0,x1,z1,face)=>{stilts(x0,z0,x1,z1); box(x0+2500,GY,z0+2500,x1-x0-5000,3000,z1-z0-5000,WH,false);      // stilt parking, two finished floors, white parapet
-    box(x0,GY+3000,z0,x1-x0,4600,z1-z0,BE,false); box(x0,GY+7600,z0,x1-x0,200,z1-z0,WH,false); box(x0,GY+7800,z0,x1-x0,1000,200,WH,false);
-    if(face==='N')for(const y of [GY+3700,GY+5900])for(let x=x0+900;x<x1-1800;x+=3300){box(x,y,z0-25,1800,1500,25,GL,false);box(x-60,y-60,z0-60,1920,60,60,WH,false)}
-    if(face==='E')for(const y of [GY+3700,GY+5900])for(let z=z0+900;z<z1-1800;z+=3300){box(x1,y,z,25,1500,1800,GL,false);box(x1,y-60,z-60,60,60,1920,WH,false)}};
+   const stilts=(x0,z0,x1,z1)=>{for(let x=x0+300;x<x1;x+=5000)for(let z=z0+300;z<z1;z+=5000)box(x,GY,z,450,2600,450,WH,false)};
+   const block=(x0,z0,x1,z1,face)=>{stilts(x0,z0,x1,z1); box(x0+2500,GY,z0+2500,x1-x0-5000,2600,z1-z0-5000,WH,false);      // stilt parking, two finished floors, white parapet
+    box(x0,GY+2600,z0,x1-x0,4400,z1-z0,BE,false); box(x0,GY+7000,z0,x1-x0,200,z1-z0,WH,false); box(x0,GY+7200,z0,x1-x0,1000,200,WH,false);
+    if(face==='N')for(const y of [GY+3100,GY+5300])for(let x=x0+900;x<x1-1800;x+=3300){box(x,y,z0-25,1800,1500,25,GL,false);box(x-60,y-60,z0-60,1920,60,60,WH,false)}
+    if(face==='E')for(const y of [GY+3100,GY+5300])for(let z=z0+900;z<z1-1800;z+=3300){box(x1,y,z,25,1500,1800,GL,false);box(x1,y-60,z-60,60,60,1920,WH,false)}};
    // clubhouse opposite: pool deck on the roof, glass pavilion
-   {const x0=-1000,x1=19000,z0=22000,z1=34000; block(x0,z0,x1,z1,'N'); box(x0,GY+7800,z1-200,x1-x0,1000,200,WH,false);box(x0,GY+7800,z0,200,1000,z1-z0,WH,false);box(x1-200,GY+7800,z0,200,1000,z1-z0,WH,false);
-    box(3000,GY+7800,25500,11000,60,4500,WA,false); box(2400,GY+7800,24900,12200,40,5700,PL,false);                                  // pool and deck
-    box(14500,GY+7800,23500,3500,2800,4000,GL,false); box(14300,GY+10600,23300,3900,200,4400,WH,false)}                                 // glass pavilion on the deck
+   {const x0=-1000,x1=19000,z0=22000,z1=34000; block(x0,z0,x1,z1,'N'); box(x0,GY+7200,z1-200,x1-x0,1000,200,WH,false);box(x0,GY+7200,z0,200,1000,z1-z0,WH,false);box(x1-200,GY+7200,z0,200,1000,z1-z0,WH,false);
+    box(3000,GY+7200,25500,11000,60,4500,WA,false); box(2400,GY+7200,24900,12200,40,5700,PL,false);                                  // pool and deck
+    box(14500,GY+7200,23500,3500,2800,4000,GL,false); box(14300,GY+10000,23300,3900,200,4400,WH,false)}                                 // glass pavilion on the deck
    box(19000,GY,22000,14000,2200,12000,BE,false); box(19000,GY+2200,22000,14000,200,12000,GR,false);                                    // green terrace to the east (left facing out)
    // lower block on the right, running away from us
    block(-11000,13500,-3000,46000,'E');
